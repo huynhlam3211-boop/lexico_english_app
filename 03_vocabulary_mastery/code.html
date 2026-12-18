@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vocabulary Mastery — Lexico</title>
+  <script src="../shared/vendor/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF8200',
+        'on-primary': '#0F172A',
+        'bright-orange': '#FF951F',
+        'light-orange': '#FFB347',
+        'soft-orange': '#FFD099',
+        'pastel-orange': '#FFE5CC',
+        'orange-pastel': '#FFE5CC',
+        'on-orange-pastel': '#9A3412',
+        'orange-surface': '#FFF5E9',
+        'orange-text': '#D95800',
+        'chart-orange': '#FFD099',
+        'primary-container': '#FFE5CC',
+        'on-primary-container': '#9A3412',
+        'reward-gold': '#FACC15',
+        'blue': '#2563EB',
+        'light-blue': '#D8DEFF',
+        'on-light-blue': '#1E40AF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8DEFF',
+        'on-secondary-container': '#1E40AF',
+        'purple': '#7C3AED',
+        'light-purple': '#EBD8FF',
+        'on-light-purple': '#5B21B6',
+        'tertiary': '#7C3AED',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBD8FF',
+        'on-tertiary-container': '#5B21B6',
+        'background': '#F8F9FD',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8F9FD',
+        'subtle-surface': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'divider': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'primary-text': '#0F172A',
+        'secondary-text': '#64748B',
+        'on-surface-variant': '#334155',
+        'on-surface-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'section-gap': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'header-height': '64px',
+        'nav-height': '64px',
+        'nav-clearance': '96px',
+      },
+      fontFamily: {
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'large': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'secondary': ['"Nunito Sans"', 'sans-serif'],
+        'caption': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'large-stat': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'section-title': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'secondary-text': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="../shared/vendor/nunito.css" rel="stylesheet">
+  <link href="../shared/vendor/symbols.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../shared/prototype.css">
+  <script defer src="../shared/routes.js"></script>
+  <script defer src="../shared/audio.js"></script>
+  <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/vocabulary.js"></script>
+  <script defer src="../shared/words.js"></script>
+
+  <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
+</head>
+<body data-page="mastery" class="bg-subtle-surface text-primary-text font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-[390px] min-h-[884px] bg-background flex flex-col relative shadow-[0_0_40px_rgba(15,23,42,0.06)]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Top Chrome: iOS Dynamic Island + Secondary Header -->
+    <div class="sticky top-0 z-20 w-full bg-surface/95 backdrop-blur-md border-b border-divider shrink-0" style="padding-top: env(safe-area-inset-top, 0px);">
+      <div aria-hidden="true" class="w-full px-6 pt-2.5 pb-1 flex items-center justify-between select-none" style="min-height: max(env(safe-area-inset-top, 0px), 52px);">
+        <span class="font-title text-label-lg font-bold text-primary-text tracking-tight leading-none w-12">9:41</span>
+        <div class="w-[112px] h-8 rounded-full bg-primary-text flex items-center justify-end pr-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary-text ring-1 ring-on-surface-variant/40"></span>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-primary-text w-12">
+          <svg class="w-4 h-3" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1"></rect>
+            <rect x="4.5" y="6" width="3" height="6" rx="1"></rect>
+            <rect x="9" y="3.5" width="3" height="8.5" rx="1"></rect>
+            <rect x="13.5" y="1" width="3" height="11" rx="1"></rect>
+          </svg>
+          <svg class="w-3.5 h-3" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6-2a5.2 5.2 0 0 1 7.2 0 .75.75 0 1 1-1.06 1.06 3.7 3.7 0 0 0-5.08 0A.75.75 0 1 1 4.4 7.6Zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0 .75.75 0 1 1-1.06 1.06 7.7 7.7 0 0 0-10.68 0A.75.75 0 0 1 1.6 4.8Z"></path>
+          </svg>
+          <svg class="w-6 h-3" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"></rect>
+            <rect x="2.2" y="2.2" width="17.5" height="7.6" rx="1.6" fill="currentColor"></rect>
+            <path d="M23 4.2v3.6a1.5 1.5 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.4"></path>
+          </svg>
+        </div>
+      </div>
+
+      <header data-component-id="header-secondary" data-component-type="header" data-component-variant="secondary-screen" class="w-full h-header-height px-5 flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../01_my_progress_statistics_overview/code.html" aria-label="Back to My Progress" class="inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-full text-primary-text hover:bg-subtle-surface active:scale-95 transition-all duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text truncate">Vocabulary Mastery</h1>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-5 pt-4 pb-[104px] flex flex-col gap-4">
+
+      <!-- SECTION 1: VOCABULARY BREAKDOWN -->
+      <section class="bg-surface rounded-lg p-4 border border-divider/60 shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-4" aria-label="Vocabulary breakdown">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Vocabulary Breakdown</h2>
+          <span id="donut-selected-label" class="font-label text-label-sm font-bold text-secondary-text">Tap category</span>
+        </div>
+
+        <div class="flex items-center gap-5">
+          <!-- SVG Donut Chart (Circumference = 2 * pi * 46 ≈ 289) -->
+          <div class="relative w-[128px] h-[128px] shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#F1F5F9" stroke-width="14"></circle>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="133 289" stroke-dashoffset="0"></circle>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#2563EB" stroke-width="14" stroke-dasharray="55 289" stroke-dashoffset="-135"></circle>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#FF8200" stroke-width="14" stroke-dasharray="64 289" stroke-dashoffset="-192"></circle>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#CBD5E1" stroke-width="14" stroke-dasharray="35 289" stroke-dashoffset="-258"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span data-ui="learned" data-design-text-token="large-stat" class="font-large text-large-stat text-primary-text tabular-nums leading-none">248</span>
+              <span class="font-label text-label-sm text-secondary-text">Words</span>
+            </div>
+          </div>
+
+          <!-- Interactive Legend -->
+          <div class="flex-1 flex flex-col gap-1.5">
+            <button type="button" data-cat="Mastered: 114 words (46%)" class="vocab-cat flex items-center justify-between px-2 py-1 rounded-sm hover:bg-subtle-surface transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text font-semibold">Mastered</span>
+              </div>
+              <span data-ui="mastered" data-design-text-token="label-md" class="font-label text-label-md font-bold text-primary-text tabular-nums">114</span>
+            </button>
+            <button type="button" data-cat="Reviewing: 48 words (19%)" class="vocab-cat flex items-center justify-between px-2 py-1 rounded-sm hover:bg-subtle-surface transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue shrink-0"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text font-semibold">Reviewing</span>
+              </div>
+              <span data-ui="reviewing" data-design-text-token="label-md" class="font-label text-label-md font-bold text-primary-text tabular-nums">48</span>
+            </button>
+            <button type="button" data-cat="Learning: 54 words (22%)" class="vocab-cat flex items-center justify-between px-2 py-1 rounded-sm hover:bg-subtle-surface transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text font-semibold">Learning</span>
+              </div>
+              <span data-ui="learning" data-design-text-token="label-md" class="font-label text-label-md font-bold text-primary-text tabular-nums">54</span>
+            </button>
+            <button type="button" data-cat="New: 32 words (13%)" class="vocab-cat flex items-center justify-between px-2 py-1 rounded-sm hover:bg-subtle-surface transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-outline/50 shrink-0"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text font-semibold">New</span>
+              </div>
+              <span data-ui="new" data-design-text-token="label-md" class="font-label text-label-md font-bold text-primary-text tabular-nums">32</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: RETENTION RATE (30 Days) -->
+      <section class="bg-surface rounded-lg p-4 border border-divider/60 shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-3" aria-label="Retention rate">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Retention Rate</h2>
+            <span id="retention-point-label" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Last 30 days · Current: 82%</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm font-bold tabular-nums shrink-0">+6 pts</span>
+        </div>
+
+        <svg class="w-full h-[108px]" viewBox="0 0 320 108" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="retArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF8200" stop-opacity="0.22"></stop>
+              <stop offset="100%" stop-color="#FF8200" stop-opacity="0.02"></stop>
+            </linearGradient>
+          </defs>
+          <line x1="20" y1="20" x2="304" y2="20" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+          <line x1="20" y1="54" x2="304" y2="54" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+          <line x1="20" y1="86" x2="304" y2="86" stroke="#E2E8F0"></line>
+          <g id="retention-plot">
+            <path d="M28 70 C70 66, 95 56, 130 50 C165 44, 195 40, 230 32 C260 26, 280 24, 296 22 L296 86 L28 86 Z" fill="url(#retArea)"></path>
+            <path d="M28 70 C70 66, 95 56, 130 50 C165 44, 195 40, 230 32 C260 26, 280 24, 296 22" stroke="#FF8200" stroke-width="3" stroke-linecap="round"></path>
+            <circle class="ret-dot cursor-pointer" data-info="Day 1: 76%" cx="28" cy="70" r="5" fill="#FFFFFF" stroke="#FF8200" stroke-width="2.5"></circle>
+            <circle class="ret-dot cursor-pointer" data-info="Day 10: 78%" cx="116" cy="53" r="5" fill="#FFFFFF" stroke="#FF8200" stroke-width="2.5"></circle>
+            <circle class="ret-dot cursor-pointer" data-info="Day 20: 80%" cx="206" cy="37" r="5" fill="#FFFFFF" stroke="#FF8200" stroke-width="2.5"></circle>
+            <circle class="ret-dot cursor-pointer" data-info="Today: 82%" cx="296" cy="22" r="6" fill="#FF8200" stroke="#FFFFFF" stroke-width="2"></circle>
+          </g>
+          <text x="28" y="102" text-anchor="middle" fill="#64748B" font-size="10" font-family="Nunito Sans, sans-serif">30d ago</text>
+          <text x="116" y="102" text-anchor="middle" fill="#64748B" font-size="10" font-family="Nunito Sans, sans-serif">20d ago</text>
+          <text x="206" y="102" text-anchor="middle" fill="#64748B" font-size="10" font-family="Nunito Sans, sans-serif">10d ago</text>
+          <text x="292" y="102" text-anchor="middle" fill="#9A3412" font-size="10" font-weight="700" font-family="Nunito Sans, sans-serif">Today</text>
+        </svg>
+      </section>
+
+      <!-- SECTION 3: UPCOMING REVIEWS -->
+      <section class="bg-surface rounded-lg p-4 border border-divider/60 shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-2.5" aria-label="Upcoming reviews">
+        <h2 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Upcoming Reviews</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-orange-surface rounded-md p-2.5 border border-orange-pastel text-center">
+            <span class="font-label text-label-sm font-bold text-on-orange-pastel block">Today</span>
+            <span data-ui="due" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text tabular-nums">18 words</span>
+          </div>
+          <div class="bg-subtle-surface rounded-md p-2.5 text-center">
+            <span class="font-label text-label-sm font-semibold text-primary-text/80 block">Tomorrow</span>
+            <span data-ui="tomorrow" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text tabular-nums">12 words</span>
+          </div>
+          <div class="bg-subtle-surface rounded-md p-2.5 text-center">
+            <span class="font-label text-label-sm font-semibold text-primary-text/80 block">Next 7 days</span>
+            <span data-ui="upcoming" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text tabular-nums">65 words</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WORDS NEEDING ATTENTION -->
+      <section class="flex flex-col gap-2.5" aria-label="Words needing attention">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Từ cần củng cố</h2>
+          <a data-ui="all" href="../03_vocabulary_mastery/code.html?book=weak" class="font-label text-label-md font-bold text-on-orange-pastel hover:underline">View All</a>
+        </div>
+
+        <div class="bg-surface rounded-lg border border-divider/60 shadow-[0_2px_12px_rgba(15,23,42,0.04)] divide-y divide-divider/60">
+          <div class="px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" aria-label="Play pronunciation for Resilience" class="w-8 h-8 rounded-full bg-orange-pastel text-on-orange-pastel flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+              </button>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Resilience</span>
+                <span class="font-label text-label-sm text-secondary-text">/rɪˈzɪliəns/</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm font-bold tabular-nums shrink-0">42% recall</span>
+          </div>
+
+          <div class="px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" aria-label="Play pronunciation for Perseverance" class="w-8 h-8 rounded-full bg-orange-pastel text-on-orange-pastel flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+              </button>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Perseverance</span>
+                <span class="font-label text-label-sm text-secondary-text">/ˌpɜːsɪˈvɪərəns/</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm font-bold tabular-nums shrink-0">50% recall</span>
+          </div>
+
+          <div class="px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" aria-label="Play pronunciation for Ambiguous" class="w-8 h-8 rounded-full bg-orange-pastel text-on-orange-pastel flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+              </button>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Ambiguous</span>
+                <span class="font-label text-label-sm text-secondary-text">/æmˈbɪɡjuəs/</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-orange-pastel text-on-orange-pastel font-label text-label-sm font-bold tabular-nums shrink-0">58% recall</span>
+          </div>
+
+          <div class="px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" aria-label="Play pronunciation for Eloquent" class="w-8 h-8 rounded-full bg-orange-pastel text-on-orange-pastel flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+              </button>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Eloquent</span>
+                <span class="font-label text-label-sm text-secondary-text">/ˈeləkwənt/</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-orange-pastel text-on-orange-pastel font-label text-label-sm font-bold tabular-nums shrink-0">62% recall</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTION 5: STICKY PRIMARY ACTION -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-[390px] px-5 pt-3 pb-5 bg-surface/95 backdrop-blur-md border-t border-divider z-30" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px);">
+      <a data-ui="weak" href="../02_review_setup_thi_t_l_p/code.html?mode=mistakes" class="w-full h-12 rounded-full bg-primary text-white font-label text-button-label font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(255,130,0,0.28)] hover:bg-bright-orange active:scale-[0.98] transition-all duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">style</span>
+        <span>Ôn từ hay sai</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var catLabel = document.getElementById('donut-selected-label');
+      Array.prototype.slice.call(document.querySelectorAll('.vocab-cat')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          catLabel.textContent = btn.getAttribute('data-cat');
+        });
+      });
+
+      var retLabel = document.getElementById('retention-point-label');
+      Array.prototype.slice.call(document.querySelectorAll('.ret-dot')).forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          retLabel.textContent = dot.getAttribute('data-info');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

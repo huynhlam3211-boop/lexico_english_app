@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI Writing Assistant — Lexico</title>
+  <script src="../shared/vendor/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF8200',
+        'on-primary': '#0F172A',
+        'bright-orange': '#FF951F',
+        'light-orange': '#FFB347',
+        'soft-orange': '#FFD099',
+        'pastel-orange': '#FFE5CC',
+        'orange-pastel': '#FFE5CC',
+        'on-orange-pastel': '#9A3412',
+        'orange-surface': '#FFF5E9',
+        'orange-text': '#D95800',
+        'chart-orange': '#FFD099',
+        'primary-container': '#FFE5CC',
+        'on-primary-container': '#9A3412',
+        'reward-gold': '#FACC15',
+        'blue': '#2563EB',
+        'light-blue': '#D8DEFF',
+        'on-light-blue': '#1E40AF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8DEFF',
+        'on-secondary-container': '#1E40AF',
+        'purple': '#7C3AED',
+        'light-purple': '#EBD8FF',
+        'on-light-purple': '#5B21B6',
+        'tertiary': '#7C3AED',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBD8FF',
+        'on-tertiary-container': '#5B21B6',
+        'background': '#F8F9FD',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8F9FD',
+        'subtle-surface': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'divider': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'primary-text': '#0F172A',
+        'secondary-text': '#64748B',
+        'on-surface-variant': '#334155',
+        'on-surface-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'section-gap': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'header-height': '64px',
+        'nav-height': '64px',
+        'nav-clearance': '96px',
+      },
+      fontFamily: {
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'large': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'secondary': ['"Nunito Sans"', 'sans-serif'],
+        'caption': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'large-stat': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'section-title': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'secondary-text': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="../shared/vendor/nunito.css" rel="stylesheet">
+  <link href="../shared/vendor/symbols.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-enter { animation: slideUpSheet 0.24s cubic-bezier(0.2, 0, 0, 1) forwards; }
+  </style>
+  <link rel="stylesheet" href="../shared/prototype.css">
+  <script defer src="../shared/routes.js"></script>
+  <script defer src="../shared/audio.js"></script>
+  <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/vocabulary.js"></script>
+  <script defer src="../shared/write.js"></script>
+
+  <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
+</head>
+<body data-page="assistant" class="bg-subtle-surface text-primary-text font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-[393px] min-h-[852px] bg-background flex flex-col relative overflow-hidden shadow-[0_0_40px_rgba(15,23,42,0.06)]">
+
+    <!-- Background: Writing Editor Context -->
+    <div class="sticky top-0 z-10 w-full bg-surface border-b border-divider shrink-0" style="padding-top: env(safe-area-inset-top, 0px);">
+      <div aria-hidden="true" class="w-full px-6 pt-2.5 pb-1 flex items-center justify-between select-none" style="min-height: max(env(safe-area-inset-top, 0px), 52px);">
+        <span class="font-title text-label-lg font-bold text-primary-text tracking-tight leading-none w-12">9:41</span>
+        <div class="w-[112px] h-8 rounded-full bg-primary-text flex items-center justify-end pr-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary-text ring-1 ring-on-surface-variant/40"></span>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-primary-text w-12">
+          <svg class="w-4 h-3" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="4.5" y="6" width="3" height="6" rx="1"></rect><rect x="9" y="3.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="1" width="3" height="11" rx="1"></rect>
+          </svg>
+          <svg class="w-3.5 h-3" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6-2a5.2 5.2 0 0 1 7.2 0 .75.75 0 1 1-1.06 1.06 3.7 3.7 0 0 0-5.08 0A.75.75 0 1 1 4.4 7.6Zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0 .75.75 0 1 1-1.06 1.06 7.7 7.7 0 0 0-10.68 0A.75.75 0 0 1 1.6 4.8Z"></path>
+          </svg>
+          <svg class="w-6 h-3" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"></rect>
+            <rect x="2.2" y="2.2" width="17.5" height="7.6" rx="1.6" fill="currentColor"></rect>
+            <path d="M23 4.2v3.6a1.5 1.5 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.4"></path>
+          </svg>
+        </div>
+      </div>
+
+      <header class="w-full h-header-height px-page-margin flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-full text-primary-text">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </span>
+          <span data-ui="title" class="font-title text-title-md text-primary-text">My Daily Routine</span>
+        </div>
+        <span data-ui="words" class="px-3 py-1 rounded-full bg-orange-pastel text-on-orange-pastel font-label text-label-md font-bold tabular-nums">86 / 120 words</span>
+      </header>
+    </div>
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-md opacity-70" aria-hidden="true">
+      <div class="bg-surface rounded-md border border-divider p-gutter-lg">
+        <p data-ui="draft" class="font-body text-body-md text-primary-text leading-relaxed">
+          Every morning, I usually wake up at 6:30 a.m. and drink a glass of warm water before going for a short walk. After breakfast, I start working on my study tasks while my mind feels fresh and productive...
+        </p>
+      </div>
+    </main>
+
+    <!-- Dim Backdrop -->
+    <div class="absolute inset-0 z-20 bg-primary-text/40 backdrop-blur-[1px]" aria-hidden="true"></div>
+
+    <!-- Rounded Bottom Sheet Overlay -->
+    <section role="dialog" aria-label="AI Writing Assistant" class="sheet-enter absolute bottom-0 inset-x-0 z-30 bg-surface rounded-t-xl shadow-[0_-12px_36px_rgba(15,23,42,0.16)] px-page-margin pt-3 pb-5 flex flex-col gap-gutter-md" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px);">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1.5 rounded-full bg-divider mx-auto" aria-hidden="true"></div>
+
+      <!-- Header with Orange AI Sparkle Icon -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-full bg-orange-pastel flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-md" class="font-title text-headline-md text-primary-text">AI Writing Assistant</h1>
+            <span data-ui="subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Guided tips for “My Daily Routine”</span>
+          </div>
+        </div>
+        <a href="../04_writing_editor/code.html" aria-label="Dismiss AI Assistant" class="w-9 h-9 rounded-full bg-subtle-surface text-secondary-text flex items-center justify-center hover:text-primary-text transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </a>
+      </div>
+
+      <!-- Three Assistance Options -->
+      <div class="grid grid-cols-3 gap-gutter-sm" role="tablist" aria-label="AI assistance options">
+        <button type="button" data-mode="brainstorm" class="ai-opt h-full p-2.5 rounded-md bg-orange-surface border-2 border-primary flex flex-col items-center text-center gap-1 transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lightbulb</span>
+          <span class="font-label text-label-sm font-bold text-on-orange-pastel">Tìm ý tưởng</span>
+        </button>
+
+        <button type="button" data-mode="vocab" class="ai-opt h-full p-2.5 rounded-md bg-background border border-divider flex flex-col items-center text-center gap-1 hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">translate</span>
+          <span class="font-label text-label-sm font-bold text-primary-text">Gợi ý từ vựng</span>
+        </button>
+
+        <button type="button" data-mode="structure" class="ai-opt h-full p-2.5 rounded-md bg-background border border-divider flex flex-col items-center text-center gap-1 hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+          <span class="font-label text-label-sm font-bold text-primary-text">Cải thiện cấu trúc câu</span>
+        </button>
+      </div>
+
+      <!-- Context-Aware Suggestions -->
+      <div id="ai-suggestions" class="flex flex-col gap-gutter-sm">
+        <div class="bg-background rounded-md p-3.5 border border-divider/80 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-orange-pastel text-on-orange-pastel font-label text-label-sm font-bold">
+              Gợi ý triển khai
+            </span>
+            <span class="font-label text-label-sm text-secondary-text">Thêm chi tiết</span>
+          </div>
+          <p id="sugg-1" data-design-text-token="body-sm" class="font-body text-body-sm text-primary-text text-pretty">
+            Giải thích loại sách hoặc nhạc nào giúp bạn thư giãn buổi tối và vì sao điều đó giúp bạn ngủ ngon hơn.
+          </p>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <a href="../04_writing_editor/code.html" class="px-3 py-1.5 rounded-full bg-surface border border-divider font-label text-label-sm font-bold text-secondary-text hover:text-primary-text">
+              Dismiss
+            </a>
+            <a data-ui="hint" href="../04_writing_editor/code.html" class="px-3.5 py-1.5 rounded-full bg-primary font-label text-label-sm font-bold text-surface">
+              Use Hint
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-background rounded-md p-3.5 border border-divider/80 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-orange-pastel text-on-orange-pastel font-label text-label-sm font-bold">
+              Mẹo nối ý
+            </span>
+            <span class="font-label text-label-sm text-secondary-text">Flow</span>
+          </div>
+          <p id="sugg-2" data-design-text-token="body-sm" class="font-body text-body-sm text-primary-text text-pretty">
+            Try connecting your afternoon and evening with: “Once my afternoon study session ends, I look forward to...”
+          </p>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <a href="../04_writing_editor/code.html" class="px-3 py-1.5 rounded-full bg-surface border border-divider font-label text-label-sm font-bold text-secondary-text hover:text-primary-text">
+              Dismiss
+            </a>
+            <a data-ui="phrase" href="../04_writing_editor/code.html" class="px-3.5 py-1.5 rounded-full bg-primary font-label text-label-sm font-bold text-surface">
+              Use Phrase
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Dismiss Action -->
+      <a href="../04_writing_editor/code.html" class="w-full h-11 rounded-full bg-subtle-surface text-primary-text font-label text-button-label inline-flex items-center justify-center hover:bg-divider transition-colors">
+        Về bài viết
+      </a>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const opts = document.querySelectorAll('.ai-opt');
+      const s1 = document.getElementById('sugg-1');
+      const s2 = document.getElementById('sugg-2');
+
+      const content = {
+        brainstorm: [
+          'Giải thích loại sách hoặc nhạc nào giúp bạn thư giãn buổi tối và vì sao điều đó giúp bạn ngủ ngon hơn.',
+          'Try connecting your afternoon and evening with: “Once my afternoon study session ends, I look forward to...”'
+        ],
+        vocab: [
+          'Replace “feeling fresh” with stronger words like “refreshed”, “focused”, or “clear-headed”.',
+          'Try using “recharge my energy” or “peaceful evening routine” to enrich your final sentence.'
+        ],
+        structure: [
+          'Combine short sentences smoothly: “After drinking warm water, I take a brisk morning walk to clear my mind.”',
+          'Start your closing sentence with “Above all,” to emphasize why evening is your favorite time.'
+        ]
+      };
+
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          opts.forEach((b) => {
+            b.className = 'ai-opt h-full p-2.5 rounded-md bg-background border border-divider flex flex-col items-center text-center gap-1 hover:border-primary transition-colors';
+            b.querySelector('span:last-child').className = 'font-label text-label-sm font-bold text-primary-text';
+          });
+          btn.className = 'ai-opt h-full p-2.5 rounded-md bg-orange-surface border-2 border-primary flex flex-col items-center text-center gap-1 transition-colors';
+          btn.querySelector('span:last-child').className = 'font-label text-label-sm font-bold text-on-orange-pastel';
+
+          const pair = content[btn.dataset.mode];
+          s1.textContent = pair[0];
+          s2.textContent = pair[1];
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

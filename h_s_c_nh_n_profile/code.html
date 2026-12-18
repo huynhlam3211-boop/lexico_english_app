@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hồ sơ cá nhân — Lexico</title>
+  <script src="../shared/vendor/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF8200',
+        'on-primary': '#0F172A',
+        'bright-orange': '#FF951F',
+        'light-orange': '#FFB347',
+        'soft-orange': '#FFD099',
+        'pastel-orange': '#FFE5CC',
+        'orange-pastel': '#FFE5CC',
+        'on-orange-pastel': '#9A3412',
+        'orange-surface': '#FFF5E9',
+        'orange-text': '#D95800',
+        'chart-orange': '#FFD099',
+        'primary-container': '#FFE5CC',
+        'on-primary-container': '#9A3412',
+        'reward-gold': '#FACC15',
+        'blue': '#2563EB',
+        'light-blue': '#D8DEFF',
+        'on-light-blue': '#1E40AF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8DEFF',
+        'on-secondary-container': '#1E40AF',
+        'purple': '#7C3AED',
+        'light-purple': '#EBD8FF',
+        'on-light-purple': '#5B21B6',
+        'tertiary': '#7C3AED',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBD8FF',
+        'on-tertiary-container': '#5B21B6',
+        'background': '#F8F9FD',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8F9FD',
+        'subtle-surface': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'divider': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'primary-text': '#0F172A',
+        'secondary-text': '#64748B',
+        'on-surface-variant': '#334155',
+        'on-surface-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'section-gap': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'header-height': '64px',
+        'nav-height': '64px',
+        'nav-clearance': '96px',
+      },
+      fontFamily: {
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'large': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'secondary': ['"Nunito Sans"', 'sans-serif'],
+        'caption': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'large-stat': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'section-title': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'secondary-text': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="../shared/vendor/nunito.css" rel="stylesheet">
+  <link href="../shared/vendor/symbols.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../shared/prototype.css">
+  <script defer src="../shared/routes.js"></script>
+  <script defer src="../shared/audio.js"></script>
+  <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/progress.js"></script>
+
+  <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
+</head>
+<body data-page="profile" class="bg-subtle-surface text-primary-text font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-[390px] min-h-[884px] bg-background flex flex-col relative shadow-[0_0_40px_rgba(15,23,42,0.06)]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Top Chrome: Responsive iOS Safe Area + 64px Opaque White Header -->
+    <div class="sticky top-0 z-20 w-full bg-surface border-b border-divider shrink-0" style="padding-top: env(safe-area-inset-top, 0px);">
+      <!-- iOS Dynamic Island / Notch Safe Area & Realistic Status Bar -->
+      <div aria-hidden="true" class="w-full px-6 pt-2.5 pb-1 flex items-center justify-between select-none" style="min-height: max(env(safe-area-inset-top, 0px), 52px);">
+        <span class="font-title text-label-lg font-bold text-primary-text tracking-tight leading-none w-12">9:41</span>
+        <div class="w-[112px] h-8 rounded-full bg-primary-text flex items-center justify-end pr-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary-text ring-1 ring-on-surface-variant/40"></span>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-primary-text w-12">
+          <svg class="w-4 h-3" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1"></rect>
+            <rect x="4.5" y="6" width="3" height="6" rx="1"></rect>
+            <rect x="9" y="3.5" width="3" height="8.5" rx="1"></rect>
+            <rect x="13.5" y="1" width="3" height="11" rx="1"></rect>
+          </svg>
+          <svg class="w-3.5 h-3" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6-2a5.2 5.2 0 0 1 7.2 0 .75.75 0 1 1-1.06 1.06 3.7 3.7 0 0 0-5.08 0A.75.75 0 1 1 4.4 7.6Zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0 .75.75 0 1 1-1.06 1.06 7.7 7.7 0 0 0-10.68 0A.75.75 0 0 1 1.6 4.8Z"></path>
+          </svg>
+          <svg class="w-6 h-3" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"></rect>
+            <rect x="2.2" y="2.2" width="17.5" height="7.6" rx="1.6" fill="currentColor"></rect>
+            <path d="M23 4.2v3.6a1.5 1.5 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.4"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Standardized 64px Secondary Header -->
+      <header data-component-id="header-secondary" data-component-type="header" data-component-variant="secondary-screen" class="w-full h-header-height px-page-margin flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../trang_ch_th_n_i_b_t_variant_2/code.html" aria-label="Quay lại" class="inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-full text-primary-text hover:bg-subtle-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="card-title" class="font-title text-card-title text-primary-text truncate">Hồ sơ cá nhân</h1>
+        </div>
+        <button id="edit-profile-btn" type="button" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-orange-pastel text-on-orange-pastel font-label text-label-md font-bold hover:bg-soft-orange/60 transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+          <span>Chỉnh sửa</span>
+        </button>
+      </header>
+    </div>
+
+    <!-- Main Profile Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-8 flex flex-col gap-section-gap">
+
+      <!-- 1. Hero Identity Card -->
+      <section class="bg-surface rounded-lg p-5 border border-divider/60 shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col items-center text-center gap-3" aria-label="Thông tin cá nhân">
+        <div class="relative">
+          <img src="../new_material/Orange%20Bear%20Mullet%20Avatar.png" alt="Ảnh đại diện Huỳnh Lâm" class="w-24 h-24 rounded-full object-cover border-4 border-orange-pastel shadow-[0_6px_18px_rgba(255,130,0,0.18)]">
+          <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-primary text-white border-2 border-surface flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <h2 id="profile-name" data-design-text-token="page-title" class="font-title text-page-title text-primary-text">Huỳnh Lâm</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Học viên tích cực · Trình độ B1</span>
+        </div>
+
+        <!-- Compact 3-Stat Strip -->
+        <div class="w-full grid grid-cols-3 gap-2 pt-2 border-t border-divider/60">
+          <div class="bg-orange-surface rounded-md py-2.5 px-2 flex flex-col items-center gap-0.5">
+            <span data-ui="streak" data-design-text-token="title-lg" class="font-title text-title-lg text-on-orange-pastel tabular-nums">7 ngày</span>
+            <span class="font-label text-label-sm text-on-orange-pastel">Chuỗi học</span>
+          </div>
+          <div class="bg-subtle-surface rounded-md py-2.5 px-2 flex flex-col items-center gap-0.5">
+            <span data-ui="learned" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text tabular-nums">248</span>
+            <span class="font-label text-label-sm text-primary-text/80">Từ đã học</span>
+          </div>
+          <div class="bg-secondary-container/60 rounded-md py-2.5 px-2 flex flex-col items-center gap-0.5">
+            <span data-ui="xp" data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary-container tabular-nums">1,280</span>
+            <span class="font-label text-label-sm text-on-secondary-container">Tổng XP</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Learning Profile Details -->
+      <section class="bg-surface rounded-lg p-4 border border-divider/60 shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-3" aria-label="Thông tin học tập">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Thông tin học tập</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm font-bold">Đang hoạt động</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="px-3.5 py-3 rounded-md bg-subtle-surface flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-primary-text/80">Ngày sinh</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text tabular-nums">20/02/2006</span>
+          </div>
+          <div class="px-3.5 py-3 rounded-md bg-orange-surface flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-orange-pastel">Mục tiêu lộ trình</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-orange-pastel">C2 · Thành thạo</span>
+          </div>
+          <div class="px-3.5 py-3 rounded-md bg-light-blue/50 flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-light-blue">Trình độ hiện tại</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-light-blue">B1 · Trung cấp</span>
+          </div>
+          <div class="px-3.5 py-3 rounded-md bg-light-purple/50 flex items-center justify-between gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-light-purple shrink-0">Lĩnh vực quan tâm</span>
+            <div class="flex flex-wrap items-center justify-end gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-light-purple font-label text-label-sm font-bold">Technology</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-light-purple font-label text-label-sm font-bold">Healthcare</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Study Settings -->
+      <section class="bg-surface rounded-lg p-4 border border-divider/60 shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col divide-y divide-divider/60" aria-label="Cài đặt học tập">
+        <h3 data-design-text-token="section-title" class="font-title text-section-title text-primary-text pb-2">Cài đặt học tập</h3>
+
+        <!-- Daily Reminder Toggle -->
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-full bg-orange-pastel text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Nhắc nhở hằng ngày</span>
+              <span class="font-label text-label-sm text-secondary-text">Mỗi ngày lúc 20:00</span>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Bật tắt nhắc nhở hằng ngày" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 transition-colors flex items-center justify-end shrink-0">
+            <span class="w-5 h-5 rounded-full bg-surface shadow-sm"></span>
+          </button>
+        </div>
+
+        <!-- Daily Goal Selector -->
+        <button id="daily-goal-btn" type="button" class="py-3 w-full flex items-center justify-between gap-3 text-left hover:bg-subtle-surface/50 rounded-sm transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-full bg-light-blue text-blue flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">flag</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Mục tiêu mỗi ngày</span>
+              <span class="font-label text-label-sm text-secondary-text">Nhấn để thay đổi số từ</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span id="daily-goal-value" data-design-text-token="label-md" class="font-label text-label-md font-bold text-on-orange-pastel tabular-nums">15 từ / ngày</span>
+            <span class="material-symbols-outlined text-[18px] text-secondary-text" aria-hidden="true">chevron_right</span>
+          </div>
+        </button>
+
+        <!-- Sound Toggle -->
+        <div class="pt-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Âm thanh phát âm</span>
+              <span class="font-label text-label-sm text-secondary-text">Tự động phát khi mở thẻ</span>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Bật tắt âm thanh phát âm" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 transition-colors flex items-center justify-end shrink-0">
+            <span class="w-5 h-5 rounded-full bg-surface shadow-sm"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Quick Links to Progress & Achievements -->
+      <section class="grid grid-cols-2 gap-3" aria-label="Lối tắt tiến độ">
+        <a href="../01_my_progress_statistics_overview/code.html" class="bg-surface rounded-md p-3.5 border border-divider/60 shadow-[0_2px_10px_rgba(15,23,42,0.03)] flex items-center gap-2.5 hover:border-primary/40 transition-colors">
+          <span class="w-9 h-9 rounded-full bg-orange-pastel text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">insights</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Thống kê</span>
+            <span class="font-label text-label-sm text-secondary-text">Xem tiến độ</span>
+          </div>
+        </a>
+        <a href="../05_achievements/code.html" class="bg-surface rounded-md p-3.5 border border-divider/60 shadow-[0_2px_10px_rgba(15,23,42,0.03)] flex items-center gap-2.5 hover:border-primary/40 transition-colors">
+          <span class="w-9 h-9 rounded-full bg-light-purple text-purple flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Huy hiệu</span>
+            <span data-ui="badges" class="font-label text-label-sm text-secondary-text">6 / 12 đã mở</span>
+          </div>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal" hidden class="fixed inset-0 z-40 bg-primary-text/35 backdrop-blur-[1px] flex items-end justify-center">
+      <div class="w-[390px] bg-surface rounded-t-xl p-5 flex flex-col gap-4 shadow-[0_-12px_32px_rgba(15,23,42,0.16)]" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-headline-md text-primary-text">Chỉnh sửa tên hiển thị</h3>
+          <button id="close-edit-modal" type="button" aria-label="Đóng" class="w-9 h-9 rounded-full bg-subtle-surface text-secondary-text flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <input id="name-input" type="text" value="Huỳnh Lâm" class="w-full h-11 px-3.5 rounded-md border border-divider bg-subtle-surface font-body text-body-md text-primary-text focus:border-primary focus:ring-primary">
+        <button id="save-profile-btn" type="button" class="w-full h-11 rounded-full bg-primary text-white font-label text-button-label font-extrabold">Lưu thay đổi</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Toggle switches
+      Array.prototype.slice.call(document.querySelectorAll('.toggle-switch')).forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', checked ? 'false' : 'true');
+          sw.classList.toggle('bg-primary', !checked);
+          sw.classList.toggle('justify-end', !checked);
+          sw.classList.toggle('bg-outline/40', checked);
+          sw.classList.toggle('justify-start', checked);
+        });
+      });
+
+      // Edit profile modal
+      var modal = document.getElementById('edit-modal');
+      var openBtn = document.getElementById('edit-profile-btn');
+      var closeBtn = document.getElementById('close-edit-modal');
+      var saveBtn = document.getElementById('save-profile-btn');
+      var nameInput = document.getElementById('name-input');
+      var profileName = document.getElementById('profile-name');
+
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          modal.hidden = false;
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          modal.hidden = true;
+        });
+      }
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          var v = (nameInput.value || '').trim();
+          if (v) profileName.textContent = v;
+          modal.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

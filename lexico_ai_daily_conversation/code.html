@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lexico — AI Daily Conversation</title>
+  <script src="../shared/vendor/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF8200',
+        'on-primary': '#0F172A',
+        'bright-orange': '#FF951F',
+        'light-orange': '#FFB347',
+        'soft-orange': '#FFD099',
+        'pastel-orange': '#FFE5CC',
+        'orange-pastel': '#FFE5CC',
+        'on-orange-pastel': '#9A3412',
+        'orange-surface': '#FFF5E9',
+        'orange-text': '#D95800',
+        'chart-orange': '#FFD099',
+        'primary-container': '#FFE5CC',
+        'on-primary-container': '#9A3412',
+        'reward-gold': '#FACC15',
+        'blue': '#2563EB',
+        'light-blue': '#D8DEFF',
+        'on-light-blue': '#1E40AF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8DEFF',
+        'on-secondary-container': '#1E40AF',
+        'purple': '#7C3AED',
+        'light-purple': '#EBD8FF',
+        'on-light-purple': '#5B21B6',
+        'tertiary': '#7C3AED',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBD8FF',
+        'on-tertiary-container': '#5B21B6',
+        'background': '#F8F9FD',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8F9FD',
+        'subtle-surface': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'divider': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'primary-text': '#0F172A',
+        'secondary-text': '#64748B',
+        'on-surface-variant': '#334155',
+        'on-surface-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'section-gap': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'header-height': '64px',
+        'nav-height': '64px',
+        'nav-clearance': '96px',
+      },
+      fontFamily: {
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'large': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'secondary': ['"Nunito Sans"', 'sans-serif'],
+        'caption': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'large-stat': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'section-title': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'secondary-text': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="../shared/vendor/nunito.css" rel="stylesheet">
+  <link href="../shared/vendor/symbols.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <link rel="stylesheet" href="../shared/prototype.css">
+  <script defer src="../shared/routes.js"></script>
+  <script defer src="../shared/audio.js"></script>
+  <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/speak.js"></script>
+
+  <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
+</head>
+<body data-page="chat" class="bg-subtle-surface text-primary-text font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-[393px] min-h-[852px] flex flex-col relative shadow-[0_0_40px_rgba(15,23,42,0.08)]" style="background-color: #F5F8F2; background-image: radial-gradient(circle at 10% 8%, #C5E8FA 0%, transparent 48%), radial-gradient(circle at 92% 10%, #FFF5DF 0%, transparent 50%), radial-gradient(circle at 50% 95%, #E3F2D5 0%, transparent 58%);">
+
+    <!-- Top Safe Area + Compact Header -->
+    <div class="sticky top-0 z-20 w-full shrink-0" style="padding-top: env(safe-area-inset-top, 0px);">
+      <!-- iOS Dynamic Island / Notch Safe Area & Status Bar -->
+      <div aria-hidden="true" class="w-full px-6 pt-2.5 pb-1 flex items-center justify-between select-none" style="min-height: max(env(safe-area-inset-top, 0px), 52px);">
+        <span class="font-title text-label-lg font-bold text-primary-text tracking-tight leading-none w-12">9:41</span>
+        <div class="w-[112px] h-8 rounded-full bg-primary-text flex items-center justify-end pr-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary-text ring-1 ring-on-surface-variant/40"></span>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-primary-text w-12">
+          <svg class="w-4 h-3" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1"></rect>
+            <rect x="4.5" y="6" width="3" height="6" rx="1"></rect>
+            <rect x="9" y="3.5" width="3" height="8.5" rx="1"></rect>
+            <rect x="13.5" y="1" width="3" height="11" rx="1"></rect>
+          </svg>
+          <svg class="w-3.5 h-3" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6-2a5.2 5.2 0 0 1 7.2 0 .75.75 0 1 1-1.06 1.06 3.7 3.7 0 0 0-5.08 0A.75.75 0 1 1 4.4 7.6Zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0 .75.75 0 1 1-1.06 1.06 7.7 7.7 0 0 0-10.68 0A.75.75 0 0 1 1.6 4.8Z"></path>
+          </svg>
+          <svg class="w-6 h-3" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"></rect>
+            <rect x="2.2" y="2.2" width="17.5" height="7.6" rx="1.6" fill="currentColor"></rect>
+            <path d="M23 4.2v3.6a1.5 1.5 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.4"></path>
+          </svg>
+        </div>
+      </div>
+
+    <!-- Compact Symmetrical Header -->
+      <header class="w-full h-14 px-5 flex items-center justify-between shrink-0">
+        <a id="ai-back-btn" href="../conversation_detail/code.html" aria-label="Back" class="w-10 h-10 rounded-full bg-surface shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex items-center justify-center text-primary-text hover:bg-background active:scale-95 transition-all duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex flex-col items-center text-center">
+          <h1 id="ai-topic-title" data-design-text-token="card-title" class="font-title text-card-title font-extrabold text-primary-text leading-tight">
+            Daily Conversation
+          </h1>
+          <span id="ai-topic-subtitle" data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-surface-variant leading-tight">
+            Lesson 5
+          </span>
+        </div>
+
+        <button data-ui="more" type="button" aria-label="Conversation options" class="w-10 h-10 rounded-full bg-surface shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex items-center justify-center text-primary-text hover:bg-background active:scale-95 transition-all duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+        </button>
+      </header>
+    </div>
+
+    <!-- Scrollable Conversation Area -->
+    <main class="flex-1 px-5 pt-4 pb-3 flex flex-col gap-5 overflow-y-auto">
+
+      <!-- AI Message 1 -->
+      <div class="flex items-start gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(255,130,0,0.28)]">
+          <span class="material-symbols-outlined text-[18px] text-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </div>
+        <div class="flex flex-col items-start gap-1 max-w-[82%]">
+          <div class="bg-surface rounded-lg rounded-tl-sm px-4 py-3 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+            <p id="ai-msg-1" data-design-text-token="body" class="font-body text-body text-primary-text leading-relaxed text-pretty">
+              Great! Let&#39;s practice a real-life conversation. I&#39;ll start, you reply.<br>
+              <span class="font-bold text-primary-text">How was your weekend?</span>
+            </p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant pl-1 tabular-nums">10:58 am</span>
+        </div>
+      </div>
+
+      <!-- User Message -->
+      <div class="flex flex-col items-end gap-1 self-end max-w-[82%]">
+        <div class="bg-orange-pastel rounded-lg rounded-tr-sm px-4 py-3 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+          <p id="user-msg-1" data-design-text-token="body" class="font-body text-body text-primary-text leading-relaxed text-pretty">
+            It was great! I went hiking with my friends.
+          </p>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant pr-1 tabular-nums">10:58 am</span>
+      </div>
+
+      <!-- AI Message 2 -->
+      <div class="flex items-start gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(255,130,0,0.28)]">
+          <span class="material-symbols-outlined text-[18px] text-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </div>
+        <div class="flex flex-col items-start gap-1 max-w-[82%]">
+          <div class="bg-surface rounded-lg rounded-tl-sm px-4 py-3 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+            <p id="ai-msg-2" data-design-text-token="body" class="font-body text-body text-primary-text leading-relaxed text-pretty">
+              That sounds fun! What did you see there?
+            </p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant pl-1 tabular-nums">10:59 am</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Immersive Speaking Controls -->
+    <div class="w-full pt-2 pb-2 flex flex-col gap-4 shrink-0" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);">
+
+      <!-- Suggested Responses (Horizontally Aligned Pills) -->
+      <div id="suggested-chips" aria-label="Suggested responses" class="w-full px-5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" class="suggestion-chip shrink-0 h-9 px-4 rounded-full bg-surface/80 border border-primary/35 font-label text-label-md font-semibold text-primary-text hover:bg-surface hover:border-primary transition-colors duration-state-change">
+          A lake
+        </button>
+        <button type="button" class="suggestion-chip shrink-0 h-9 px-4 rounded-full bg-surface/80 border border-primary/35 font-label text-label-md font-semibold text-primary-text hover:bg-surface hover:border-primary transition-colors duration-state-change">
+          Some waterfalls
+        </button>
+        <button type="button" class="suggestion-chip shrink-0 h-9 px-4 rounded-full bg-surface/80 border border-primary/35 font-label text-label-md font-semibold text-primary-text hover:bg-surface hover:border-primary transition-colors duration-state-change">
+          Beautiful view
+        </button>
+      </div>
+
+      <!-- Voice Recording Area -->
+      <div class="w-full flex flex-col items-center gap-2.5 pt-1">
+        <!-- Audio Waveform + Centered 64px Voice Control -->
+        <div class="relative w-full h-20 flex items-center justify-center px-4">
+          <!-- Horizontal Orange Waveform Across Screen -->
+          <div class="w-full flex items-center justify-between gap-1 pointer-events-none select-none" aria-hidden="true">
+            <span class="w-1 h-2.5 rounded-full bg-primary opacity-25"></span>
+            <span class="w-1 h-4 rounded-full bg-primary opacity-35"></span>
+            <span class="w-1 h-7 rounded-full bg-primary opacity-45"></span>
+            <span class="w-1 h-5 rounded-full bg-primary opacity-55"></span>
+            <span class="w-1 h-9 rounded-full bg-primary opacity-70"></span>
+            <span class="w-1 h-12 rounded-full bg-primary opacity-80"></span>
+            <span class="w-1 h-6 rounded-full bg-primary opacity-65"></span>
+            <span class="w-1 h-10 rounded-full bg-primary opacity-85"></span>
+            <span class="w-1 h-14 rounded-full bg-primary opacity-95"></span>
+            <span class="w-1 h-8 rounded-full bg-primary opacity-75"></span>
+            <span class="w-1 h-12 rounded-full bg-primary opacity-85"></span>
+            <span class="w-1 h-6 rounded-full bg-primary opacity-60"></span>
+
+            <!-- Center Spacer for 64px Button -->
+            <div class="w-20 shrink-0"></div>
+
+            <span class="w-1 h-6 rounded-full bg-primary opacity-60"></span>
+            <span class="w-1 h-12 rounded-full bg-primary opacity-85"></span>
+            <span class="w-1 h-8 rounded-full bg-primary opacity-75"></span>
+            <span class="w-1 h-14 rounded-full bg-primary opacity-95"></span>
+            <span class="w-1 h-10 rounded-full bg-primary opacity-85"></span>
+            <span class="w-1 h-6 rounded-full bg-primary opacity-65"></span>
+            <span class="w-1 h-12 rounded-full bg-primary opacity-80"></span>
+            <span class="w-1 h-9 rounded-full bg-primary opacity-70"></span>
+            <span class="w-1 h-5 rounded-full bg-primary opacity-55"></span>
+            <span class="w-1 h-7 rounded-full bg-primary opacity-45"></span>
+            <span class="w-1 h-4 rounded-full bg-primary opacity-35"></span>
+            <span class="w-1 h-2.5 rounded-full bg-primary opacity-25"></span>
+          </div>
+
+          <!-- Centered 64px Circular White Voice Button -->
+          <button id="mic-toggle-btn" type="button" aria-label="Pause speaking" aria-pressed="true" class="absolute left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-surface flex items-center justify-center text-primary hover:scale-105 active:scale-95 transition-transform duration-state-change" style="box-shadow: 0 0 0 8px rgba(255, 130, 0, 0.16), 0 10px 28px rgba(255, 130, 0, 0.34);">
+            <span id="mic-toggle-icon" class="material-symbols-outlined text-[28px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+          </button>
+        </div>
+
+        <!-- Recording Timer Pill -->
+        <div class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface/80 shadow-[0_1px_6px_rgba(15,23,42,0.04)]">
+          <span data-ui="clock" data-design-text-token="label-md" class="font-label text-label-md font-semibold text-primary-text tabular-nums">01:24</span>
+        </div>
+
+        <!-- Recording Status Text -->
+        <p id="recording-status" data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-surface-variant text-center">
+          Listening to you...
+        </p>
+
+        <!-- iPhone Bottom Gesture Indicator -->
+        <div class="w-32 h-1 rounded-full bg-primary-text/20 mt-1" aria-hidden="true"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var topics = Object.assign(Object.create(null), {
+        'weather': {
+          title: 'Daily Conversation',
+          subtitle: 'Unit 1 · Lesson 1',
+          ai1: "Hey, <span class=\"font-bold text-primary-text\">how's it going with you today?</span>",
+          user1: "I'm doing well, just enjoying the weather.",
+          ai2: "That's nice! What's the weather like today?",
+          chips: ['It is sunny today.', 'Cloudy', 'It is raining.']
+        },
+        'daily': {
+          title: 'Daily Conversation',
+          subtitle: 'Lesson 5',
+          ai1: "Great! Let's practice a real-life conversation. I'll start, you reply.<br><span class=\"font-bold text-primary-text\">How was your weekend?</span>",
+          user1: 'It was great! I went hiking with my friends.',
+          ai2: 'That sounds fun! What did you see there?',
+          chips: ['A lake', 'Some waterfalls', 'Beautiful view']
+        },
+        'meet-friend': {
+          title: 'Meet a New Friend',
+          subtitle: 'Unit 1 · Lesson 1',
+          ai1: "Hi! I don't think we've met yet. I'm Alex!<br><span class=\"font-bold text-primary-text\">What's your name?</span>",
+          user1: "Nice to meet you, Alex! I'm Huỳnh Lâm.",
+          ai2: 'Nice to meet you too! What do you like doing in your free time?',
+          chips: ['Reading books', 'Playing badminton', 'Learning languages']
+        },
+        'coffee-shop': {
+          title: 'At a Coffee Shop',
+          subtitle: 'Unit 2 · Lesson 1',
+          ai1: "Hi there! Welcome to Sunny Café.<br><span class=\"font-bold text-primary-text\">What can I get for you today?</span>",
+          user1: 'Could I have an iced latte with oat milk, please?',
+          ai2: 'Sure thing! Would you like that for here or to go?',
+          chips: ['For here, please', 'To go, thanks', 'Medium size']
+        },
+        'bookstore': {
+          title: 'At the Bookstore',
+          subtitle: 'Unit 3 · Lesson 1',
+          ai1: "Hello! Welcome to City Books.<br><span class=\"font-bold text-primary-text\">Are you looking for anything specific?</span>",
+          user1: "Yes, I'm looking for an easy English novel.",
+          ai2: 'Great choice! Do you prefer mystery, travel, or romance?',
+          chips: ['Mystery novels', 'Travel stories', 'Bestsellers']
+        },
+        'school': {
+          title: 'At School',
+          subtitle: 'Unit 4 · Lesson 2',
+          ai1: "Hey! Ready for tomorrow's class?<br><span class=\"font-bold text-primary-text\">Did you finish the presentation?</span>",
+          user1: 'Almost! I just need to practice my part one more time.',
+          ai2: 'Awesome, want to rehearse together after class?',
+          chips: ['Sure, sounds great!', 'At the library?', 'After 3 PM works']
+        },
+        'airport': {
+          title: 'At the Airport',
+          subtitle: 'Unit 5 · Lesson 1',
+          ai1: "Good morning! Ready to check in?<br><span class=\"font-bold text-primary-text\">May I see your passport and ticket?</span>",
+          user1: 'Here you go. Could I have a window seat if available?',
+          ai2: 'Of course! Your flight boards at Gate A45 in 30 minutes.',
+          chips: ['Thank you!', 'Where is Gate A45?', 'Just one carry-on']
+        },
+        'shopping': {
+          title: 'Going Shopping',
+          subtitle: 'Unit 6 · Lesson 1',
+          ai1: "Welcome in! Let me know if you need help.<br><span class=\"font-bold text-primary-text\">What size are you looking for?</span>",
+          user1: 'Thanks! Do you have this jacket in medium?',
+          ai2: 'Yes, we do! Would you like to try it on?',
+          chips: ['Yes, please', 'Where is the fitting room?', 'How much is it?']
+        }
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var key = params.get('topic');
+      if (key && topics[key]) {
+        var data = topics[key];
+        document.getElementById('ai-topic-title').textContent = data.title;
+        document.getElementById('ai-topic-subtitle').textContent = data.subtitle;
+        document.getElementById('ai-msg-1').innerHTML = data.ai1;
+        document.getElementById('user-msg-1').textContent = data.user1;
+        document.getElementById('ai-msg-2').textContent = data.ai2;
+        var chipsEl = document.getElementById('suggested-chips');
+        if (chipsEl) {
+          chipsEl.innerHTML = data.chips.map(function (c) {
+            return '<button type="button" class="suggestion-chip shrink-0 h-9 px-4 rounded-full bg-surface/80 border border-primary/35 font-label text-label-md font-semibold text-primary-text hover:bg-surface hover:border-primary transition-colors duration-state-change">' + c + '</button>';
+          }).join('');
+        }
+        var backBtn = document.getElementById('ai-back-btn');
+        if (backBtn) {
+          backBtn.setAttribute('href', '../conversation_detail/code.html?topic=' + encodeURIComponent(key));
+        }
+      }
+
+      const btn = document.getElementById('mic-toggle-btn');
+      const icon = document.getElementById('mic-toggle-icon');
+      const status = document.getElementById('recording-status');
+      if (btn && icon && status) {
+        btn.addEventListener('click', function () {
+          const recording = btn.getAttribute('aria-pressed') === 'true';
+          const next = !recording;
+          btn.setAttribute('aria-pressed', String(next));
+          btn.setAttribute('aria-label', next ? 'Pause speaking' : 'Start speaking');
+          icon.textContent = next ? 'pause' : 'mic';
+          status.textContent = next ? 'Listening to you...' : 'Start speaking...';
+          btn.style.boxShadow = next
+            ? '0 0 0 8px rgba(255, 130, 0, 0.16), 0 10px 28px rgba(255, 130, 0, 0.34)'
+            : '0 8px 24px rgba(255, 130, 0, 0.22)';
+        });
+      }
+
+      document.querySelectorAll('.suggestion-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const active = chip.classList.contains('bg-primary/15');
+          document.querySelectorAll('.suggestion-chip').forEach(function (c) {
+            c.classList.remove('bg-primary/15', 'border-primary');
+            c.classList.add('bg-surface/80', 'border-primary/35');
+          });
+          if (!active) {
+            chip.classList.remove('bg-surface/80', 'border-primary/35');
+            chip.classList.add('bg-primary/15', 'border-primary');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

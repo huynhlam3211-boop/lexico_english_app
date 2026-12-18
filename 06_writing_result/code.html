@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kết quả bài viết — Lexico</title>
+  <script src="../shared/vendor/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF8200',
+        'on-primary': '#0F172A',
+        'bright-orange': '#FF951F',
+        'light-orange': '#FFB347',
+        'soft-orange': '#FFD099',
+        'pastel-orange': '#FFE5CC',
+        'orange-pastel': '#FFE5CC',
+        'on-orange-pastel': '#9A3412',
+        'orange-surface': '#FFF5E9',
+        'orange-text': '#D95800',
+        'chart-orange': '#FFD099',
+        'primary-container': '#FFE5CC',
+        'on-primary-container': '#9A3412',
+        'reward-gold': '#FACC15',
+        'blue': '#2563EB',
+        'light-blue': '#D8DEFF',
+        'on-light-blue': '#1E40AF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8DEFF',
+        'on-secondary-container': '#1E40AF',
+        'purple': '#7C3AED',
+        'light-purple': '#EBD8FF',
+        'on-light-purple': '#5B21B6',
+        'tertiary': '#7C3AED',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBD8FF',
+        'on-tertiary-container': '#5B21B6',
+        'background': '#F8F9FD',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8F9FD',
+        'subtle-surface': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'divider': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'primary-text': '#0F172A',
+        'secondary-text': '#64748B',
+        'on-surface-variant': '#334155',
+        'on-surface-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'section-gap': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'header-height': '64px',
+        'nav-height': '64px',
+        'nav-clearance': '96px',
+      },
+      fontFamily: {
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'large': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'secondary': ['"Nunito Sans"', 'sans-serif'],
+        'caption': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'large-stat': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'section-title': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'secondary-text': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="../shared/vendor/nunito.css" rel="stylesheet">
+  <link href="../shared/vendor/symbols.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-3d {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      box-shadow: 0 6px 0 #E2E8F0, 0 16px 32px rgba(15, 23, 42, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+    .score-disc-3d {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%);
+      box-shadow: 0 4px 12px rgba(255, 130, 0, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+    .reward-card-3d {
+      background: linear-gradient(180deg, #FFF8F0 0%, #FFEDD5 100%);
+      box-shadow: 0 4px 0 #FFD099, 0 10px 20px rgba(255, 130, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .bolt-3d {
+      background: linear-gradient(180deg, #FF9E2C 0%, #FF8200 100%);
+      box-shadow: 0 3px 0 #D96B00, 0 6px 10px rgba(255, 130, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+  </style>
+  <link rel="stylesheet" href="../shared/prototype.css">
+  <script defer src="../shared/routes.js"></script>
+  <script defer src="../shared/audio.js"></script>
+  <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/vocabulary.js"></script>
+  <script defer src="../shared/write.js"></script>
+
+  <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
+</head>
+<body data-page="result" class="bg-subtle-surface text-primary-text font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-[393px] min-h-[852px] bg-background flex flex-col relative shadow-[0_0_40px_rgba(15,23,42,0.06)]">
+
+    <!-- Sticky Top Chrome -->
+    <div class="sticky top-0 z-20 w-full bg-surface border-b border-divider shrink-0" style="padding-top: env(safe-area-inset-top, 0px);">
+      <div aria-hidden="true" class="w-full px-6 pt-2.5 pb-1 flex items-center justify-between select-none" style="min-height: max(env(safe-area-inset-top, 0px), 52px);">
+        <span class="font-title text-label-lg font-bold text-primary-text tracking-tight leading-none w-12">9:41</span>
+        <div class="w-[112px] h-8 rounded-full bg-primary-text flex items-center justify-end pr-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary-text ring-1 ring-on-surface-variant/40"></span>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-primary-text w-12">
+          <svg class="w-4 h-3" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="4.5" y="6" width="3" height="6" rx="1"></rect><rect x="9" y="3.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="1" width="3" height="11" rx="1"></rect>
+          </svg>
+          <svg class="w-3.5 h-3" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6-2a5.2 5.2 0 0 1 7.2 0 .75.75 0 1 1-1.06 1.06 3.7 3.7 0 0 0-5.08 0A.75.75 0 1 1 4.4 7.6Zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0 .75.75 0 1 1-1.06 1.06 7.7 7.7 0 0 0-10.68 0A.75.75 0 0 1 1.6 4.8Z"></path>
+          </svg>
+          <svg class="w-6 h-3" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"></rect>
+            <rect x="2.2" y="2.2" width="17.5" height="7.6" rx="1.6" fill="currentColor"></rect>
+            <path d="M23 4.2v3.6a1.5 1.5 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.4"></path>
+          </svg>
+        </div>
+      </div>
+
+      <header class="w-full h-header-height px-page-margin flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../04_writing_editor/code.html" aria-label="Back" class="inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-full text-primary-text hover:bg-subtle-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Kết quả bài viết</h1>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-32 flex flex-col gap-section-gap">
+
+      <!-- 1. Large Circular Score Indicator + Motivational Message (3D) -->
+      <section class="card-3d rounded-lg p-gutter-xl border border-divider/80 flex flex-col items-center text-center gap-gutter-md">
+        <div class="relative w-36 h-36 flex items-center justify-center">
+          <svg class="w-36 h-36 -rotate-90 drop-shadow-[0_6px_12px_rgba(255,130,0,0.22)]" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="scoreArc3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFB347"></stop>
+                <stop offset="55%" stop-color="#FF8200"></stop>
+                <stop offset="100%" stop-color="#EA580C"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="52" stroke="#E2E8F0" stroke-width="11" fill="none"></circle>
+            <circle data-ui="arc" cx="60" cy="60" r="52" stroke="url(#scoreArc3D)" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="49"></circle>
+          </svg>
+          <div class="score-disc-3d absolute w-24 h-24 rounded-full border border-orange-pastel/50 flex flex-col items-center justify-center">
+            <span data-ui="score" data-design-text-token="large-stat" class="font-title text-[24px] leading-none font-extrabold text-primary-text tabular-nums">85/100</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text mt-1">Overall Score</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <h2 data-ui="headline" data-design-text-token="headline-lg" class="font-title text-headline-lg text-primary-text">Great work!</h2>
+          <p data-ui="comment" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">
+            Đoạn văn của bạn rõ ràng, tự nhiên và bám sát đề bài.
+          </p>
+        </div>
+
+        <!-- Reward Card: +50 XP (3D) -->
+        <div class="reward-card-3d w-full border border-orange-pastel rounded-md px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="bolt-3d w-9 h-9 rounded-full flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px] text-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Reward Earned</span>
+          </div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-orange-pastel tabular-nums">+50 XP</span>
+        </div>
+      </section>
+
+      <!-- 2. Four Assessment Categories with Progress Bars -->
+      <section class="bg-surface rounded-md p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-divider/60 flex flex-col gap-gutter-md">
+        <h3 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Score Breakdown</h3>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Grammar</span>
+              <span data-ui="part" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text tabular-nums">82/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-subtle-surface rounded-full overflow-hidden">
+              <div data-ui="bar" class="h-full w-[82%] bg-primary rounded-full"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Vocabulary</span>
+              <span data-ui="part" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text tabular-nums">86/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-subtle-surface rounded-full overflow-hidden">
+              <div data-ui="bar" class="h-full w-[86%] bg-primary rounded-full"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Coherence</span>
+              <span data-ui="part" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text tabular-nums">88/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-subtle-surface rounded-full overflow-hidden">
+              <div data-ui="bar" class="h-full w-[88%] bg-success rounded-full"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Task Completion</span>
+              <span data-ui="part" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text tabular-nums">84/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-subtle-surface rounded-full overflow-hidden">
+              <div data-ui="bar" class="h-full w-[84%] bg-primary rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. AI-Generated Feedback Summary -->
+      <section class="bg-surface rounded-md p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-divider/60 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <h3 data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Tóm tắt nhận xét</h3>
+        </div>
+        <p data-ui="summary" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty leading-relaxed">
+          Bạn trình bày sinh hoạt từ sáng đến tối theo trình tự hợp lý và dùng hiệu quả các từ như “productive” và “unwind”. Chỉnh hai giới từ sẽ giúp đoạn văn tự nhiên hơn.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Actions -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-[393px] px-page-margin py-3.5 bg-surface/95 backdrop-blur-md border-t border-divider flex flex-col gap-2" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 14px);">
+      <a data-ui="feedback" href="../07_detailed_feedback/code.html" class="w-full h-12 rounded-full bg-primary text-surface font-label text-button-label font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(255,130,0,0.28)] hover:brightness-105 active:scale-[0.98] transition-all">
+        <span>Xem nhận xét</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a data-ui="again" href="../04_writing_editor/code.html" class="w-full h-10 rounded-full text-secondary-text font-label text-label-lg inline-flex items-center justify-center hover:text-primary-text transition-colors">
+        Thử lại
+      </a>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Conversation Detail — Lexico</title>
+  <script src="../shared/vendor/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF8200',
+        'on-primary': '#0F172A',
+        'bright-orange': '#FF951F',
+        'light-orange': '#FFB347',
+        'soft-orange': '#FFD099',
+        'pastel-orange': '#FFE5CC',
+        'orange-pastel': '#FFE5CC',
+        'on-orange-pastel': '#9A3412',
+        'orange-surface': '#FFF5E9',
+        'orange-text': '#D95800',
+        'chart-orange': '#FFD099',
+        'primary-container': '#FFE5CC',
+        'on-primary-container': '#9A3412',
+        'reward-gold': '#FACC15',
+        'blue': '#2563EB',
+        'light-blue': '#D8DEFF',
+        'on-light-blue': '#1E40AF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8DEFF',
+        'on-secondary-container': '#1E40AF',
+        'purple': '#7C3AED',
+        'light-purple': '#EBD8FF',
+        'on-light-purple': '#5B21B6',
+        'tertiary': '#7C3AED',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBD8FF',
+        'on-tertiary-container': '#5B21B6',
+        'background': '#F8F9FD',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8F9FD',
+        'subtle-surface': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'divider': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'primary-text': '#0F172A',
+        'secondary-text': '#64748B',
+        'on-surface-variant': '#334155',
+        'on-surface-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'section-gap': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'header-height': '64px',
+        'nav-height': '64px',
+        'nav-clearance': '96px',
+      },
+      fontFamily: {
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'large': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'secondary': ['"Nunito Sans"', 'sans-serif'],
+        'caption': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'large-stat': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'section-title': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'secondary-text': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="../shared/vendor/nunito.css" rel="stylesheet">
+  <link href="../shared/vendor/symbols.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../shared/prototype.css">
+  <script defer src="../shared/routes.js"></script>
+  <script defer src="../shared/audio.js"></script>
+  <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/speak.js"></script>
+
+  <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
+</head>
+<body data-page="detail" class="bg-subtle-surface text-primary-text font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-[390px] min-h-[884px] bg-background flex flex-col relative shadow-[0_0_40px_rgba(15,23,42,0.06)]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Top Chrome: Responsive iOS Safe Area + 64px Opaque White Header -->
+    <div class="sticky top-0 z-20 w-full bg-surface border-b border-divider shrink-0" style="padding-top: env(safe-area-inset-top, 0px);">
+      <!-- iOS Dynamic Island / Notch Safe Area & Realistic Status Bar -->
+      <div aria-hidden="true" class="w-full px-6 pt-2.5 pb-1 flex items-center justify-between select-none" style="min-height: max(env(safe-area-inset-top, 0px), 52px);">
+        <span class="font-title text-label-lg font-bold text-primary-text tracking-tight leading-none w-12">9:41</span>
+        <div class="w-[112px] h-8 rounded-full bg-primary-text flex items-center justify-end pr-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary-text ring-1 ring-on-surface-variant/40"></span>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-primary-text w-12">
+          <!-- Cellular Signal -->
+          <svg class="w-4 h-3" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1"></rect>
+            <rect x="4.5" y="6" width="3" height="6" rx="1"></rect>
+            <rect x="9" y="3.5" width="3" height="8.5" rx="1"></rect>
+            <rect x="13.5" y="1" width="3" height="11" rx="1"></rect>
+          </svg>
+          <!-- Wi-Fi -->
+          <svg class="w-3.5 h-3" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6-2a5.2 5.2 0 0 1 7.2 0 .75.75 0 1 1-1.06 1.06 3.7 3.7 0 0 0-5.08 0A.75.75 0 1 1 4.4 7.6Zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0 .75.75 0 1 1-1.06 1.06 7.7 7.7 0 0 0-10.68 0A.75.75 0 0 1 1.6 4.8Z"></path>
+          </svg>
+          <!-- Battery -->
+          <svg class="w-6 h-3" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"></rect>
+            <rect x="2.2" y="2.2" width="17.5" height="7.6" rx="1.6" fill="currentColor"></rect>
+            <path d="M23 4.2v3.6a1.5 1.5 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.4"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 64px Secondary Header -->
+      <header data-component-id="header-secondary" data-component-type="header" data-component-variant="secondary-screen" class="w-full h-header-height px-page-margin flex items-center justify-between shrink-0">
+        <a id="detail-back-btn" href="../speaking_topics/code.html" aria-label="Back" class="inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-full text-primary-text hover:bg-subtle-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <span id="detail-unit-pill" data-design-text-token="label-lg" class="font-label text-label-lg font-extrabold px-4 py-1.5 rounded-full bg-orange-pastel text-on-orange-pastel tracking-wide">
+          UNIT 2
+        </span>
+
+        <button data-ui="bookmark" type="button" aria-label="Bookmark lesson" class="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-primary-text hover:bg-subtle-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark_border</span>
+        </button>
+      </header>
+    </div>
+
+    <!-- Main Conversation Detail Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-nav-clearance flex flex-col gap-section-gap">
+
+      <!-- 1. Lesson Introduction Card -->
+      <section class="bg-surface rounded-md p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex items-center justify-between gap-gutter-md">
+        <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+          <span id="detail-eyebrow" data-design-text-token="label-md" class="font-label text-label-md font-bold text-on-orange-pastel tracking-wide">UNIT 2 · A2 ELEMENTARY</span>
+          <h1 id="detail-title" data-design-text-token="headline-md" class="font-title text-headline-md font-extrabold text-primary-text text-balance">
+            At a Coffee Shop
+          </h1>
+          <p id="detail-description" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">
+            Luyện gọi đồ uống, điều chỉnh món theo ý bạn và đưa ra yêu cầu lịch sự tại quán cà phê.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span id="detail-lessons" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-surface text-on-orange-pastel font-label text-label-sm font-bold tabular-nums">
+              <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+              6 lessons
+            </span>
+            <span id="detail-duration" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text tabular-nums">~8 min</span>
+          </div>
+        </div>
+        <div class="w-24 h-24 rounded-md overflow-hidden bg-orange-surface shrink-0 flex items-center justify-center p-1.5">
+          <img src="../shared/images/detail-16.png" alt="Speaking lesson illustration" class="w-full h-full object-contain rounded-sm select-none">
+        </div>
+      </section>
+
+      <!-- 2. Interactive AI Conversation Preview -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Conversation Preview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold px-2.5 py-1 rounded-full bg-light-blue text-on-light-blue">AI Tutor</span>
+        </div>
+
+        <div class="bg-surface rounded-md p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-gutter-lg">
+
+          <!-- Message 1: Lexico AI Tutor -->
+          <div class="flex items-start gap-2.5">
+            <img src="../shared/images/detail-17.png" alt="Lexico AI Tutor" class="w-9 h-9 rounded-full object-cover ring-2 ring-orange-pastel shrink-0 select-none">
+            <div class="flex-1 min-w-0 flex flex-col items-start gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold text-secondary-text">Lexico AI Tutor</span>
+              <div class="bg-subtle-surface rounded-md rounded-tl-sm px-3.5 py-2.5 flex items-center gap-2.5 max-w-[92%]">
+                <p id="preview-ai-1" data-design-text-token="body" class="font-body text-body text-primary-text text-pretty">
+                  Hi there! Welcome to Sunny Café. What can I get for you today?
+                </p>
+                <button type="button" aria-label="Play AI tutor message" class="w-8 h-8 rounded-full bg-surface text-primary hover:bg-orange-pastel transition-colors duration-state-change flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message 2: Learner -->
+          <div class="flex items-start justify-end gap-2.5">
+            <div class="flex-1 min-w-0 flex flex-col items-end gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold text-secondary-text">You</span>
+              <div class="bg-orange-surface border border-orange-pastel rounded-md rounded-tr-sm px-3.5 py-2.5 flex items-center gap-2.5 max-w-[92%]">
+                <button type="button" aria-label="Play learner message" class="w-8 h-8 rounded-full bg-surface text-primary hover:bg-orange-pastel transition-colors duration-state-change flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+                </button>
+                <p id="preview-user-1" data-design-text-token="body" class="font-body text-body text-primary-text text-pretty">
+                  Could I have an iced latte with oat milk, please?
+                </p>
+              </div>
+            </div>
+            <img src="../new_material/Orange%20Bear%20Mullet%20Avatar.png" alt="Huỳnh Lâm" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/30 shrink-0 select-none">
+          </div>
+
+          <!-- Message 3: Lexico AI Tutor -->
+          <div class="flex items-start gap-2.5">
+            <img src="../shared/images/detail-17.png" alt="Lexico AI Tutor" class="w-9 h-9 rounded-full object-cover ring-2 ring-orange-pastel shrink-0 select-none">
+            <div class="flex-1 min-w-0 flex flex-col items-start gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold text-secondary-text">Lexico AI Tutor</span>
+              <div class="bg-subtle-surface rounded-md rounded-tl-sm px-3.5 py-2.5 flex items-center gap-2.5 max-w-[92%]">
+                <p id="preview-ai-2" data-design-text-token="body" class="font-body text-body text-primary-text text-pretty">
+                  Sure thing! Would you like that for here or to go?
+                </p>
+                <button type="button" aria-label="Play AI tutor message" class="w-8 h-8 rounded-full bg-surface text-primary hover:bg-orange-pastel transition-colors duration-state-change flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Key Vocabulary & Expressions -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Từ vựng và mẫu câu chính</h2>
+
+        <div id="vocab-chips" class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface border border-divider shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-primary hover:bg-orange-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">iced latte</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface border border-divider shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-primary hover:bg-orange-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">oat milk</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface border border-divider shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-primary hover:bg-orange-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">for here or to go</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface border border-divider shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-primary hover:bg-orange-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">Could I have...</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface border border-divider shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-primary hover:bg-orange-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">medium size</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Prominent Sticky Bottom CTA -->
+    <div class="sticky bottom-0 z-30 w-full bg-surface/95 backdrop-blur-md border-t border-divider px-page-margin py-3 shrink-0">
+      <a id="start-conversation-btn" href="../lexico_ai_daily_conversation/code.html?topic=coffee-shop" class="w-full h-12 rounded-full bg-surface text-primary-text border border-divider shadow-[0_4px_14px_rgba(15,23,42,0.08)] hover:bg-subtle-surface active:scale-[0.98] transition-all duration-state-change inline-flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px] text-primary-text" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+        <span data-design-text-token="button-label" class="font-label text-button-label font-extrabold text-primary-text">Bắt đầu hội thoại</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var topics = Object.assign(Object.create(null), {
+        'weather': {
+          unit: 'UNIT 1',
+          eyebrow: 'UNIT 1 · A2 ELEMENTARY',
+          title: 'Simple Everyday Conversations',
+          desc: 'Luyện chào hỏi tự nhiên, trò chuyện xã giao và nói về thời tiết.',
+          lessons: '6 lessons',
+          duration: '~10 min',
+          ai1: "Hey, how's it going with you today?",
+          user1: "I'm doing well, just enjoying the weather.",
+          ai2: "That's nice! What's the weather like today?",
+          vocab: ['weather', 'sunny', 'cloudy', 'small talk', "how's it going?"]
+        },
+        'meet-friend': {
+          unit: 'UNIT 1',
+          eyebrow: 'UNIT 1 · A2 ELEMENTARY',
+          title: 'Meet a New Friend',
+          desc: 'Học cách giới thiệu bản thân, đặt câu hỏi thân thiện và duy trì cuộc trò chuyện.',
+          lessons: '5 lessons',
+          duration: '~8 min',
+          ai1: "Hi! I don't think we've met yet. I'm Alex!",
+          user1: "Nice to meet you, Alex! I'm Huỳnh Lâm.",
+          ai2: 'Nice to meet you too! What do you like doing in your free time?',
+          vocab: ['nice to meet you', 'free time', 'hobbies', 'hometown', 'hang out']
+        },
+        'coffee-shop': {
+          unit: 'UNIT 2',
+          eyebrow: 'UNIT 2 · A2 ELEMENTARY',
+          title: 'At a Coffee Shop',
+          desc: 'Luyện gọi đồ uống, điều chỉnh món theo ý bạn và đưa ra yêu cầu lịch sự tại quán cà phê.',
+          lessons: '6 lessons',
+          duration: '~8 min',
+          ai1: 'Hi there! Welcome to Sunny Café. What can I get for you today?',
+          user1: 'Could I have an iced latte with oat milk, please?',
+          ai2: 'Sure thing! Would you like that for here or to go?',
+          vocab: ['iced latte', 'oat milk', 'for here or to go', 'Could I have...', 'medium size']
+        },
+        'bookstore': {
+          unit: 'UNIT 3',
+          eyebrow: 'UNIT 3 · A2 ELEMENTARY',
+          title: 'At the Bookstore',
+          desc: 'Hỏi nhân viên gợi ý sách, tìm hiểu thể loại và chọn sách bạn thích.',
+          lessons: '5 lessons',
+          duration: '~9 min',
+          ai1: 'Hello! Are you looking for anything specific today?',
+          user1: "Yes, I'm looking for an easy English novel to read.",
+          ai2: 'Great choice! Do you prefer mystery, travel, or romance?',
+          vocab: ['bestseller', 'fiction', 'recommend', 'paperback', 'shelf']
+        },
+        'school': {
+          unit: 'UNIT 4',
+          eyebrow: 'UNIT 4 · B1 INTERMEDIATE',
+          title: 'At School',
+          desc: 'Trò chuyện với bạn cùng lớp về môn học, bài tập nhóm và cuộc sống ở trường.',
+          lessons: '6 lessons',
+          duration: '~10 min',
+          ai1: 'Hey! Did you finish the presentation for tomorrow morning?',
+          user1: 'Almost! I just need to practice my part one more time.',
+          ai2: 'Awesome, want to rehearse together after class?',
+          vocab: ['assignment', 'presentation', 'rehearse', 'schedule', 'campus']
+        },
+        'airport': {
+          unit: 'UNIT 5',
+          eyebrow: 'UNIT 5 · B1 INTERMEDIATE',
+          title: 'At the Airport',
+          desc: 'Luyện làm thủ tục chuyến bay, hỏi cửa lên máy bay và xử lý các câu hỏi khi đi du lịch.',
+          lessons: '7 lessons',
+          duration: '~12 min',
+          ai1: 'Good morning! May I see your passport and boarding pass?',
+          user1: 'Here you go. Could I have a window seat if available?',
+          ai2: 'Of course! Your flight boards at Gate A45 in 30 minutes.',
+          vocab: ['boarding pass', 'window seat', 'carry-on', 'departure gate', 'on time']
+        },
+        'shopping': {
+          unit: 'UNIT 6',
+          eyebrow: 'UNIT 6 · A2 ELEMENTARY',
+          title: 'Going Shopping',
+          desc: 'Luyện hỏi về cỡ quần áo, thử đồ và hỏi giá tại cửa hàng.',
+          lessons: '5 lessons',
+          duration: '~8 min',
+          ai1: 'Welcome in! Let me know if you need another size or color.',
+          user1: 'Thanks! Do you have this jacket in medium?',
+          ai2: 'Let me check for you—yes, we do! The fitting room is right over there.',
+          vocab: ['fitting room', 'medium size', 'on sale', 'receipt', 'try it on']
+        }
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var key = params.get('topic') || 'coffee-shop';
+      var data = topics[key] || topics['coffee-shop'];
+
+      document.getElementById('detail-unit-pill').textContent = data.unit;
+      document.getElementById('detail-eyebrow').textContent = data.eyebrow;
+      document.getElementById('detail-title').textContent = data.title;
+      document.getElementById('detail-description').textContent = data.desc;
+      document.getElementById('detail-lessons').lastChild.textContent = ' ' + data.lessons;
+      document.getElementById('detail-duration').textContent = data.duration;
+      document.getElementById('preview-ai-1').textContent = data.ai1;
+      document.getElementById('preview-user-1').textContent = data.user1;
+      document.getElementById('preview-ai-2').textContent = data.ai2;
+
+      var startBtn = document.getElementById('start-conversation-btn');
+      if (startBtn) {
+        startBtn.setAttribute('href', '../lexico_ai_daily_conversation/code.html?topic=' + encodeURIComponent(key));
+      }
+
+      var vocabWrap = document.getElementById('vocab-chips');
+      if (vocabWrap && data.vocab) {
+        vocabWrap.innerHTML = data.vocab.map(function (word) {
+          return '<button type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface border border-divider shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-primary hover:bg-orange-surface transition-colors duration-state-change">' +
+            '<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">volume_up</span>' +
+            '<span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">' + word + '</span>' +
+          '</button>';
+        }).join('');
+      }
+    })();
+  </script>
+
+
+
+</body></html>
