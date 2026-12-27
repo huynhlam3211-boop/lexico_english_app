@@ -89,7 +89,7 @@ Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tư
 | Tra từ | [`01_tra_t_banner_minh_h_a`](01_tra_t_banner_minh_h_a/code.html) | Tìm bằng Enter, nút tìm kiếm hoặc giọng nói. Xem lịch sử, phát âm, từ liên quan, thêm từ. Có thể nhập nghĩa riêng khi thiếu từ. |
 | Thêm từ vựng | [`02_th_m_t_v_ng_bottom_sheet`](02_th_m_t_v_ng_bottom_sheet/code.html) | Chọn bộ sưu tập, ghi chú và lưu. Đóng hoặc Escape để hủy và về từ đang tra. |
 | Ôn tập | [`01_review_hub_n_t_p`](01_review_hub_n_t_p/code.html) | Bắt đầu hoặc tiếp tục phiên, chọn từ đến hạn, từ hay sai hoặc theo chủ đề. |
-| Thiết lập ôn tập | [`02_review_setup_thi_t_l_p`](02_review_setup_thi_t_l_p/code.html) | Chọn chế độ và 10, 20 hoặc tất cả từ có sẵn. Ước tính thời gian và XP theo số từ. |
+| Thiết lập ôn tập | [`02_review_setup_thi_t_l_p`](02_review_setup_thi_t_l_p/code.html) | Chọn chế độ và số lượng từ. Chế độ Tất cả từ dùng toàn bộ kho từ. Khi bắt đầu, đồng hồ đếm ngược từ thời gian dự kiến và bài ôn vẫn tiếp tục khi đến 00:00. |
 | Mặt trước thẻ | [`03_flashcard_front`](03_flashcard_front/code.html) | Nghe phát âm, chạm vào thẻ hoặc nút lật để xem nghĩa. Đóng để về Ôn tập. |
 | Mặt sau thẻ | [`04_flashcard_answer_srs`](04_flashcard_answer_srs/code.html) | Lật lại hoặc chấm Quên, Khó, Nhớ, Dễ. Hẹn ôn sau 50 giây, 1 ngày, 4 ngày, 7 ngày tương ứng. |
 | Ôn lại từ khó | [`05_mistake_review_n_l_i_t_kh`](05_mistake_review_n_l_i_t_kh/code.html) | Chọn từ phù hợp và kiểm tra. Có thể vào từ chế độ Từ hay sai hoặc sau khi chấm Quên. |

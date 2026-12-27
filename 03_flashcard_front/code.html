@@ -203,6 +203,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span data-ui="progress" data-design-text-token="label-md" class="font-label text-label-md font-bold text-on-orange-pastel tabular-nums shrink-0">
           4/20
         </span>
+        <div role="timer" aria-label="Thời gian còn lại" class="inline-flex items-center gap-1 shrink-0 rounded-full bg-tertiary-container px-2.5 py-1 font-label text-label-md font-bold text-on-tertiary-container tabular-nums" hidden>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">timer</span>
+          <span data-ui="reviewTime"></span>
+        </div>
       </header>
     </div>
 

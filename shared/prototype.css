@@ -323,6 +323,12 @@ body:is([data-page='chat'], [data-page='writing'], [data-page='editor'], [data-p
   background: #ff8200;
   color: #fff;
 }
+body[data-page='mastery'] .lex-word-book > button:not(.lex-primary) {
+  margin-top: 6px;
+  min-height: 36px;
+  padding-block: 6px;
+  font-size: 13px;
+}
 .lex-sheet input {
   border-radius: 12px;
   border: 1px solid #e2e8f0;

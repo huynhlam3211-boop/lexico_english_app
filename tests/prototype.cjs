@@ -520,6 +520,48 @@ scenario('mistakes', async ({ page, nav, btn, get, tap, wait, click, state, read
   assert.equal(await read(btn('progress')), '2 / 8');
 });
 
+scenario('review quantity and countdown', async ({ page, nav, btn, get, tap, click, state, read }) => {
+  await nav('setup', '?mode=due');
+  await tap('[data-qty="10"]');
+  await tap('[data-mode=all]');
+  assert(await get('[data-qty="10"]').isDisabled());
+  assert(await get('[data-qty="20"]').isDisabled());
+  assert.equal(await get('[data-qty=all]').getAttribute('aria-checked'), 'true');
+  const estimate = await read('#est-time');
+  await click('#start-review-btn', 'front');
+  const all = (await state()).review;
+  assert.equal(all.deck.length, await page.evaluate(() => Vocabulary.names.length));
+  assert.equal(estimate, '~' + Math.ceil(all.deck.length * 0.3) + ' phút');
+
+  await nav('setup', '?mode=all');
+  assert(await get('[data-qty="10"]').isDisabled());
+  await tap('[data-mode=due]');
+  assert(await get('[data-qty="10"]').isEnabled());
+  assert(await get('[data-qty="20"]').isEnabled());
+  await tap('[data-qty="10"]');
+  await click('#start-review-btn', 'front');
+  const timer = btn('reviewTime');
+  assert.match(await read(timer), /^(03:00|02:5[5-9])$/);
+  const initial = await read(timer);
+  await page.waitForFunction(({ selector, initial }) => document.querySelector(selector)?.textContent !== initial,
+    { selector: timer, initial });
+  await page.evaluate(() => {
+    Lexico.state.review.start = Date.now() - 60000;
+    Lexico.save();
+  });
+  await click(btn('flip'), 'answer');
+  assert.match(await read(timer), /^(02:00|01:5[5-9])$/);
+  await page.evaluate(() => {
+    Lexico.state.review.start = Date.now() - 180000;
+    Lexico.save();
+  });
+  await page.reload();
+  assert.equal(await read(timer), '00:00');
+  await click('[data-rating=good]', 'front');
+  assert.equal(await read(timer), '00:00');
+  assert.equal((await state()).review.index, 1);
+});
+
 scenario('flashcards', async ({ page, nav, btn, get, tap, click, state, read }) => {
   await nav('home');
   await click('nav [href*=review_hub]', 'review');
@@ -933,7 +975,16 @@ scenario('progress', async ({ page, nav, btn, get, tap, wait, click, state, read
   await page.waitForTimeout(100);
   await tap('#next-month-btn');
   await click('a[href*="02_learning_activity"]', 'activity');
+  const goalLine = await get('[data-ui="minuteGoal"]').locator('..').boundingBox();
+  const saturday = await get('#weekly-bars > div:nth-child(6) > div').boundingBox();
+  assert(Math.abs(goalLine.y - saturday.y) <= 1);
+  assert.equal(await read(btn('weekStudyTotal')), '228 phút');
+  assert.equal(await read(btn('weekStudyBestDay')), 'Thứ 5 · 52 phút');
+  assert.equal(await read(btn('weekStudyAverage')), '33 phút');
   await tap('#prev-week-btn');
+  assert.equal(await read(btn('weekStudyTotal')), '181 phút');
+  assert.equal(await read(btn('weekStudyBestDay')), 'Thứ 7 · 53 phút');
+  assert.equal(await read(btn('weekStudyAverage')), '26 phút');
   await tap('#next-week-btn');
   await tap('#adjust-goal-btn');
   await tap('.goal-opt');
