@@ -948,9 +948,11 @@ scenario('progress', async ({ page, nav, btn, get, tap, wait, click, state, read
   assert.equal(await read('#profile-name'), 'Lâm Anh');
   assert.match(await read('#daily-goal-value'), /30/);
   for (const setting of ['reminder', 'sound']) {
-    const toggle = get(`[data-setting="${setting}"]`);
+    const selector = `[data-setting="${setting}"]`;
+    const toggle = get(selector);
     assert.equal(await toggle.getAttribute('aria-checked'), 'false');
-    assert.equal(await toggle.evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(100, 116, 139)');
+    await page.waitForFunction((selector) =>
+      getComputedStyle(document.querySelector(selector)).backgroundColor === 'rgb(100, 116, 139)', selector);
     const icon = toggle.locator('..').locator('.profile-switch-icon');
     assert.equal(await icon.evaluate((el) => getComputedStyle(el).color), 'rgb(100, 116, 139)');
     await toggle.click();
