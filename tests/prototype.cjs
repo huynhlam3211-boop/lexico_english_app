@@ -1097,6 +1097,18 @@ scenario('connected discovery, map and flashcards', async ({ page, nav, click, b
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await nav('home');
   assert.equal(await page.locator('a[href*=life_simulation]').count(), 0);
+  await click('a:has-text("Bản đồ từ")', 'map');
+  assert.match(await read('#map-count'), /3 từ mẫu · 2 chủ đề/);
+  await page.getByRole('combobox', { name: 'Lọc theo chủ đề' }).selectOption('Quán cà phê');
+  await page.getByRole('heading', { name: 'Coffee', exact: true }).waitFor();
+  assert.match(await read('.map-details .status'), /Từ mẫu/);
+  await click('.map-details button:has-text("Ôn bằng thẻ")', 'setup');
+  assert.deepEqual((await state()).selection, ['Coffee']);
+  assert.deepEqual((await state()).saved, {});
+  await page.goBack();
+  await click('.map-capture', 'world');
+  await click('header a[aria-label="Quay lại"]', 'map');
+  await click('header a[aria-label="Trang chủ"]', 'home');
   await click(btn('discover'), 'world');
   await tap('button[data-word=Coffee]');
   await tap('button.primary:visible:last-child');
@@ -1110,7 +1122,7 @@ scenario('connected discovery, map and flashcards', async ({ page, nav, click, b
   await selected.scrollIntoViewIfNeeded();
   assert(await selected.evaluate(node => getComputedStyle(node).color !== getComputedStyle(node).backgroundColor));
   await page.locator('.term').press('Enter');
-  await click('button:has-text("Ôn bằng thẻ")', 'setup');
+  await click('.map-actions button:has-text("Ôn bằng thẻ")', 'setup');
   assert.deepEqual((await state()).selection, ['Coffee']);
   assert.equal(new URL(page.url()).searchParams.get('mode'), 'selection');
   assert.equal(Object.values((await state()).days)[0].words, 1);
@@ -1137,10 +1149,11 @@ scenario('accessible alternatives', async ({ page, nav, tap, state, read }) => {
     name: 'corrupt.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('invalid')
   });
   await page.getByText(/Không đọc được ảnh/).waitFor();
-  await page.locator('input[type=search]').fill('passport');
-  await page.getByRole('button', { name: 'Passport', exact: true }).press('Enter');
+  assert.equal(await page.getByRole('searchbox').count(), 0);
+  await page.getByRole('button', { name: 'Ảnh mẫu', exact: true }).press('Enter');
+  await page.getByRole('button', { name: 'Chọn Phone', exact: true }).press('Enter');
   await tap('button:has-text("Lưu vào bản đồ")');
-  assert((await state()).saved.Passport);
+  assert((await state()).saved.Phone);
   await nav('map');
-  assert.match(await read('main'), /Passport/);
+  await page.getByRole('heading', { name: 'Phone', exact: true }).waitFor();
 });

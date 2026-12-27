@@ -1,22 +1,17 @@
 (() => {
-  const { el, box, row, hint, button, route, image, main, detail } = JourneyUI;
+  const { el, row, hint, button, main, detail } = JourneyUI;
   const { on, params } = Lexico;
   const sample = [
-    { name: 'Coffee', x: 16, y: 43 },
-    { name: 'Phone', x: 56, y: 66 },
-    { name: 'Plant', x: 87, y: 34 }
+    { name: 'Coffee', x: 24, y: 36 },
+    { name: 'Phone', x: 55, y: 60 },
+    { name: 'Plant', x: 82, y: 24 }
   ];
   const scene = el('figure', 'scene');
   const caption = hint('');
   caption.setAttribute('role', 'status');
   const options = el('div', 'chips');
-  const info = el('div', 'stack');
+  const info = el('div', 'stack world-details');
   info.setAttribute('aria-live', 'polite');
-  const choices = el('input');
-  choices.placeholder = 'Tìm từ Anh hoặc Việt';
-  choices.type = 'search';
-  choices.setAttribute('aria-label', choices.placeholder);
-  const results = el('div', 'wrap');
   const file = el('input');
   file.type = 'file';
   file.hidden = true;
@@ -31,10 +26,9 @@
   const video = el('video');
   video.playsInline = true;
   video.muted = true;
-  const top = row(el('h2', '', 'Nhìn quanh bạn'), route('Bản đồ', 'map', {}, 'chip', 'hub'));
-  main.append(top, scene, liveControls, caption, options, controls, file, info,
-    el('h3', '', 'Tự chọn từ'), choices, results, route('Tra hoặc thêm từ khác', 'dictionary', {}, 'soft', 'search'),
-    hint('Ảnh chỉ được xử lý trên thiết bị. Ảnh và video không được lưu vào sổ từ.'));
+  const sources = el('section', 'stack world-sources', scene, liveControls, caption, options, controls, file);
+  sources.setAttribute('aria-label', 'Ảnh nhận diện đồ vật');
+  main.append(sources, info);
   let generation = 0;
   let detector;
   let stream;
@@ -82,10 +76,11 @@
   function reset() {
     clear();
     scene.classList.add('sample-scene');
-    const picture = image('world-cafe');
-    picture.width = 1448;
-    picture.height = 1086;
-    picture.alt = 'Cốc cà phê bên trái, điện thoại ở giữa và chậu cây bên phải trên bàn gỗ';
+    const picture = el('img');
+    picture.src = 'images/image_1.png';
+    picture.width = 1376;
+    picture.height = 768;
+    picture.alt = 'Bàn gỗ quán cà phê với tách cà phê, điện thoại và chậu cây';
     scene.append(picture);
     caption.textContent = 'Ảnh mẫu · Chọn một điểm hoặc một từ bên dưới.';
     show(sample);
@@ -120,7 +115,7 @@
       if (id !== generation) return;
       clear();
       caption.textContent = (error.name === 'NotAllowedError' ? 'Chưa có quyền dùng máy ảnh.' : 'Máy ảnh chưa sẵn sàng.') +
-        ' Bạn có thể tải ảnh, dùng ảnh mẫu hoặc tự chọn từ.';
+        ' Bạn có thể tải ảnh hoặc dùng ảnh mẫu.';
     }
   }
 
@@ -164,12 +159,12 @@
       }
       show(points);
       caption.textContent = points.length ? 'Gợi ý từ máy · Hãy kiểm tra trước khi lưu.' :
-        'Chưa thấy đồ vật có trong từ điển. Thử ảnh rõ hơn hoặc tự chọn từ.';
+        'Chưa thấy đồ vật có trong từ điển. Hãy thử ảnh rõ hơn hoặc dùng ảnh mẫu.';
     } catch {
       if (id !== generation) return;
       stopCamera();
       detector = null;
-      caption.textContent = 'Không thể nhận diện trên thiết bị này. Hãy tự chọn từ hoặc dùng ảnh mẫu.';
+      caption.textContent = 'Không thể nhận diện trên thiết bị này. Hãy dùng ảnh mẫu.';
     } finally {
       source.close?.();
     }
@@ -191,23 +186,9 @@
     }
   }, 'change');
 
-  function search() {
-    const q = choices.value.toLowerCase().trim();
-    const matches = q ? Vocabulary.words.filter(item =>
-      (item.word + ' ' + item.meaning).toLowerCase().includes(q)).map(item => item.word) :
-      ['Coffee', 'Book', 'Laptop', 'Suitcase'];
-    results.replaceChildren(...matches.slice(0, 10).map(name => button(name, () => {
-      select(name);
-      info.querySelector('button').focus();
-      info.scrollIntoView({ block: 'center' });
-    }, 'chip')));
-    if (!matches.length) results.append(hint('Chưa có từ này. Bạn có thể tự nhập nghĩa trong Tra từ.'));
-  }
-  on(choices, search, 'input');
   on(window, clear, 'pagehide');
   on(document, () => { if (document.hidden && !liveControls.hidden) reset(); }, 'visibilitychange');
   reset();
-  search();
   const initial = Vocabulary.find(params.get('word'));
   if (initial) {
     select(initial.word);

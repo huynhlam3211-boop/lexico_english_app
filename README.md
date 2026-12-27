@@ -16,11 +16,11 @@ Dùng HTTP để các trang cùng truy cập dữ liệu, tệp âm thanh và vi
 
 ## Trải nghiệm Lexico 2.0
 
-1. Trên Trang chủ, mở **World to Words**. Chọn Coffee từ ảnh mẫu rồi lưu. Nếu muốn thử nhận diện thật, chọn **Tải ảnh** với [ảnh sân bay](shared/images/listening-4.png) và kiểm tra gợi ý Suitcase trước khi lưu. Có thể tự tìm từ bằng tiếng Anh hoặc tiếng Việt.
+1. Trên Trang chủ, mở **World to Words**. Chọn Coffee từ ảnh mẫu rồi lưu. Nếu muốn thử nhận diện thật, chọn **Tải ảnh** với [ảnh sân bay](shared/images/listening-4.png) và kiểm tra gợi ý Suitcase trước khi lưu.
 2. Mở **Bản đồ từ**. Tìm “cà phê” và nghe phát âm. Có thể kéo sơ đồ, dùng phím mũi tên hoặc chuyển sang danh sách.
 3. Chọn **Ôn bằng thẻ** để mở phiên ôn cho từ đang xem.
 
-Ảnh mẫu dùng các điểm chọn có sẵn. Máy ảnh và ảnh tải lên dùng mô hình trên thiết bị. Trong Hồ sơ, chọn **Xóa dữ liệu học trên máy** nếu muốn đặt lại toàn bộ tiến độ.
+Khi chưa có từ đã lưu, Bản đồ từ hiển thị ba từ mẫu: Plant, Phone và Coffee. Ảnh mẫu dùng các điểm chọn có sẵn. Máy ảnh và ảnh tải lên dùng mô hình trên thiết bị. Trong Hồ sơ, chọn **Xóa dữ liệu học trên máy** nếu muốn đặt lại toàn bộ tiến độ.
 
 Xem [tiến độ](PROGRESS.md), [kết quả kiểm thử](docs/TEST_RESULTS.md) và [giới hạn](docs/KNOWN_LIMITATIONS.md).
 
@@ -58,8 +58,8 @@ Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tư
 
 | Màn hình | Tệp đã sửa | Thao tác và đích đến |
 | --- | --- | --- |
-| World to Words | [`world_to_words`](world_to_words/code.html) | Chụp ảnh, tải ảnh, chọn từ và lưu vào sổ từ chung. |
-| Personal Knowledge Map | [`knowledge_map`](knowledge_map/code.html) | Lọc chủ đề, nghe phát âm, xem tiến độ và ôn thẻ. |
+| World to Words | [`worls to word`](worls%20to%20word/code.html) | Chụp ảnh, tải ảnh, chọn từ và lưu vào sổ từ chung. |
+| Personal Knowledge Map | [`map3`](map3/code.html) | Lọc chủ đề, nghe phát âm, xem tiến độ và ôn thẻ. |
 
 ### Trang chủ và tài khoản
 
@@ -190,7 +190,7 @@ Mỗi nhóm chạy trong ngữ cảnh Chrome riêng, không dùng dữ liệu h�
 
 Để xem thủ công, có thể chạy `npm.cmd run dev` thay cho lệnh Python ở trên rồi mở [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Để kiểm thử trên máy chủ đã mở, đặt biến môi trường `LEXICO_URL` trỏ tới thư mục gốc ứng dụng, có dấu `/` ở cuối. Xóa biến này để quay lại chế độ tự chọn cổng.
 
-Bộ kiểm thử chính gồm 13 nhóm hồi quy và 5 nhóm về dữ liệu từ vựng, nhận diện, lưu dữ liệu sau khi khởi động lại, bản đồ, phương án thay thế và gói mẫu. Phần kiểm kê rà các đích liên kết, nút đang bật có xử lý nhấn, ảnh, thứ tự điều hướng và tràn chiều ngang ở 360, 390, 393 px. Lệnh `test:a11y` kiểm tra 5 trạng thái ở cả ba độ rộng và lưu ảnh cùng báo cáo vào `test-results/journey/`.
+Bộ kiểm thử chính gồm 19 nhóm kiểm tra các luồng ứng dụng, dữ liệu từ vựng, nhận diện trên thiết bị và dữ liệu học sau khi khởi động lại. Phần kiểm kê rà các đích liên kết, nút đang bật có xử lý nhấn, ảnh, thứ tự điều hướng và tràn chiều ngang ở 360, 390, 393 px. Lệnh `test:a11y` kiểm tra 6 trạng thái ở cả ba độ rộng và lưu ảnh cùng báo cáo vào `test-results/journey/`.
 
 ## Dữ liệu và giới hạn
 

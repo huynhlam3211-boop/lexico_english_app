@@ -1,49 +1,35 @@
 (() => {
-  const { main, el, box, row, route, hint, button, glyph, detail, icon } = JourneyUI;
+  const { el, route, hint, button, glyph, detail, icon, reviewWord } = JourneyUI;
   const { topics, topicFor, evidence } = Journey;
-  const { params, on } = Lexico;
-  const words = Vocabulary.unique(Vocabulary.saved());
-  const title = el('h2', '', 'Bản đồ của bạn');
-  main.append(row(title, glyph('Khám phá thêm', 'add_a_photo', () => Lexico.go('world'))));
-  if (!words.length) {
-    const illustration = el('img', 'empty-bear');
-    illustration.src = '../new_material/Lexico%20Bear%20Studying%20at%20a%20Desk.png';
-    illustration.alt = '';
-    main.append(el('section', 'paper stack', illustration, el('h3', '', 'Bắt đầu với đồ vật quanh bạn'),
-      hint('Khi bạn lưu một từ từ ảnh hoặc từ điển, từ đó sẽ xuất hiện ở đây.'),
-      route('Khám phá từ đầu tiên', 'world', {}, 'primary', 'photo_camera'),
-      route('Mở từ điển', 'dictionary', {}, 'soft', 'search')));
-    return;
-  }
-  const search = el('input');
-  search.type = 'search';
-  search.placeholder = 'Tìm từ hoặc nghĩa';
-  search.setAttribute('aria-label', search.placeholder);
-  const filter = el('select');
-  filter.setAttribute('aria-label', 'Lọc theo chủ đề');
-  filter.append(new Option('Mọi chủ đề', ''));
+  const { $, params, on, link } = Lexico;
+  const saved = Vocabulary.unique(Vocabulary.saved());
+  const sample = !saved.length;
+  const words = sample ? ['Plant', 'Phone', 'Coffee'] : saved;
+  const search = $('#map-search');
+  const filter = $('#topic-filter');
   const group = name => topics[topicFor(name)]?.label || Vocabulary.find(name).topic;
   for (const label of new Set(words.map(group))) filter.append(new Option(label, label));
-  const count = hint('');
-  count.setAttribute('role', 'status');
-  const area = box();
-  const panel = box();
-  panel.setAttribute('aria-live', 'polite');
+  const count = $('#map-count');
+  const area = $('.map-results');
+  const panel = $('.map-details');
+  const toggle = $('#view-toggle-btn');
+  const review = $('#map-review');
   let list = params.get('view') === 'list';
   let selected = words.includes(params.get('word')) ? params.get('word') :
     words.find(word => evidence(word).weak) || words[0];
-  const toggle = button('', () => {
+  on(toggle, () => {
     list = !list;
     render();
-  }, 'chip');
-  main.append(row(search, filter), row(count, toggle), area, panel, route('Khám phá thêm', 'world', {}, 'soft', 'add_a_photo'));
+  });
+  on(review, () => reviewWord(selected));
+  for (const capture of document.querySelectorAll('[data-map-capture]')) link(capture, 'world');
 
   function select(name) {
     selected = name;
     for (const node of area.querySelectorAll('[data-word]'))
       node.setAttribute('aria-pressed', String(node.dataset.word === name));
     history.replaceState(null, '', Lexico.url('map', { word: name, view: list ? 'list' : 'graph' }));
-    panel.replaceChildren(detail(name));
+    panel.replaceChildren(detail(name, { sample }));
     if (list) {
       panel.querySelector('button').focus({ preventScroll: true });
       panel.scrollIntoView({ block: 'start' });
@@ -52,12 +38,23 @@
 
   function wordButton(name) {
     const node = button(name, () => select(name), list ? 'term' : 'node');
+    if (!list && name.length >= 7) node.classList.add('long-label');
     node.dataset.word = name;
     node.title = name;
-    const status = evidence(name).level;
+    const status = sample ? 'Từ mẫu' : evidence(name).level;
     node.setAttribute('aria-pressed', String(selected === name));
     node.setAttribute('aria-label', name + ' · ' + status);
-    if (list) node.append(hint(status));
+    if (list) {
+      const { ipa, meaning } = Vocabulary.find(name);
+      const label = el('strong', '', name);
+      label.lang = 'en';
+      const pronunciation = el('span', '', ipa);
+      pronunciation.lang = 'en';
+      node.replaceChildren(el('span', 'map-term-label', label,
+        el('span', 'map-term-meaning', pronunciation, ' · ' + meaning)),
+        el('span', 'map-topic', group(name)));
+      node.setAttribute('aria-label', [name, meaning, group(name), status].join(' · '));
+    }
     return node;
   }
 
@@ -82,7 +79,7 @@
         .filter(name => !words.includes(name)).slice(0, Math.max(0, 6 - leaves.length));
       leaves.push(...suggestions.map(name => {
         const link = route(name, 'world', { word: name }, 'node suggestion');
-        if (name.length >= 8) link.classList.add('long-label');
+        if (name.length >= 7) link.classList.add('long-label');
         link.setAttribute('aria-label', 'Khám phá ' + name);
         const mark = el('span', 'suggestion-mark', '+');
         mark.setAttribute('aria-hidden', 'true');
@@ -92,34 +89,37 @@
       return { label, leaves };
     });
     const step = 92;
-    const hubOffset = 113;
-    const wing = 105;
+    const compact = branches.every(({ leaves }) => leaves.length <= 6);
+    const hubOffset = compact ? 84 : 113;
+    const wing = compact ? 104 : 105;
     const width = Math.ceil(branches.length / 2) * 320;
     const reach = side => Math.max(0, ...branches.filter((_, i) => i % 2 === side)
       .map(({ leaves }) => leaves.length <= 6 ? 0 : Math.ceil(leaves.length / 2) - 1)) * step;
-    const center = { x: 160, y: 260 + reach(0) };
-    const height = center.y + 260 + reach(1);
+    const center = { x: 160, y: compact ? 190 : 260 + reach(0) };
+    const height = compact ? 424 : center.y + 260 + reach(1);
     const positions = [{ ...center, item: wordButton(selected) }];
-    positions[0].item.classList.add('root-node');
     const lines = [];
-    const connect = (from, to) => lines.push({ from, to, item: el('span', 'edge') });
+    const connect = (from, to, style = '') =>
+      lines.push({ from, to, item: el('span', 'edge' + style) });
     branches.forEach(({ label, leaves }, i) => {
       const x = center.x + Math.floor(i / 2) * 320;
       const direction = i % 2 === 0 ? -1 : 1;
       const junction = { x, y: center.y };
       const hub = { x, y: center.y + direction * hubOffset, item: el('strong', 'hub', label) };
       if (i > 0 && i % 2 === 0) connect({ x: x - 320, y: center.y }, junction);
-      connect(junction, hub);
+      connect(junction, hub, ' edge-trunk');
       positions.push(hub);
       // In a small branch the diagonals fan out. Larger branches use a clear
       // central spine with alternating leaves, so no line crosses a label.
       if (leaves.length <= 6) {
-        const fan = [[-wing, 44], [wing, 44], [-50, 110], [50, 110], [-wing, -42], [wing, -42]];
+        const fan = compact
+          ? [[-wing, 30], [wing, 30], [-56, 67], [56, 67], [-wing, -36], [wing, -36]]
+          : [[-wing, 44], [wing, 44], [-50, 110], [50, 110], [-wing, -42], [wing, -42]];
         leaves.forEach((item, n) => {
           const [across, outward] = fan[n];
           const point = { x: x + across, y: hub.y + direction * outward, item };
           positions.push(point);
-          connect(hub, point);
+          connect(hub, point, item.matches('button') ? ' edge-saved' : '');
         });
       } else {
         leaves.forEach((item, n) => {
@@ -180,11 +180,12 @@
     }, 'pointermove');
     on(viewport, () => { start = null; }, 'lostpointercapture');
     const frame = el('div', 'atlas', viewport, el('div', 'map-zoom', minus, reset, plus));
-    area.append(frame);
+    area.append(el('section', 'map-graph', frame));
     draw(1, true);
-    if (clusters.size > 1 || matches.length > 4)
-      area.append(hint('Kéo để xem thêm, hoặc chọn Danh sách.'));
-    if (plane.querySelector('.suggestion')) area.append(hint('Dấu + gợi ý từ cùng chủ đề để khám phá.'));
+    const instructions = plane.querySelector('.suggestion')
+      ? 'Chạm vào một từ để xem chi tiết, hoặc chọn dấu + để khám phá thêm.'
+      : 'Chạm vào một từ để xem chi tiết.';
+    area.append(hint(instructions));
   }
 
   function render() {
@@ -194,7 +195,9 @@
     const query = search.value.trim().toLowerCase();
     const matches = words.filter(name => (!filter.value || filter.value === group(name)) &&
       (name + ' ' + Vocabulary.find(name).meaning).toLowerCase().includes(query));
-    count.textContent = matches.length + ' từ · ' + new Set(matches.map(group)).size + ' chủ đề';
+    count.textContent = matches.length + (sample ? ' từ mẫu · ' : ' từ đã lưu · ') +
+      new Set(matches.map(group)).size + ' chủ đề';
+    review.hidden = !matches.length;
     if (!matches.length) {
       area.append(hint('Không có từ phù hợp.'), button('Xóa bộ lọc', () => {
         search.value = filter.value = '';
@@ -205,11 +208,11 @@
     }
     if (!matches.includes(selected)) selected = matches[0];
     if (list) {
-      for (const label of new Set(matches.map(group))) {
-        area.append(el('h3', '', label), ...matches.filter(name => group(name) === label).map(wordButton));
-      }
+      const entries = el('section', 'map-list', ...matches.map(wordButton));
+      entries.setAttribute('aria-label', 'Danh sách từ vựng');
+      area.append(entries);
     } else graph(matches);
-    panel.append(detail(selected));
+    panel.append(detail(selected, { sample }));
   }
   on(search, render, 'input');
   on(filter, render, 'change');

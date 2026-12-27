@@ -41,16 +41,28 @@ window.JourneyUI = (() => {
     link(a, dest, args);
     return a;
   }
-  function image(name, style) {
-    const picture = el('img', style);
-    picture.src = '../shared/images/' + name + '.png';
-    picture.alt = '';
-    return picture;
+  function reviewWord(name) {
+    if (state.review && !state.review.finished && state.review.phase) {
+      Lexico.sheet('Bạn đang ôn dở', 'Bắt đầu ôn riêng từ này sẽ thay phiên ôn hiện tại.', [
+        ['Tiếp tục phiên cũ', () => Lexico.jump('review'), true],
+        ['Ôn riêng ' + name, () => {
+          if (!Journey.commit(() => { state.selection = [name]; })) return false;
+          Lexico.jump('setup', { mode: 'selection' });
+        }]
+      ]);
+      return;
+    }
+    if (Journey.commit(() => { state.selection = [name]; })) Lexico.go('setup', { mode: 'selection' });
   }
-  function detail(name) {
+
+  function detail(name, { sample = false } = {}) {
     const item = Vocabulary.find(name);
+    const heading = english('h2', item.word);
+    const progress = page === 'map' ? Journey.evidence(name) : null;
+    const label = progress ? el('div', 'map-word-title', heading,
+      el('strong', sample ? 'status sample-status' : 'status', sample ? 'Từ mẫu' : progress.level)) : heading;
     const panel = el('section', 'paper stack',
-      row(box(english('h2', item.word), english('p', item.ipa, 'hint')),
+      row(box(label, english('p', item.ipa, 'hint')),
         glyph('Nghe ' + name, 'volume_up', () => speak(name))),
       el('strong', 'definition', item.meaning),
       el('div', 'sample', english('p', item.example), hint(item.vi)));
@@ -74,31 +86,23 @@ window.JourneyUI = (() => {
       refresh();
       panel.append(actions);
     } else {
-      const { level, uses } = Journey.evidence(name);
-      panel.append(el('strong', 'status', level));
+      const { uses } = progress;
       if (uses) panel.append(hint(uses + ' lượt tự dùng'));
-      panel.append(button('Ôn bằng thẻ', () => {
-        if (state.review && !state.review.finished && state.review.phase) {
-          Lexico.sheet('Bạn đang ôn dở', 'Bắt đầu ôn riêng từ này sẽ thay phiên ôn hiện tại.', [
-            ['Tiếp tục phiên cũ', () => Lexico.jump('review'), true],
-            ['Ôn riêng ' + name, () => {
-              if (!Journey.commit(() => { state.selection = [name]; })) return false;
-              Lexico.jump('setup', { mode: 'selection' });
-            }]
-          ]);
-          return;
-        }
-        if (Journey.commit(() => { state.selection = [name]; })) Lexico.go('setup', { mode: 'selection' });
-      }, 'primary', 'style'));
+      panel.append(button('Ôn bằng thẻ', () => reviewWord(name), 'primary', 'style'));
     }
     if (key) {
       const links = Journey.related(name).slice(0, 4).map(term =>
         route(term, state.saved[term] ? 'map' : 'world', { word: term }, 'chip'));
       const phrase = Journey.phrase(name);
-      if (phrase) panel.append(english('p', phrase, 'collocation'));
+      if (phrase) {
+        const collocation = english('span', phrase, 'collocation');
+        panel.append(page === 'world'
+          ? el('p', 'hint', 'Cụm từ hay dùng: ', collocation)
+          : el('p', '', collocation));
+      }
       panel.append(hint('Cùng chủ đề · ' + Journey.topics[key].label), el('div', 'wrap', ...links));
     }
     return panel;
   }
-  return { el, box, row, hint, icon, button, glyph, route, image, main, detail };
+  return { el, box, row, hint, icon, button, glyph, route, main, detail, reviewWord };
 })();

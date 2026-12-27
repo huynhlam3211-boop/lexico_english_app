@@ -55,12 +55,13 @@ test('local detection, camera capture and persistence across a Chrome restart', 
   await page.getByText('Chụp ảnh').click();
   await page.getByText(/Chưa thấy đồ vật/).waitFor();
   assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
-  await page.getByRole('link', { name: 'Bản đồ' }).click();
+  await page.getByRole('link', { name: 'Trang chủ' }).click();
+  await page.getByRole('link', { name: 'Bản đồ từ', exact: true }).click();
   await page.getByRole('heading', { name: 'Suitcase', exact: true }).waitFor();
   await context.close();
   const reopened = await launch();
   await reopened.goto(preview.url);
-  await reopened.click('a[href*=knowledge_map]');
+  await reopened.getByRole('link', { name: 'Bản đồ từ', exact: true }).click();
   await reopened.getByText('Suitcase', { exact: true }).first().waitFor();
   assert.match(await reopened.locator('main').innerText(), /Đã lưu/);
   const raw = await reopened.evaluate(() => localStorage.getItem('lexico.prototype.v1'));

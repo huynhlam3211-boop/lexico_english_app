@@ -74,7 +74,7 @@ body.journey {
 .journey .scene { position: relative; border-radius: 22px; background: #e1e8f1; }
 .journey .scene :is(img,canvas,video) { width: 100%; height: auto; display: block; border-radius: inherit; }
 .journey .scene img { aspect-ratio: 1.35; object-fit: cover; object-position: 50% 62%; }
-.journey .sample-scene img { aspect-ratio: 4 / 3; object-fit: contain; }
+.journey .sample-scene img { aspect-ratio: 17 / 10; object-fit: cover; object-position: center; }
 .journey .pin {
   position: absolute;
   border-radius: 50%;
@@ -99,11 +99,42 @@ body.journey {
 .journey .pin[aria-pressed=true] { background: transparent; color: #171a26; }
 .journey .pin[aria-pressed=true]::before { background: #ff951f; }
 .journey .sample-scene .pin { font-size: 12px; }
-.journey .sample-scene .pin::before { inset: 10px; }
+.journey .sample-scene .pin::before { inset: 6px; }
 .journey .chips { display: flex; gap: 7px; overflow-x: auto; padding: 5px; margin: -5px; }
 .journey .chips > * { flex: none; }
-.journey .camera-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.journey .camera-actions > * { flex: 1 1 auto; }
+.journey[data-page='world'] .top { background: white; border-bottom: 1px solid #e2e8f0; }
+.journey .world-sources { gap: 10px; }
+.journey .world-sources .scene {
+  border-radius: 20px;
+  box-shadow: 0 4px 16px #0f172a14;
+}
+.journey .world-sources .camera-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.journey .world-sources .camera-actions button {
+  gap: 4px;
+  padding-inline: 4px;
+  font-size: 13px;
+}
+.journey :is(.world-sources,.world-details) :is(.primary,.soft,.chip) { border-radius: 24px; }
+.journey :is(.world-sources,.world-details) :is(.soft,.glyph) {
+  color: #1e40af;
+  background: #d8deff;
+}
+.journey :is(.world-sources,.world-details) .primary { box-shadow: 0 5px 14px #ff820035; }
+.journey .world-details:empty { display: none; }
+.journey .world-details .paper { border: 1px solid #e2e8f0; border-radius: 20px; }
+.journey .world-details .paper > .row { align-items: flex-start; }
+.journey .world-details .sample {
+  padding: 10px 12px;
+  border: 1px solid #ffdec0;
+  border-radius: 14px;
+  background: #fff5e9;
+}
+.journey .world-details .sample .hint { color: #813400; }
+.journey .world-details .chip { background: #f1f5f9; }
 .journey summary { min-height: 44px; padding: 12px 0; font-weight: 800; cursor: pointer; }
 .journey .lex-sheet { background: white; border: 0; }
 .journey .lex-sheet button { display: flex; }
@@ -114,21 +145,57 @@ body.journey {
   .journey .paper { animation: appear 240ms cubic-bezier(.2,0,0,1); }
   @keyframes appear { from { opacity: .4; translate: 0 5px; } }
 }
-.journey .empty-bear { width: 165px; margin: auto; }
-.journey .atlas {
-  background: radial-gradient(#c2a88755 1px,transparent 1px) 0 0/18px 18px, #fffcf7;
-  overflow: hidden;
+body.journey[data-page='map'] {
+  --map-border: #ffdec0;
+  --map-orange: #ff8200;
+  --map-ink: #813400;
+  max-width: 390px;
+  scroll-padding-block: 76px 88px;
+}
+.journey[data-page='map'] .top {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+.journey[data-page='map'] main {
+  padding-top: 16px;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+.journey[data-page='map'] .map-hero {
+  padding: 16px;
+  gap: 10px;
   border-radius: 20px;
-  border: 1px solid #eedecb;
+  background: var(--map-orange);
+  box-shadow: 0 8px 24px #ff820029;
 }
-.journey[data-page='map'], .journey[data-page='map'] .top { background: #fff8f0; }
-.journey[data-page='map'] .row:has(> input), .journey[data-page='map'] .row:has(> [role=status]) {
+.map-hero .row:has(> input) {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 }
-.journey[data-page='map'] .row select { width: 100%; }
-.journey[data-page='map'] .atlas { margin-inline: -6px; }
-.journey .atlas .viewport { overflow: auto; overflow-anchor: none; height: clamp(360px, 62dvh, 540px); cursor: grab; }
+.journey .map-hero :is(input,select,.chip,.glyph) {
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: white;
+}
+.journey .map-hero .glyph, .journey .map-hero .chip .material-symbols-outlined {
+  color: var(--map-ink);
+}
+.journey .map-hero :is(input,select) { width: 100%; }
+.journey .map-hero .hint { color: #322011; font-size: 12px; font-weight: 800; }
+.map-graph {
+  padding: 10px;
+  border: 1px solid var(--map-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 2px 12px #ff820012;
+}
+.journey .atlas {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 44%, #ffebd1, transparent 64%), #fff8f0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--map-border);
+}
+.journey .atlas .viewport { overflow: auto; overflow-anchor: none; height: 424px; cursor: grab; }
 .journey .atlas .viewport:active { cursor: grabbing; }
 .journey .viewport:focus-visible { outline-offset: -4px; }
 .journey .plane { position: relative; user-select: none; }
@@ -140,37 +207,82 @@ body.journey {
   place-items: center;
   border-radius: 50%;
   padding: 5px;
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   min-height: 0;
   overflow-wrap: anywhere;
   text-align: center;
   font-size: 12px;
   line-height: 1.12;
 }
-.journey .plane .node { background: #fff; border: 1px solid #a9bbd4; padding-inline: 2px; }
-.journey .plane .root-node { width: 68px; height: 68px; }
+.journey .plane .node { background: #fff5e9; border: 2px solid var(--map-orange); padding-inline: 2px; font-size: 11px; }
+.journey .plane .node.long-label { width: 56px; height: 56px; font-size: 10px; }
 .journey .plane .node[aria-pressed=true] {
-  width: 78px;
-  height: 78px;
+  width: 60px;
+  height: 60px;
   color: #171a26;
-  background: #ff951f;
-  border: 2px solid #a14a06;
-  font-size: 14px;
+  background: var(--map-orange);
+  border: 2px solid #ffd099;
+  font-size: 12px;
   z-index: 2;
   box-shadow: 0 0 0 5px #ff951f24, 0 0 18px #ff951f40;
 }
-.journey .plane .hub { color: white; background: #192c50; }
-.journey .edge { position: absolute; height: 1px; background: #7d92ae; transform-origin: left; pointer-events: none; }
-.journey .map-zoom { display: flex; justify-content: end; gap: 4px; padding: 4px 8px 8px; }
-.journey .map-zoom > * { background: white; border: 1px solid #d9cbbb; }
-.journey .term { justify-content: space-between; text-align: left; }
-.journey .term[aria-pressed=false] { background: white; }
-.journey .term .hint { flex: none; color: inherit; }
+.journey .plane .hub {
+  width: max-content;
+  max-width: 100px;
+  height: auto;
+  min-height: 26px;
+  padding: 4px 9px;
+  border: 1px solid var(--map-orange);
+  border-radius: 24px;
+  color: var(--map-ink);
+  background: #ffe5cc;
+}
+.journey .edge { position: absolute; border-top: 1px solid #e6a15d; transform-origin: left; pointer-events: none; }
+.journey .edge-trunk { border-top: 2px solid var(--map-orange); }
+.journey .edge-saved { border-top: 2px dashed var(--map-orange); }
+.journey .map-zoom {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  border: 1px solid var(--map-border);
+  border-radius: 26px;
+  background: white;
+}
+.journey .map-zoom > * { background: white; color: #0f172a; border: 0; }
+.journey .map-list {
+  border: 1px solid var(--map-border);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 2px 12px #ff820012;
+}
+.journey .term {
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 0;
+  text-align: left;
+}
+.journey .term:first-child { border-start-start-radius: 19px; border-start-end-radius: 19px; }
+.journey .term:last-child { border-end-start-radius: 19px; border-end-end-radius: 19px; }
+.journey .term + .term { border-top: 1px solid #e2e8f0; }
+.journey .term[aria-pressed=true] { background: #fff5e9; color: var(--map-ink); }
+.map-term-label { display: grid; gap: 2px; min-width: 0; }
+.map-term-meaning { color: #495970; font-size: 12px; font-weight: 600; }
+.map-topic {
+  max-width: 40%;
+  padding: 4px 9px;
+  border-radius: 24px;
+  background: #ffe5cc;
+  color: var(--map-ink);
+  text-align: center;
+  font-size: 12px;
+}
 .journey select { width: 44%; flex: none; font-size: 14px; }
 .journey .stack:has(> .paper) { scroll-margin-top: 76px; }
-.journey .plane .suggestion { color: #20449e; background: #edf3ff; border-color: #9aacce; }
-.journey .plane .suggestion.long-label { width: 64px; height: 64px; font-size: 11px; }
+.journey .plane .suggestion { color: #0f172a; background: #fff; border: 1px solid #edac71; }
 .journey .suggestion-mark {
   position: absolute;
   top: 0;
@@ -179,9 +291,44 @@ body.journey {
   place-items: center;
   width: 17px;
   height: 17px;
-  border: 1px solid #9aacce;
   border-radius: 50%;
+  background: var(--map-orange);
+  color: #0f172a;
+}
+.journey .map-word-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.journey .map-details .status { padding: 2px 8px; border-radius: 20px; background: #d1fae5; font-size: 12px; }
+.journey .map-details .sample-status { color: #1e40af; background: #e8efff; }
+.journey .map-details .paper { border: 1px solid var(--map-border); }
+.journey .map-details .glyph { color: var(--map-ink); background: #ffe5cc; }
+.journey .map-details .sample {
+  padding: 10px 12px;
+  border: 1px solid var(--map-border);
+  border-radius: 14px;
+  background: #fff5e9;
+}
+.journey .map-details .chip { background: #fff5e9; border-color: var(--map-border); }
+.journey :is(.map-details .primary,.map-actions .primary) { border-radius: 24px; }
+.journey :is(.map-details .primary,.map-actions .primary) { box-shadow: 0 5px 14px #ff820035; }
+.journey[data-page='map'] .map-actions {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--map-border);
   background: #fff;
+  box-shadow: 0 -4px 18px #7643000d;
+  z-index: 4;
+}
+.journey .map-actions > * { flex: 1 1 0; min-height: 48px; padding-inline: 6px; }
+.journey .map-capture {
+  color: var(--map-ink);
+  background: #fff5e9;
+  border: 2px solid var(--map-orange);
+  border-radius: 24px;
 }
 .journey .lex-sheet header button { width: 44px; height: 44px; }
 .journey .lex-sheet button { height: auto; }

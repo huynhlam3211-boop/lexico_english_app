@@ -56,6 +56,10 @@ test('mobile layout and accessibility across the learning journey', async t => {
     await page.goto(preview.url);
     await page.waitForSelector('.journey-home');
     await scan('home');
+    await page.getByRole('link', { name: 'Bản đồ từ', exact: true }).click();
+    await page.getByRole('heading', { name: 'Plant', exact: true }).waitFor();
+    await scan('mapSample');
+    await page.getByRole('link', { name: 'Quay lại' }).click();
     await page.click('[data-ui=discover]');
     await page.waitForSelector('.pin');
     await scan('world');
@@ -74,7 +78,7 @@ test('mobile layout and accessibility across the learning journey', async t => {
     await page.close();
   }
   fs.writeFileSync(path.join(output, 'audit.json'), JSON.stringify({ rows, failures }, null, 2));
-  assert.equal(rows.length, 15);
+  assert.equal(rows.length, 18);
   assert.deepEqual(failures, []);
   assert.deepEqual(rows.filter(row => row.overflow || row.clipped.length || row.violations.length), []);
 });
