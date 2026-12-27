@@ -2,7 +2,6 @@ window.JourneyUI = (() => {
   const { $, state, link, on, page, from, back, speak } = Lexico;
   const main = $('main');
   if (from && from !== page) back.href = document.referrer;
-  else if (page === 'simulation' && location.search) link(back, 'simulation');
 
   function el(tag, style, ...children) {
     const item = document.createElement(tag);
@@ -48,16 +47,6 @@ window.JourneyUI = (() => {
     picture.alt = '';
     return picture;
   }
-  function update(content) {
-    const changingView = main.childElementCount > 0;
-    main.replaceChildren(content);
-    window.scrollTo(0, 0);
-    const heading = $('h2', main);
-    if (changingView && heading) {
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
-  }
   function detail(name) {
     const item = Vocabulary.find(name);
     const panel = el('section', 'paper stack',
@@ -86,9 +75,8 @@ window.JourneyUI = (() => {
       panel.append(actions);
     } else {
       const { level, uses } = Journey.evidence(name);
-      panel.append(el('strong', 'status', level), hint(uses + ' lượt tự dùng'));
-      if (key) panel.append(route('Luyện tại ' + Journey.topics[key].title, 'simulation',
-        { scene: key, word: name }, 'primary', 'forum'));
+      panel.append(el('strong', 'status', level));
+      if (uses) panel.append(hint(uses + ' lượt tự dùng'));
       panel.append(button('Ôn bằng thẻ', () => {
         if (state.review && !state.review.finished && state.review.phase) {
           Lexico.sheet('Bạn đang ôn dở', 'Bắt đầu ôn riêng từ này sẽ thay phiên ôn hiện tại.', [
@@ -101,7 +89,7 @@ window.JourneyUI = (() => {
           return;
         }
         if (Journey.commit(() => { state.selection = [name]; })) Lexico.go('setup', { mode: 'selection' });
-      }, 'soft', 'style'));
+      }, 'primary', 'style'));
     }
     if (key) {
       const links = Journey.related(name).slice(0, 4).map(term =>
@@ -112,5 +100,5 @@ window.JourneyUI = (() => {
     }
     return panel;
   }
-  return { el, box, row, hint, english, icon, button, glyph, route, image, main, update, detail };
+  return { el, box, row, hint, icon, button, glyph, route, image, main, detail };
 })();

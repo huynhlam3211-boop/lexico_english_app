@@ -111,7 +111,7 @@ body.journey {
 @media (prefers-reduced-motion: no-preference) {
   .journey :is(a,button) { transition: background-color 120ms ease-out, scale 120ms ease-out; }
   .journey :is(a,button):active { scale: .97; }
-  .journey .paper, .journey .bubble { animation: appear 240ms cubic-bezier(.2,0,0,1); }
+  .journey .paper { animation: appear 240ms cubic-bezier(.2,0,0,1); }
   @keyframes appear { from { opacity: .4; translate: 0 5px; } }
 }
 .journey .empty-bear { width: 165px; margin: auto; }
@@ -183,21 +183,6 @@ body.journey {
   border-radius: 50%;
   background: #fff;
 }
-.journey .tile { display: grid; grid-template-columns: 76px minmax(0, 1fr) 24px; align-items: center; text-align: left; gap: 12px; padding: 12px; }
-.journey .tile .thumb { width: 76px; height: 84px; }
-.journey .tile .stack { gap: 3px; }
-.journey .tile .hint { font-weight: 600; font-size: 13px; }
-.journey .thumb { width: 78px; height: 95px; object-fit: cover; border-radius: 12px; }
-.journey .hero { position: relative; min-height: 244px; display: flex; align-items: end; }
-.journey .hero img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; border-radius: 20px; }
-.journey .hero .stack { position: relative; width: 100%; gap: 4px; padding: 42px 16px 16px; background: linear-gradient(transparent, #0c1935e8 45%); color: white; border-radius: 0 0 20px 20px; }
-.journey .avatar { height: 54px; width: 54px; border-radius: 50%; object-fit: cover; }
-.journey .log { padding: 6px 4px; max-height: max(200px, 38dvh); overflow-y: auto; }
-.journey .bubble { border-radius: 18px 18px 18px 4px; background: white; padding: 14px; max-width: 94%; align-self: flex-start; }
-.journey .mine { background: #ffead3; border-radius: 18px 18px 4px 18px; align-self: flex-end; }
-.journey textarea { resize: vertical; }
-.journey .log .row { max-width: 100%; }
-.journey progress { width: 100%; height: 13px; accent-color: #007763; }
 .journey .lex-sheet header button { width: 44px; height: 44px; }
 .journey .lex-sheet button { height: auto; }
 .journey .lex-sheet button:not(.lex-primary) { color: #192c50; }

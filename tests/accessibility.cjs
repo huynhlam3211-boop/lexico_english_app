@@ -71,21 +71,10 @@ test('mobile layout and accessibility across the learning journey', async t => {
     await scan('mapMore');
     await page.getByRole('button', { name: 'Danh sách' }).click();
     await scan('mapList');
-    await page.goto(preview.url + 'life_simulation/code.html');
-    await scan('scenes');
-    await page.locator('.tile[href*=cafe]').click();
-    await scan('intro');
-    await page.click('button.primary');
-    await scan('chat');
-    for (const message of ['I wants coffee.', 'I prefer black coffee.', 'Here please.']) {
-      await page.fill('textarea', message);
-      await page.click('button.primary');
-    }
-    await scan('summary');
     await page.close();
   }
   fs.writeFileSync(path.join(output, 'audit.json'), JSON.stringify({ rows, failures }, null, 2));
-  assert.equal(rows.length, 27);
+  assert.equal(rows.length, 15);
   assert.deepEqual(failures, []);
   assert.deepEqual(rows.filter(row => row.overflow || row.clipped.length || row.violations.length), []);
 });

@@ -4,7 +4,7 @@ Lexico is a frontend-only English learning prototype for HCI coursework. The bro
 
 ## Project map
 
-- Read the relevant flow in `README.md` and resolve screen names in `shared/routes.js`, which registers 51 app screens and two component previews. `index.html` redirects to Home. The retired `01_learning_hub` redirects to Kingdom and stays outside the route inventory. Keep the route inventory, README and corresponding test expectations aligned when intentionally adding or changing a route.
+- Read the relevant flow in `README.md` and resolve screen names in `shared/routes.js`, which registers 50 app screens and two component previews. `index.html` redirects to Home. The retired `01_learning_hub` redirects to Kingdom and stays outside the route inventory. Keep the route inventory, README and corresponding test expectations aligned when intentionally adding or changing a route.
 - Each screen has its own `code.html` and may include an inline Tailwind theme, CSS or handlers. Preserve relative asset paths, `body[data-page]`, `data-ui` hooks and script loading order. Load route definitions before `shared/core.js` and load the relevant fixtures and helpers before their consumers. Limit edits to the affected markup or flow and preserve embedded images.
 - `shared/core.js` supplies `window.Lexico`, route helpers, history, dialogs, playback, browser state and completion. `shared/rewards.js` and `shared/rewards.css` present already-saved awards and streaks.
 - `shared/learn.js` owns Kingdom, grammar and daily lessons. `shared/words.js` and `shared/vocabulary.js` own dictionary, saved words and review. `shared/listen.js` and `shared/listening-data.js` own listening. `shared/speak.js` owns scripted conversations and `shared/write.js` owns writing and rule-based feedback. `shared/progress.js` owns Home, profile, statistics and league. `shared/audio.js` maps prompts to local clips.
@@ -23,7 +23,7 @@ Keep the main navigation in route order `home → kingdom → review → stats �
 
 ## Connected learning
 
-World to Words, Personal Knowledge Map and Life Simulation share `shared/journey.js`, `shared/scenarios.js`, `shared/journey-ui.js` and `shared/journey.css`. Each loads its route-specific script last. Keep detection on-device and demo material labeled. Life Simulation shows feedback within each session. Exercise discovery, the map and role play together after shared changes. Run `npm run test:a11y` for the mobile axe checks and inspect the screenshots in `test-results/journey/` for visual issues automation misses.
+World to Words and Personal Knowledge Map share `shared/journey.js`, `shared/learning-topics.js`, `shared/journey-ui.js` and `shared/journey.css`. Each loads its route-specific script last. Keep detection on-device and demo material labeled. Exercise discovery, the map and its handoff to flashcards after shared changes. Run `npm run test:a11y` for the mobile axe checks and inspect the screenshots in `test-results/journey/` for visual issues automation misses.
 
 ## Project skills
 

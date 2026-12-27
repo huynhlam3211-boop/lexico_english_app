@@ -1,6 +1,6 @@
 # Lexico
 
-Bản mẫu HTML, CSS và JavaScript gồm 51 màn hình ứng dụng và 2 trang xem trước thành phần đang được sử dụng. [index.html](index.html) mở thẳng [Trang chủ](trang_ch_th_n_i_b_t_variant_2/code.html). Learning Hub tạm ngừng sử dụng và chuyển hướng đến Learning Kingdom.
+Bản mẫu HTML, CSS và JavaScript gồm 50 màn hình ứng dụng và 2 trang xem trước thành phần đang được sử dụng. [index.html](index.html) mở thẳng [Trang chủ](trang_ch_th_n_i_b_t_variant_2/code.html). Learning Hub tạm ngừng sử dụng và chuyển hướng đến Learning Kingdom.
 
 ## Chạy tại máy
 
@@ -17,11 +17,10 @@ Dùng HTTP để các trang cùng truy cập dữ liệu, tệp âm thanh và vi
 ## Trải nghiệm Lexico 2.0
 
 1. Trên Trang chủ, mở **World to Words**. Chọn Coffee từ ảnh mẫu rồi lưu. Nếu muốn thử nhận diện thật, chọn **Tải ảnh** với [ảnh sân bay](shared/images/listening-4.png) và kiểm tra gợi ý Suitcase trước khi lưu. Có thể tự tìm từ bằng tiếng Anh hoặc tiếng Việt.
-2. Mở **Bản đồ từ**. Tìm “cà phê”, nghe phát âm rồi chọn **Luyện tại Coffee Shop**. Có thể kéo sơ đồ, dùng phím mũi tên hoặc chuyển sang danh sách.
-3. Để kiểm thử phản hồi, nhập `I wants coffee.` rồi trả lời hai lượt tiếp theo, chẳng hạn `I prefer black coffee.` và `Here, thanks.`. Xem gợi ý sửa và lý do ngay trên màn hình kết quả.
-4. Chọn **Xem bản đồ** để kiểm tra lượt tự dùng từ hoặc chọn **Thử lại tình huống** để luyện thêm.
+2. Mở **Bản đồ từ**. Tìm “cà phê” và nghe phát âm. Có thể kéo sơ đồ, dùng phím mũi tên hoặc chuyển sang danh sách.
+3. Chọn **Ôn bằng thẻ** để mở phiên ôn cho từ đang xem.
 
-Ảnh mẫu dùng các điểm chọn có sẵn. Máy ảnh và ảnh tải lên dùng mô hình trên thiết bị. Sáu tình huống có kịch bản rẽ nhánh và nhận xét theo quy tắc. Trong Hồ sơ, chọn **Xóa dữ liệu học trên máy** nếu muốn đặt lại toàn bộ tiến độ. **Lexico Premium** cho phép thử chọn gói, xác nhận và hủy. Giá chỉ minh họa, không thu tiền.
+Ảnh mẫu dùng các điểm chọn có sẵn. Máy ảnh và ảnh tải lên dùng mô hình trên thiết bị. Trong Hồ sơ, chọn **Xóa dữ liệu học trên máy** nếu muốn đặt lại toàn bộ tiến độ. **Lexico Premium** cho phép thử chọn gói, xác nhận và hủy. Giá chỉ minh họa, không thu tiền.
 
 Xem [tiến độ](PROGRESS.md), [kết quả kiểm thử](docs/TEST_RESULTS.md) và [giới hạn](docs/KNOWN_LIMITATIONS.md).
 
@@ -53,15 +52,14 @@ Xem [tiến độ](PROGRESS.md), [kết quả kiểm thử](docs/TEST_RESULTS.md
 
 ## Danh sách màn hình và tệp đã sửa
 
-Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tương ứng. [shared/routes.js](shared/routes.js) lưu đường dẫn của 53 trang đang hoạt động.
+Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tương ứng. [shared/routes.js](shared/routes.js) lưu đường dẫn của 52 trang đang hoạt động.
 
 ### Học từ thực tế
 
 | Màn hình | Tệp đã sửa | Thao tác và đích đến |
 | --- | --- | --- |
 | World to Words | [`world_to_words`](world_to_words/code.html) | Chụp ảnh, tải ảnh, chọn từ và lưu vào sổ từ chung. |
-| Personal Knowledge Map | [`knowledge_map`](knowledge_map/code.html) | Lọc chủ đề, xem tiến độ, ôn thẻ, luyện hội thoại hoặc sửa câu. |
-| Life Simulation | [`life_simulation`](life_simulation/code.html) | Chọn một trong sáu tình huống, trả lời ba lượt, xem nhận xét và thử lại. |
+| Personal Knowledge Map | [`knowledge_map`](knowledge_map/code.html) | Lọc chủ đề, nghe phát âm, xem tiến độ và ôn thẻ. |
 
 ### Trang chủ và tài khoản
 
@@ -160,9 +158,9 @@ Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tư
 | --- | --- |
 | [index.html](index.html) | Điểm vào và liên kết dự phòng đến Trang chủ. |
 | [shared/routes.js](shared/routes.js), [shared/core.js](shared/core.js) | Đường dẫn, lịch sử, hộp thoại, dữ liệu, ngày học, điểm thưởng và phát âm. |
-| [shared/journey.js](shared/journey.js), [shared/scenarios.js](shared/scenarios.js) | Quan hệ từ, kịch bản, quy tắc nhận xét và dữ liệu luyện tập. |
-| [shared/journey-ui.js](shared/journey-ui.js), [shared/journey.css](shared/journey.css) | Thành phần và giao diện dùng chung của ba màn hình học từ thực tế. |
-| [shared/world.js](shared/world.js), [shared/map.js](shared/map.js), [shared/simulation.js](shared/simulation.js) | Tương tác riêng của từng màn hình. |
+| [shared/journey.js](shared/journey.js), [shared/learning-topics.js](shared/learning-topics.js) | Chủ đề, quan hệ từ và tiến độ ôn. |
+| [shared/journey-ui.js](shared/journey-ui.js), [shared/journey.css](shared/journey.css) | Thành phần và giao diện dùng chung của hai màn hình học từ thực tế. |
+| [shared/world.js](shared/world.js), [shared/map.js](shared/map.js) | Khám phá và bản đồ từ vựng. |
 | [shared/rewards.js](shared/rewards.js), [shared/rewards.css](shared/rewards.css) | Chuỗi học, hoạt ảnh hoàn thành, phản hồi nhận thưởng và chế độ giảm chuyển động. |
 | [shared/prototype.css](shared/prototype.css) | Giới hạn chiều rộng màn hình nhỏ, vùng an toàn, trạng thái tương tác, lật thẻ và hộp thoại. |
 | [shared/learn.js](shared/learn.js) | Bản đồ, video, bài ngữ pháp, bài hằng ngày, tim và rương. |
@@ -192,7 +190,7 @@ Mỗi nhóm chạy trong ngữ cảnh Chrome riêng, không dùng dữ liệu h�
 
 Để xem thủ công, có thể chạy `npm.cmd run dev` thay cho lệnh Python ở trên rồi mở [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Để kiểm thử trên máy chủ đã mở, đặt biến môi trường `LEXICO_URL` trỏ tới thư mục gốc ứng dụng, có dấu `/` ở cuối. Xóa biến này để quay lại chế độ tự chọn cổng.
 
-Bộ kiểm thử chính gồm 13 nhóm hồi quy và 6 nhóm mới về mô hình học, nhận diện, lưu dữ liệu sau khi khởi động lại, luồng học liên tục, phương án thay thế và gói mẫu. Phần kiểm kê rà các đích liên kết, nút đang bật có xử lý nhấn, ảnh, thứ tự điều hướng và tràn chiều ngang ở 360, 390, 393 px. Lệnh `test:a11y` kiểm tra thêm 9 trạng thái ở cả ba độ rộng và lưu ảnh cùng báo cáo vào `test-results/journey/`.
+Bộ kiểm thử chính gồm 13 nhóm hồi quy và 5 nhóm về dữ liệu từ vựng, nhận diện, lưu dữ liệu sau khi khởi động lại, bản đồ, phương án thay thế và gói mẫu. Phần kiểm kê rà các đích liên kết, nút đang bật có xử lý nhấn, ảnh, thứ tự điều hướng và tràn chiều ngang ở 360, 390, 393 px. Lệnh `test:a11y` kiểm tra 5 trạng thái ở cả ba độ rộng và lưu ảnh cùng báo cáo vào `test-results/journey/`.
 
 ## Dữ liệu và giới hạn
 

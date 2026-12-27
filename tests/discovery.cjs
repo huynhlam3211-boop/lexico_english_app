@@ -56,21 +56,15 @@ test('local detection, camera capture and persistence across a Chrome restart', 
   await page.getByText(/Chưa thấy đồ vật/).waitFor();
   assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
   await page.getByRole('link', { name: 'Bản đồ' }).click();
-  await page.locator('a.primary').click();
-  await page.locator('button.primary').click();
-  for (const reply of ['I have my passport.', 'I has one suitcase.', 'Where can I collect my suitcase?']) {
-    await page.fill('textarea', reply);
-    await page.click('button.primary');
-  }
-  await page.getByText('I have one suitcase.', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Suitcase', exact: true }).waitFor();
   await context.close();
   const reopened = await launch();
   await reopened.goto(preview.url);
   await reopened.click('a[href*=knowledge_map]');
   await reopened.getByText('Suitcase', { exact: true }).first().waitFor();
-  assert.match(await reopened.locator('main').innerText(), /1 lượt tự dùng/);
+  assert.match(await reopened.locator('main').innerText(), /Đã lưu/);
   const raw = await reopened.evaluate(() => localStorage.getItem('lexico.prototype.v1'));
   assert.doesNotMatch(raw, /data:image|blob:/);
-  assert.equal(JSON.parse(raw).simulations.length, 1);
+  assert(JSON.parse(raw).saved.Suitcase);
   assert.deepEqual(failures, []);
 });

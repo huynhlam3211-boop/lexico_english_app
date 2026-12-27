@@ -9,9 +9,8 @@
 
 ## Language practice
 
-- Six authored situations have three turns, two possible middle prompts based on the opening response, and a closing question. A learner can type any reply. Characters follow the script even when a reply is unexpected. Difficulty and vocabulary topics are editorial choices.
-- The assistant checks selected English patterns and scenario cues locally. It can miss genuine mistakes or flag correct language. Corrections and stylistic suggestions appear in the Life Simulation result.
-- The map shows independent use across completed sessions and incorporates previous flashcard ratings. These indicators cannot establish fluency or long-term retention. The journey adds no simulated XP, paid benefits or automatic Kingdom unlocks. The original lessons retain their existing progression and illustrative starting values.
+- The original speaking activities use authored prompts and scripted replies. The original lessons retain their existing progression and illustrative starting values.
+- The map uses flashcard ratings and preserves credit from earlier practice records. These indicators cannot establish fluency or long-term retention.
 - The built-in dictionary has 77 entries. Personal definitions are preserved. An arbitrary personal entry may lack IPA, a tailored example, semantic neighbors or a role play. It remains accessible in the list and existing flashcards.
 - Speech playback uses existing local clips where available and browser speech synthesis otherwise. Voices vary by device. Optional dictation can use the browser provider’s service and may require connectivity. Learners can decline it and type or choose an editable suggestion. Lexico sends no prompts or images to an external AI API.
 
@@ -19,7 +18,7 @@
 
 A single local browser profile holds a learner’s data in plain text. Keep the same origin, including port, when reopening. Private browsing, clearing site data, changing the origin or running out of storage can affect persistence. There is no account, server backup or cross-device sync. Use a dedicated profile on shared machines and avoid entering sensitive information. Submitted turns persist. Unsent text, an open camera and view-only choices such as zoom are transient.
 
-Profile → **Xóa dữ liệu học trên máy** offers a full Lexico reset. This removes both learner keys, including vocabulary, simulations, lesson work, drafts and the demo plan. It leaves other applications’ keys alone. Deletion requires confirmation and cannot be undone. A stale journey tab warns before overwriting a changed record.
+Profile → **Xóa dữ liệu học trên máy** offers a full Lexico reset. This removes both learner keys, including vocabulary, practice history, lesson work, drafts and the demo plan. It leaves other applications’ keys alone. Deletion requires confirmation and cannot be undone. A stale journey tab warns before overwriting a changed record.
 
 The supplied route inventory and source contained no identifiable membership checkout. Profile therefore includes a local demonstration with illustrative monthly (49,000 ₫) and annual (399,000 ₫) choices, review, cancellation, confirmation and a zero-charge receipt. The simulated selection persists until canceled or reset. No card details, charges, automatic renewal, authentication or external billing are involved. Production prices and entitlements remain unspecified.
 

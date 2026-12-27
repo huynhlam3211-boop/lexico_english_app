@@ -32,3 +32,5 @@ Updated the four project skills for the implemented flows and validated all eigh
 ## Subsequent scope change
 
 Removed the Mistake DNA screen, shortcuts, confirmation workflow and exercises at the user's request. Life Simulation keeps its immediate feedback and the map keeps independent practice counts. The full data reset remains available in Profile. The reports above describe the earlier implementation and its test runs.
+
+Removed Life Simulation and its entry points at the user's request. World to Words and Personal Knowledge Map keep their vocabulary groups. The map opens the existing flashcard setup and retains practice credit from saved data. The original speaking flow remains available.

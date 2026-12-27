@@ -117,7 +117,7 @@ scenario('inventory', async ({ page, nav }) => {
       } else stats[k] += d[k];
   }
   console.log(stats);
-  assert.equal(stats.pages, 53);
+  assert.equal(stats.pages, 52);
   assert.deepEqual(stats.problems, []);
   for (const width of [360, 390, 393]) {
     await page.setViewportSize({ width, height: 844 });
@@ -1000,10 +1000,10 @@ scenario('history', async ({ page, nav, btn, get, tap, wait, click, state, read,
   assert.match(await read('#ai-msg-1'), /weekend/);
 });
 
-scenario('connected journey and simulation feedback', async ({ page, nav, click, btn, tap, fill, read, state }) => {
+scenario('connected discovery, map and flashcards', async ({ page, nav, click, btn, tap, fill, read, state }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await nav('home');
-  assert.equal(await page.getByText('Hồ sơ lỗi', { exact: true }).count(), 0);
+  assert.equal(await page.locator('a[href*=life_simulation]').count(), 0);
   await click(btn('discover'), 'world');
   await tap('button[data-word=Coffee]');
   await tap('button.primary:visible:last-child');
@@ -1017,44 +1017,16 @@ scenario('connected journey and simulation feedback', async ({ page, nav, click,
   await selected.scrollIntoViewIfNeeded();
   assert(await selected.evaluate(node => getComputedStyle(node).color !== getComputedStyle(node).backgroundColor));
   await page.locator('.term').press('Enter');
-  await click('a.primary', 'simulation');
-  assert.match(await read('h2'), /Coffee Shop/);
-  await tap('button.primary');
-  const send = async value => {
-    await fill('textarea', value);
-    await page.locator('textarea').press('Enter');
-  };
-  await send('I wants coffee.');
-  await page.reload();
-  assert.match(await read('.log'), /small or a large/);
-  await send('A small cup, please.');
-  await send('Here, thanks.');
-  assert.match(await read('main'), /I want coffee\./);
-  assert.equal(await page.getByText('Xác nhận lỗi', { exact: true }).count(), 0);
-  await page.reload();
-  assert.match(await read('main'), /I want coffee\./);
-  await click('a:has-text("Xem bản đồ")', 'map');
-  await page.reload();
-  assert.match(await read('main'), /0 lượt tự dùng/);
-  const record = await state();
-  assert.equal(record.simulations.length, 1);
-  assert.equal(record.simulations[0].turns[0].issues[0].id, 'agreement');
-  assert.equal(record.simulations[0].turns[0].issues[0].status, undefined);
-  assert.equal(Object.values(record.days)[0].words, 1);
+  await click('button:has-text("Ôn bằng thẻ")', 'setup');
+  assert.deepEqual((await state()).selection, ['Coffee']);
+  assert.equal(new URL(page.url()).searchParams.get('mode'), 'selection');
+  assert.equal(Object.values((await state()).days)[0].words, 1);
   await nav('world');
   assert.equal(await page.locator('a.primary').count(), 1);
-  await nav('simulation', '?scene=cafe');
-  await tap('button.primary');
-  await send('I wants coffee.');
-  await send('I prefer black coffee.');
-  await send('Take away.');
-  await click('a:has-text("Xem bản đồ")', 'map');
-  assert.match(await read('main'), /1 lượt tự dùng/);
   await nav('profile');
   await tap(btn('resetLearning'));
   await page.keyboard.press('Escape');
   await page.waitForSelector('dialog', { state: 'hidden' });
-  assert.equal((await state()).simulations.length, 2);
   assert((await state()).saved.Coffee);
 });
 
@@ -1076,18 +1048,8 @@ scenario('accessible alternatives and membership demo', async ({ page, nav, btn,
   await page.getByRole('button', { name: 'Passport', exact: true }).press('Enter');
   await tap('button:has-text("Lưu vào bản đồ")');
   assert((await state()).saved.Passport);
-  await nav('simulation', '?scene=airport');
-  await tap('button.primary');
-  await tap('[aria-label="Nhập bằng giọng nói"]');
-  assert.match(await read('[role=status]'), /Micro chưa dùng được/);
-  for (let turn = 0; turn < 3; turn++) {
-    await tap('summary');
-    await tap('details button');
-    await tap('button.primary');
-  }
-  assert((await state()).simulations[0].turns.every(turn => turn.assisted));
   await nav('map');
-  assert.match(await read('main'), /0 lượt tự dùng/);
+  assert.match(await read('main'), /Passport/);
   await nav('profile');
   await tap(btn('premium'));
   await tap('dialog > button');

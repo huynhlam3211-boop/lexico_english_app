@@ -1,7 +1,6 @@
 window.LexicoRoutes = {
   "world": "world_to_words/code.html",
   "map": "knowledge_map/code.html",
-  "simulation": "life_simulation/code.html",
   "kingdom": "01_learning_kingdom_hub/code.html",
   "listening": "01_listening_home/code.html",
   "stats": "01_my_progress_statistics_overview/code.html",
