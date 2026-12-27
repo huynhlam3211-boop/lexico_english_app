@@ -102,8 +102,8 @@ body.journey {
 .journey .sample-scene .pin::before { inset: 6px; }
 .journey .chips { display: flex; gap: 7px; overflow-x: auto; padding: 5px; margin: -5px; }
 .journey .chips > * { flex: none; }
-html:has(> body.journey[data-page='world']) { background: #f1f5f9; }
-body.journey[data-page='world'] {
+html:has(> body.journey:is([data-page='world'], [data-page='map'])) { background: #f1f5f9; }
+body.journey:is([data-page='world'], [data-page='map']) {
   box-sizing: border-box;
   max-width: var(--frame-width);
   min-height: 100dvh;
@@ -157,7 +157,6 @@ body.journey[data-page='map'] {
   --map-border: #ffdec0;
   --map-orange: #ff8200;
   --map-ink: #813400;
-  max-width: 390px;
   scroll-padding-block: 76px 88px;
 }
 .journey[data-page='map'] .top {
@@ -322,8 +321,7 @@ body.journey[data-page='map'] {
   inset: auto 0 0;
   display: flex;
   gap: 10px;
-  width: 100%;
-  max-width: 390px;
+  width: calc(min(var(--frame-width), 100%) - 2px);
   margin: auto;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--map-border);
