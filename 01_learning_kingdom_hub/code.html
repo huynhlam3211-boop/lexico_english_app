@@ -245,7 +245,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="inline-flex items-center gap-1 h-8 px-2.5 rounded-full bg-secondary-container border border-divider">
             <span class="material-symbols-outlined text-[16px] text-on-light-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
-            <span data-ui="xp" id="header-xp" data-design-text-token="label-md" class="font-label text-label-md font-bold text-on-light-blue tabular-nums">420 XP</span>
+            <span data-ui="xp" id="header-xp" data-design-text-token="label-md" class="font-label text-label-md font-bold text-on-light-blue tabular-nums">1,280 XP</span>
           </div>
         </div>
       </header>
@@ -440,7 +440,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       var STORAGE_KEY = 'lexico_learn_present_simple_v1';
-      var state = { video: true, theory: false, practice: false, xpAdded: 0 };
+      var state = { video: true, theory: false, practice: false };
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
         if (raw) state = Object.assign(state, JSON.parse(raw));
@@ -448,9 +448,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var doneCount = (state.video ? 1 : 0) + (state.theory ? 1 : 0) + (state.practice ? 1 : 0);
       var pct = Math.round((doneCount / 3) * 100);
-      if (state.xpAdded) {
-        document.getElementById('header-xp').textContent = (420 + state.xpAdded) + ' XP';
-      }
 
       var lessons = {
         'present-simple': {

@@ -260,13 +260,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h2 data-design-text-token="section-title" class="font-title text-section-title text-primary-text">Số lượng từ</h2>
 
         <div class="grid grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Số lượng từ ôn tập">
-          <button type="button" role="radio" aria-checked="false" data-qty="10" data-time="~3 phút" class="qty-opt h-12 rounded-md bg-surface border border-divider font-title text-card-title text-primary-text tabular-nums transition-colors duration-state-change">
+          <button type="button" role="radio" aria-checked="false" data-qty="10" class="qty-opt h-12 rounded-md bg-surface border border-divider font-title text-card-title text-primary-text tabular-nums transition-colors duration-state-change aria-checked:bg-orange-surface aria-checked:border-2 aria-checked:border-primary aria-checked:text-on-orange-pastel disabled:opacity-50 disabled:cursor-not-allowed">
             10 từ
           </button>
-          <button type="button" role="radio" aria-checked="true" data-qty="20" data-time="~6 phút" class="qty-opt h-12 rounded-md bg-orange-surface border-2 border-primary font-title text-card-title text-on-orange-pastel tabular-nums transition-colors duration-state-change">
+          <button type="button" role="radio" aria-checked="true" data-qty="20" class="qty-opt h-12 rounded-md bg-surface border border-divider font-title text-card-title text-primary-text tabular-nums transition-colors duration-state-change aria-checked:bg-orange-surface aria-checked:border-2 aria-checked:border-primary aria-checked:text-on-orange-pastel disabled:opacity-50 disabled:cursor-not-allowed">
             20 từ
           </button>
-          <button type="button" role="radio" aria-checked="false" data-qty="all" data-time="~8 phút" class="qty-opt h-12 rounded-md bg-surface border border-divider font-title text-card-title text-primary-text transition-colors duration-state-change">
+          <button type="button" role="radio" aria-checked="false" data-qty="all" class="qty-opt h-12 rounded-md bg-surface border border-divider font-title text-card-title text-primary-text tabular-nums transition-colors duration-state-change aria-checked:bg-orange-surface aria-checked:border-2 aria-checked:border-primary aria-checked:text-on-orange-pastel disabled:opacity-50 disabled:cursor-not-allowed">
             Tất cả
           </button>
         </div>
@@ -321,20 +321,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      var qtyOpts = Array.prototype.slice.call(document.querySelectorAll('.qty-opt'));
-      var estTime = document.getElementById('est-time');
-      qtyOpts.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          qtyOpts.forEach(function (b) {
-            var active = b === btn;
-            b.setAttribute('aria-checked', active ? 'true' : 'false');
-            b.className = active
-              ? 'qty-opt h-12 rounded-md bg-orange-surface border-2 border-primary font-title text-card-title text-on-orange-pastel tabular-nums transition-colors duration-state-change'
-              : 'qty-opt h-12 rounded-md bg-surface border border-divider font-title text-card-title text-primary-text tabular-nums transition-colors duration-state-change';
-          });
-          estTime.textContent = btn.getAttribute('data-time');
-        });
-      });
     })();
   </script>
 

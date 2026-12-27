@@ -110,27 +110,35 @@
       },
       'keydown'
     );
-    $$('.toggle-switch').forEach((b, i) => {
-      const k = i ? 'sound' : 'reminder';
-      if (s[k] !== (b.getAttribute('aria-checked') === 'true')) b.click();
+    $$('.toggle-switch').forEach((b) => {
+      const k = b.dataset.setting;
+      const render = () => b.setAttribute('aria-checked', String(s[k]));
+      render();
       on(b, () => {
-        s[k] = b.getAttribute('aria-checked') === 'true';
+        s[k] = !s[k];
+        render();
         save();
       });
     });
-    const goal = () => {
+    const renderGoal = () => {
       $('#daily-goal-value').textContent = s.daily + ' từ / ngày';
     };
     on($('#daily-goal-btn'), () => {
-      const goals = [10, 15, 20, 30];
-      s.daily = goals[(goals.indexOf(s.daily) + 1) % goals.length];
-      s.reviewGoal = s.daily;
-      goal();
-      save();
+      const options = [10, 15, 20, 30].map((words) => {
+        const current = words === s.daily;
+        return [words + ' từ / ngày' + (current ? ' · Hiện tại' : ''), () => {
+          s.daily = words;
+          s.reviewGoal = words;
+          renderGoal();
+          save();
+        }, current];
+      });
+      const picker = sheet('Mục tiêu mỗi ngày', 'Chọn số từ bạn muốn học mỗi ngày.', options);
+      $('header button', picker).setAttribute('aria-label', 'Đóng');
     });
-    goal();
+    renderGoal();
     on(ui('resetLearning'), () => {
-      sheet('Xóa toàn bộ dữ liệu Lexico?', 'Thao tác này không thể hoàn tác. Từ đã lưu, bản nháp, bài học, hội thoại, phần thưởng và gói Premium mẫu trên trình duyệt này sẽ bị xóa.', [
+      sheet('Xóa toàn bộ dữ liệu Lexico?', 'Thao tác này không thể hoàn tác. Từ đã lưu, bản nháp, bài học, hội thoại và phần thưởng trên trình duyệt này sẽ bị xóa.', [
         ['Hủy', null, true],
         ['Xóa vĩnh viễn dữ liệu Lexico', () => {
           try {
@@ -145,43 +153,6 @@
           return false;
         }]
       ]);
-    });
-    const premium = ui('premium');
-    const membershipLabel = () => {
-      premium.textContent = s.premiumDemo ? 'Lexico Premium · Đã kích hoạt mẫu' : 'Lexico Premium · Mua thử';
-    };
-    membershipLabel();
-    on(premium, () => {
-      if (s.premiumDemo) {
-        sheet('Lexico Premium', 'Gói mẫu ' + s.premiumDemo.plan + ' · ' + s.premiumDemo.date +
-          ' · Đã xác nhận trên máy này. Không thu tiền hoặc tự gia hạn.', [
-          ['Hủy gói mẫu', () => {
-            const previous = s.premiumDemo;
-            delete s.premiumDemo;
-            if (!save()) {
-              s.premiumDemo = previous;
-              return false;
-            }
-            membershipLabel();
-          }]
-        ]);
-        return;
-      }
-      const plans = ['1 tháng · 49.000 ₫', '12 tháng · 399.000 ₫'];
-      sheet('Lexico Premium', 'Mô phỏng mua gói thành viên. Giá minh họa, không thu tiền.', plans.map(plan => [
-        plan, () => sheet('Xác nhận gói mẫu', plan + '. Không cần thông tin thanh toán.', [
-          ['Xác nhận mua thử', () => {
-            s.premiumDemo = { plan, date: today() };
-            if (!save()) {
-              delete s.premiumDemo;
-              return false;
-            }
-            membershipLabel();
-            sheet('Đã kích hoạt mẫu', plan + ' · ' + today() + '. Số tiền đã thu 0 ₫.', [['Hoàn tất', null, true]]);
-          }, true],
-          ['Hủy']
-        ])
-      ]));
     });
     return;
   }
@@ -273,9 +244,13 @@
   if (page === 'activity') {
     let offset = 0;
     const bars = $$('#weekly-bars > div');
+    const colors = ['bg-subtle-surface', 'bg-orange-pastel', 'bg-soft-orange', 'bg-light-orange', 'bg-primary'];
+    const cutoffs = [0, 25, 30, 39];
+    const weekdays = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+    const sampleWeek = [25, 38, 20, 52, 35, 30, 28];
     function draw() {
       const end = new Date();
-      end.setDate(end.getDate() + offset * 7);
+      end.setDate(end.getDate() + ((7 - end.getDay()) % 7) + offset * 7);
       const start = new Date(end);
       start.setDate(start.getDate() - 6);
       const label = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -283,16 +258,31 @@
         label(start) + ' – ' + (start.getMonth() === end.getMonth() ? end.getDate() : label(end));
       $('#week-goal-label').textContent = 'Mục tiêu hằng ngày · ' + s.minutes + ' phút';
       text('minuteGoal', s.minutes + 'm goal');
-      ui('minuteGoal').parentElement.style.bottom = (s.minutes * 74) / 30 + 'px';
+      const values = sampleWeek.map((sample, i) => {
+        const date = new Date(start);
+        date.setDate(start.getDate() + i);
+        const savedMinutes = s.days[today(date)]?.minutes || 0;
+        const sampleMinutes = offset === 0 ? sample : offset < 0 ? (Math.abs(i * 11 + offset * 7) % 50) + 5 : 0;
+        return sampleMinutes + savedMinutes;
+      });
+      const peak = Math.max(...values);
+      const sum = values.reduce((minutes, value) => minutes + value, 0);
+      const metGoal = values.filter((value) => value >= s.minutes).length;
+      text('weekStudyTotal', sum + ' phút');
+      text('weekStudyBestDay', peak > 0 ? weekdays[values.indexOf(peak)] + ' · ' + peak + ' phút' : 'Chưa có dữ liệu');
+      text('weekStudyAverage', Math.round(sum / values.length) + ' phút');
+      text('weekStudyInsight', 'Bạn đã đạt mục tiêu ' + metGoal + '/' + values.length + ' ngày trong tuần này.');
+      const scale = Math.max(60, s.minutes, peak);
+      const height = (minutes) => (minutes / scale) * 100 + '%';
+      ui('minuteGoal').parentElement.style.bottom = height(s.minutes);
       bars.forEach((b, i) => {
-        const value =
-          offset > 0
-            ? 0
-            : offset === 0
-              ? [25, 38, 20, 52, 35, 30, 28][i] + (i === 6 ? daily().minutes : 0)
-              : (Math.abs(i * 11 + offset * 7) % 50) + 5;
+        const value = values[i];
+        const column = b.children[1];
         b.firstElementChild.textContent = value + 'm';
-        b.children[1].style.height = Math.min(95, value * 1.75) + '%';
+        b.toggleAttribute('data-peak', value > 0 && value === peak);
+        column.style.height = height(value);
+        column.classList.remove(...colors);
+        column.classList.add(colors[cutoffs.filter((cutoff) => value > cutoff).length]);
       });
     }
     on($('#prev-week-btn'), () => {
@@ -329,7 +319,7 @@
       complete(token, parseInt(card.dataset.reward), { lessons: 0 });
       card.dataset.status = 'unlocked';
       card.dataset.tone = cards[0].dataset.tone;
-      card.dataset.date = 'Unlocked ' + s.awards[token].date;
+      card.dataset.date = 'Đã mở ngày ' + s.awards[token].date.split('-').reverse().join('/');
       card.className = cards[0].className;
       card.firstElementChild.className = cards[0].firstElementChild.className;
       card.firstElementChild.lastElementChild.remove();

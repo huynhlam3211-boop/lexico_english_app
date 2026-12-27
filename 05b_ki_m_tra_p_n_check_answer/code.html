@@ -262,6 +262,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Drag Handle -->
       <div class="w-10 h-1.5 rounded-full bg-divider mx-auto" aria-hidden="true"></div>
 
+      <div role="timer" aria-label="Thời gian còn lại" class="inline-flex self-end items-center gap-1 shrink-0 rounded-full bg-tertiary-container px-2.5 py-1 font-label text-label-md font-bold text-on-tertiary-container tabular-nums" hidden>
+        <span class="material-symbols-outlined text-base" aria-hidden="true">timer</span>
+        <span data-ui="reviewTime"></span>
+      </div>
+
       <!-- Status Header + Mascot + XP Pill -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">

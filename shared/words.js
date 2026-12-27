@@ -55,8 +55,9 @@
         },
         true,
       ]);
-    items.push(['Tra từ', () => jump('dictionary')]);
-    sheet(title, list.length ? list.length + ' từ' : 'Chưa có từ nào trong bộ sưu tập.', items);
+    items.push(['Tra từ', () => jump('dictionary'), true]);
+    const dialog = sheet(title, list.length ? list.length + ' từ' : 'Chưa có từ nào trong bộ sưu tập.', items);
+    dialog.classList.add('lex-word-book');
   }
   if (page === 'dictionary') {
     const input = $('#searchInput'),
@@ -342,6 +343,7 @@
       link(a, r.phase, r.phase === 'check' ? { state: r.pending?.ok ? 'correct' : 'incorrect' } : {});
     }
   }
+  const reviewMinutes = (size) => Math.ceil(size * 0.3);
   function session(deck, mode = 'due') {
     return {
       id: id(),
@@ -361,7 +363,8 @@
       quantities = $$('.qty-opt'),
       start = $('#start-review-btn');
     let mode = params.get('mode') || 'due',
-      group = '';
+      group = '',
+      quantity = '20';
     if (mode === 'selection' && !s.selection?.length) mode = 'all';
     const options = () =>
       mode === 'due'
@@ -376,9 +379,13 @@
                 ? words.filter((w) => w.topic === group).map((w) => w.word)
                 : unique([...saved(), ...names]);
     const update = () => {
-      const qty = $('.qty-opt[aria-checked=true]').dataset.qty;
+      const qty = mode === 'all' ? 'all' : quantity;
+      for (const button of quantities) {
+        button.disabled = mode === 'all' && button.dataset.qty !== 'all';
+        button.setAttribute('aria-checked', String(button.dataset.qty === qty));
+      }
       const size = Math.min(options().length, Number(qty) || Infinity);
-      $('#est-time').textContent = '~' + Math.ceil(size * 0.3) + ' phút';
+      $('#est-time').textContent = '~' + reviewMinutes(size) + ' phút';
       text('xpPreview', '+' + size * (mode === 'mistakes' ? 10 : 4) + ' XP');
       link(start, mode === 'mistakes' ? 'mistakes' : 'front');
       return size;
@@ -415,7 +422,12 @@
         update();
       })
     );
-    quantities.forEach((b) => on(b, update));
+    quantities.forEach((button) =>
+      on(button, () => {
+        if (mode !== 'all') quantity = button.dataset.qty;
+        update();
+      })
+    );
     update();
     on(start, (e) => {
       e.preventDefault();
@@ -495,6 +507,16 @@
     });
     phase('reviewDone');
   }
+  const time = ui('reviewTime');
+  const deadline = run.start + reviewMinutes(run.deck.length) * 60000;
+  const tick = () => {
+    const remaining = Math.max(0, deadline - Date.now());
+    const seconds = Math.ceil(remaining / 1000);
+    time.textContent = [Math.floor(seconds / 60), seconds % 60].map((n) => String(n).padStart(2, '0')).join(':');
+    if (remaining > 0) setTimeout(tick, remaining % 1000 || 1000);
+  };
+  tick();
+  time.parentElement.hidden = false;
   const w = find(isMistake ? run.mistakes[run.pos] : run.deck[run.index]) || words[0];
   const name = w.word;
   run.phase = page;

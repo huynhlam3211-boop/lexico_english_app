@@ -42,8 +42,15 @@ body[data-page='home'] .journey-home {
 }
 .journey-home > div .material-symbols-outlined { font-size: 20px; }
 body[data-page] .journey-shortcut { font-size: 15px; background: #e7eeff; border-radius: 16px; padding: 8px 12px; }
-body[data-page='profile'] [data-ui='premium'] { color: #863304; background: #ffe5cc; }
 body[data-page='profile'] .lex-sheet .lex-primary { color: #171a26; }
+body[data-page='profile'] .toggle-switch[aria-checked='false'] {
+  background-color: #64748b;
+  justify-content: flex-start;
+}
+body[data-page='profile'] div:has(> .toggle-switch[aria-checked='false']) .profile-switch-icon {
+  color: #64748b;
+  background-color: #f1f5f9;
+}
 
 /* Only constrain the exported frames below their native widths. */
 body[data-page] > div:first-of-type,
@@ -315,6 +322,12 @@ body:is([data-page='chat'], [data-page='writing'], [data-page='editor'], [data-p
 .lex-sheet .lex-primary {
   background: #ff8200;
   color: #fff;
+}
+body[data-page='mastery'] .lex-word-book > button:not(.lex-primary) {
+  margin-top: 6px;
+  min-height: 36px;
+  padding-block: 6px;
+  font-size: 13px;
 }
 .lex-sheet input {
   border-radius: 12px;
