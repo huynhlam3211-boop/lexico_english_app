@@ -110,27 +110,35 @@
       },
       'keydown'
     );
-    $$('.toggle-switch').forEach((b, i) => {
-      const k = i ? 'sound' : 'reminder';
-      if (s[k] !== (b.getAttribute('aria-checked') === 'true')) b.click();
+    $$('.toggle-switch').forEach((b) => {
+      const k = b.dataset.setting;
+      const render = () => b.setAttribute('aria-checked', String(s[k]));
+      render();
       on(b, () => {
-        s[k] = b.getAttribute('aria-checked') === 'true';
+        s[k] = !s[k];
+        render();
         save();
       });
     });
-    const goal = () => {
+    const renderGoal = () => {
       $('#daily-goal-value').textContent = s.daily + ' từ / ngày';
     };
     on($('#daily-goal-btn'), () => {
-      const goals = [10, 15, 20, 30];
-      s.daily = goals[(goals.indexOf(s.daily) + 1) % goals.length];
-      s.reviewGoal = s.daily;
-      goal();
-      save();
+      const options = [10, 15, 20, 30].map((words) => {
+        const current = words === s.daily;
+        return [words + ' từ / ngày' + (current ? ' · Hiện tại' : ''), () => {
+          s.daily = words;
+          s.reviewGoal = words;
+          renderGoal();
+          save();
+        }, current];
+      });
+      const picker = sheet('Mục tiêu mỗi ngày', 'Chọn số từ bạn muốn học mỗi ngày.', options);
+      $('header button', picker).setAttribute('aria-label', 'Đóng');
     });
-    goal();
+    renderGoal();
     on(ui('resetLearning'), () => {
-      sheet('Xóa toàn bộ dữ liệu Lexico?', 'Thao tác này không thể hoàn tác. Từ đã lưu, bản nháp, bài học, hội thoại, phần thưởng và gói Premium mẫu trên trình duyệt này sẽ bị xóa.', [
+      sheet('Xóa toàn bộ dữ liệu Lexico?', 'Thao tác này không thể hoàn tác. Từ đã lưu, bản nháp, bài học, hội thoại và phần thưởng trên trình duyệt này sẽ bị xóa.', [
         ['Hủy', null, true],
         ['Xóa vĩnh viễn dữ liệu Lexico', () => {
           try {
@@ -145,43 +153,6 @@
           return false;
         }]
       ]);
-    });
-    const premium = ui('premium');
-    const membershipLabel = () => {
-      premium.textContent = s.premiumDemo ? 'Lexico Premium · Đã kích hoạt mẫu' : 'Lexico Premium · Mua thử';
-    };
-    membershipLabel();
-    on(premium, () => {
-      if (s.premiumDemo) {
-        sheet('Lexico Premium', 'Gói mẫu ' + s.premiumDemo.plan + ' · ' + s.premiumDemo.date +
-          ' · Đã xác nhận trên máy này. Không thu tiền hoặc tự gia hạn.', [
-          ['Hủy gói mẫu', () => {
-            const previous = s.premiumDemo;
-            delete s.premiumDemo;
-            if (!save()) {
-              s.premiumDemo = previous;
-              return false;
-            }
-            membershipLabel();
-          }]
-        ]);
-        return;
-      }
-      const plans = ['1 tháng · 49.000 ₫', '12 tháng · 399.000 ₫'];
-      sheet('Lexico Premium', 'Mô phỏng mua gói thành viên. Giá minh họa, không thu tiền.', plans.map(plan => [
-        plan, () => sheet('Xác nhận gói mẫu', plan + '. Không cần thông tin thanh toán.', [
-          ['Xác nhận mua thử', () => {
-            s.premiumDemo = { plan, date: today() };
-            if (!save()) {
-              delete s.premiumDemo;
-              return false;
-            }
-            membershipLabel();
-            sheet('Đã kích hoạt mẫu', plan + ' · ' + today() + '. Số tiền đã thu 0 ₫.', [['Hoàn tất', null, true]]);
-          }, true],
-          ['Hủy']
-        ])
-      ]));
     });
     return;
   }

@@ -271,7 +271,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Daily Reminder Toggle -->
         <div class="py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <span class="w-9 h-9 rounded-full bg-orange-pastel text-primary flex items-center justify-center shrink-0">
+            <span class="profile-switch-icon w-9 h-9 rounded-full bg-orange-pastel text-primary flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
             </span>
             <div class="flex flex-col min-w-0">
@@ -279,13 +279,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-label text-label-sm text-secondary-text">Mỗi ngày lúc 20:00</span>
             </div>
           </div>
-          <button type="button" role="switch" aria-checked="true" aria-label="Bật tắt nhắc nhở hằng ngày" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 transition-colors flex items-center justify-end shrink-0">
+          <button type="button" role="switch" aria-checked="true" aria-label="Bật tắt nhắc nhở hằng ngày" data-setting="reminder" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 transition-colors flex items-center justify-end shrink-0">
             <span class="w-5 h-5 rounded-full bg-surface shadow-sm"></span>
           </button>
         </div>
 
         <!-- Daily Goal Selector -->
-        <button id="daily-goal-btn" type="button" class="py-3 w-full flex items-center justify-between gap-3 text-left hover:bg-subtle-surface/50 rounded-sm transition-colors">
+        <button id="daily-goal-btn" type="button" aria-haspopup="dialog" class="py-3 w-full flex items-center justify-between gap-3 text-left hover:bg-subtle-surface/50 rounded-sm transition-colors">
           <div class="flex items-center gap-3 min-w-0">
             <span class="w-9 h-9 rounded-full bg-light-blue text-blue flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">flag</span>
@@ -304,7 +304,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Sound Toggle -->
         <div class="pt-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <span class="w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+            <span class="profile-switch-icon w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
             </span>
             <div class="flex flex-col min-w-0">
@@ -312,14 +312,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-label text-label-sm text-secondary-text">Tự động phát khi mở thẻ</span>
             </div>
           </div>
-          <button type="button" role="switch" aria-checked="true" aria-label="Bật tắt âm thanh phát âm" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 transition-colors flex items-center justify-end shrink-0">
+          <button type="button" role="switch" aria-checked="true" aria-label="Bật tắt âm thanh phát âm" data-setting="sound" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 transition-colors flex items-center justify-end shrink-0">
             <span class="w-5 h-5 rounded-full bg-surface shadow-sm"></span>
           </button>
         </div>
       </section>
 
       <!-- 4. Quick Links to Progress & Achievements -->
-      <button type="button" class="journey-shortcut" data-ui="premium">Lexico Premium · Mua thử</button>
       <button type="button" class="journey-shortcut" data-ui="resetLearning">Xóa dữ liệu học trên máy</button>
       <section class="grid grid-cols-2 gap-3" aria-label="Lối tắt tiến độ">
         <a href="../01_my_progress_statistics_overview/code.html" class="bg-surface rounded-md p-3.5 border border-divider/60 shadow-[0_2px_10px_rgba(15,23,42,0.03)] flex items-center gap-2.5 hover:border-primary/40 transition-colors">
@@ -362,18 +361,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      // Toggle switches
-      Array.prototype.slice.call(document.querySelectorAll('.toggle-switch')).forEach(function (sw) {
-        sw.addEventListener('click', function () {
-          var checked = sw.getAttribute('aria-checked') === 'true';
-          sw.setAttribute('aria-checked', checked ? 'false' : 'true');
-          sw.classList.toggle('bg-primary', !checked);
-          sw.classList.toggle('justify-end', !checked);
-          sw.classList.toggle('bg-outline/40', checked);
-          sw.classList.toggle('justify-start', checked);
-        });
-      });
-
       // Edit profile modal
       var modal = document.getElementById('edit-modal');
       var openBtn = document.getElementById('edit-profile-btn');

@@ -621,7 +621,6 @@
     if (general) s.dailyResult = r;
     else {
       s.grammarResult = r;
-      s.practiceXp += xp;
       if (topic === 'final') s.quests.final = true;
       if (topic === main && !retry && good === count) s.perfect = (s.perfect || 0) + 1;
       if (topic === main) {

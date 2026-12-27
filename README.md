@@ -20,7 +20,7 @@ Dùng HTTP để các trang cùng truy cập dữ liệu, tệp âm thanh và vi
 2. Mở **Bản đồ từ**. Tìm “cà phê” và nghe phát âm. Có thể kéo sơ đồ, dùng phím mũi tên hoặc chuyển sang danh sách.
 3. Chọn **Ôn bằng thẻ** để mở phiên ôn cho từ đang xem.
 
-Ảnh mẫu dùng các điểm chọn có sẵn. Máy ảnh và ảnh tải lên dùng mô hình trên thiết bị. Trong Hồ sơ, chọn **Xóa dữ liệu học trên máy** nếu muốn đặt lại toàn bộ tiến độ. **Lexico Premium** cho phép thử chọn gói, xác nhận và hủy. Giá chỉ minh họa, không thu tiền.
+Ảnh mẫu dùng các điểm chọn có sẵn. Máy ảnh và ảnh tải lên dùng mô hình trên thiết bị. Trong Hồ sơ, chọn **Xóa dữ liệu học trên máy** nếu muốn đặt lại toàn bộ tiến độ.
 
 Xem [tiến độ](PROGRESS.md), [kết quả kiểm thử](docs/TEST_RESULTS.md) và [giới hạn](docs/KNOWN_LIMITATIONS.md).
 
@@ -66,7 +66,7 @@ Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tư
 | Màn hình | Tệp đã sửa | Thao tác và đích đến |
 | --- | --- | --- |
 | Trang chủ | [`trang_ch_th_n_i_b_t_variant_2`](trang_ch_th_n_i_b_t_variant_2/code.html) | Chọn một trong bốn kỹ năng, Học tiếp, Xem sổ từ, Ôn ngay, thống kê hoặc hồ sơ. |
-| Hồ sơ cá nhân | [`h_s_c_nh_n_profile`](h_s_c_nh_n_profile/code.html) | Sửa tên, đổi mục tiêu từ/ngày, bật tắt nhắc học và tiếng, mở thống kê hoặc huy hiệu. |
+| Hồ sơ cá nhân | [`h_s_c_nh_n_profile`](h_s_c_nh_n_profile/code.html) | Sửa tên, mở bảng chọn mục tiêu từ/ngày, bật tắt nhắc học và tiếng, mở thống kê hoặc huy hiệu. |
 
 ### Học tập và bản đồ
 
@@ -195,7 +195,7 @@ Bộ kiểm thử chính gồm 13 nhóm hồi quy và 5 nhóm về dữ liệu t
 ## Dữ liệu và giới hạn
 
 - Trình duyệt lưu dữ liệu tại `lexico.prototype.v1` và `lexico_learn_present_simple_v1` trong localStorage. Mỗi trình duyệt có dữ liệu riêng. Tên, ghi chú, bản nháp, báo lỗi và tùy chọn nhắc học chỉ lưu trên máy. Không có gửi báo lỗi hoặc thông báo nền từ máy chủ.
-- Điểm, thứ hạng, huy hiệu, chuỗi ngày và thanh tiến độ dùng số liệu mẫu ban đầu cùng kết quả học cục bộ. Tổng XP cá nhân và XP của khu Học tập có giá trị khởi tạo khác nhau theo bản xuất. Các mốc lịch, số liệu quá khứ, người học khác và kết quả mùa giải là dữ liệu minh họa. Chưa có tài khoản trực tuyến hay đồng bộ bạn bè.
+- Điểm, thứ hạng, huy hiệu, chuỗi ngày và thanh tiến độ dùng số liệu mẫu ban đầu cùng kết quả học cục bộ. Học tập hiển thị cùng tổng XP cá nhân với Trang chủ, Ôn tập, Thống kê và Xếp hạng. Các mốc lịch, số liệu quá khứ, người học khác và kết quả mùa giải là dữ liệu minh họa. Chưa có tài khoản trực tuyến hay đồng bộ bạn bè.
 - Có 77 mục từ (32 mục gốc và 45 mục bổ sung) và hỗ trợ nhập thêm nghĩa cá nhân. Số lượng từ lịch sử trong thiết kế là dữ liệu minh họa. Các bộ ôn chỉ dùng mục từ thực sự có dữ liệu. Phần nói dùng kịch bản. Phần viết chấm theo quy tắc đơn giản. Kết quả chỉ phục vụ trải nghiệm thử.
 - Video 5 phút dùng hình giảng viên sẵn có, giọng đọc tổng hợp và phụ đề theo mốc thời gian. Bản xuất không kèm video quay giảng viên. Nhận diện giọng nói tùy thuộc quyền micro và dịch vụ của trình duyệt, có thể cần mạng. Có thể luyện nói bằng câu gợi ý hoặc gõ chữ.
 

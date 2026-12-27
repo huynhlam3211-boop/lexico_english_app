@@ -83,7 +83,6 @@ window.Lexico = (() => {
       weak: [],
       cardsToday: 0,
       started: day,
-      practiceXp: 420,
     },
     read(storeKey, {})
   );
@@ -167,11 +166,12 @@ window.Lexico = (() => {
   const total = (key) => Object.values(state.days).reduce((sum, d) => sum + (d[key] || 0), 0);
   const learned = () => 248 + Object.keys(state.saved).length;
   const score = () => Math.round((100 * (86 + total('good'))) / (100 + total('attempts')));
-  const formatXP = () => state.xp.toLocaleString(page === 'home' ? 'vi-VN' : 'en-US');
   function header() {
+    const xp = state.xp.toLocaleString('en-US');
     all('xp').forEach((el) => {
-      el.textContent = formatXP() + (el.textContent.includes('XP') ? ' XP' : '');
+      el.textContent = xp + (el.textContent.includes('XP') ? ' XP' : '');
     });
+    text('learnXp', xp);
     all('streak').forEach((el) => {
       el.textContent = el.textContent.trim().replace(/^\d+/, currentStreak());
     });
@@ -180,8 +180,6 @@ window.Lexico = (() => {
     all('greeting').forEach((el) => {
       el.textContent = el.textContent.trim().replace('Huỳnh Lâm', state.name);
     });
-    if (page === 'practice') text('learnXp', state.practiceXp);
-    if (['learn', 'kingdom'].includes(page)) text('xp', state.practiceXp + ' XP');
   }
   const pages = Object.entries(LexicoRoutes);
   const prev = document.referrer ? new URL(document.referrer) : null;

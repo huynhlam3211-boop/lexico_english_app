@@ -314,13 +314,24 @@ scenario('learning', async ({ page, nav, which, btn, get, tap, wait, click, stat
 
 scenario('kingdom', async ({ page, nav, btn, get, tap, wait, click, state, read }) => {
   await nav('kingdom');
+  assert.equal(await read(btn('xp')), '1,280 XP');
+  await page.evaluate(() => {
+    Lexico.state.xp = 1545;
+    Lexico.state.practiceXp = 460;
+    Lexico.save();
+    localStorage.setItem('lexico_learn_present_simple_v1', JSON.stringify({ video: true, xpAdded: 40 }));
+  });
+  await page.reload();
+  assert.equal(await read(btn('xp')), '1,545 XP');
   for (const key of ['final', 'dialogues', 'stress', 'verbs', 'chest-1', 'chest-2']) {
     await tap('[data-lesson="' + key + '"]');
     assert(await get('.lex-notice').isVisible());
   }
   const finish = async (key, answers) => {
+    const xp = (await state()).xp;
     await tap('[data-lesson="' + key + '"]');
     await click('#preview-cta', 'practice');
+    assert.equal(await read(btn('learnXp')), xp.toLocaleString('en-US'));
     for (const i of answers) {
       await tap('#options-list > button:nth-child(' + i + ')');
       await tap('#check-btn');
@@ -331,6 +342,10 @@ scenario('kingdom', async ({ page, nav, btn, get, tap, wait, click, state, read 
     await click('a:first-of-type', 'kingdom');
   };
   await finish('nouns', [2, 2, 3]);
+  assert.equal((await state()).xp, 1580);
+  assert.equal(await read(btn('xp')), '1,580 XP');
+  await page.reload();
+  assert.equal(await read(btn('xp')), '1,580 XP');
   await finish('greetings', [1, 3, 2]);
   await page.evaluate(() => {
     Lexico.state.quests = { words: true, voice: true, dialogue: true };
@@ -358,8 +373,11 @@ scenario('kingdom', async ({ page, nav, btn, get, tap, wait, click, state, read 
   await tap('dialog .lex-primary');
   assert.equal(await read(btn('hearts')), '5');
   await nav('home');
+  const totalXp = (await state()).xp.toLocaleString('en-US') + ' XP';
+  assert.equal(await read(btn('xp')), totalXp);
   for (const target of ['kingdom', 'review', 'stats', 'league', 'home']) {
     await click('nav a[href*="' + routes[target] + '"]', target);
+    assert.equal(await read(btn('xp')), totalXp);
   }
   for (const n of ['speaking', 'listening', 'writing', 'dictionary']) {
     await click('main a[href*="' + routes[n] + '"]', n);
@@ -862,16 +880,40 @@ scenario('topics', async ({ page, nav, btn, get, tap, wait, click, read, fill })
 scenario('progress', async ({ page, nav, btn, get, tap, wait, click, state, read, fill }) => {
   await nav('home');
   await click(btn('openProfile'), 'profile');
+  assert.equal(await page.locator(btn('premium')).count(), 0);
   await tap('#edit-profile-btn');
   await fill('#name-input', 'Lâm Anh');
   await tap('#save-profile-btn');
   await page.waitForTimeout(150);
   await tap('#daily-goal-btn');
-  await tap('.toggle-switch');
+  const picker = page.getByRole('dialog', { name: 'Mục tiêu mỗi ngày' });
+  assert(await picker.getByRole('button', { name: '15 từ / ngày · Hiện tại' }).isVisible());
+  await page.keyboard.press('Escape');
+  await picker.waitFor({ state: 'hidden' });
+  assert.match(await read('#daily-goal-value'), /15/);
+  await tap('#daily-goal-btn');
+  await picker.getByRole('button', { name: '30 từ / ngày', exact: true }).click();
+  await picker.waitFor({ state: 'hidden' });
+  assert.equal((await state()).reviewGoal, 30);
+  for (const setting of ['reminder', 'sound']) {
+    const toggle = get(`[data-setting="${setting}"]`);
+    assert.equal(await toggle.getAttribute('aria-checked'), 'true');
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-checked'), 'false');
+    assert.equal((await state())[setting], false);
+  }
   await page.reload();
   assert.equal(await read('#profile-name'), 'Lâm Anh');
-  assert.match(await read('#daily-goal-value'), /20/);
-  assert.equal(await get('.toggle-switch').getAttribute('aria-checked'), 'false');
+  assert.match(await read('#daily-goal-value'), /30/);
+  for (const setting of ['reminder', 'sound']) {
+    const toggle = get(`[data-setting="${setting}"]`);
+    assert.equal(await toggle.getAttribute('aria-checked'), 'false');
+    assert.equal(await toggle.evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(100, 116, 139)');
+    const icon = toggle.locator('..').locator('.profile-switch-icon');
+    assert.equal(await icon.evaluate((el) => getComputedStyle(el).color), 'rgb(100, 116, 139)');
+    await toggle.click();
+    assert.notEqual(await icon.evaluate((el) => getComputedStyle(el).color), 'rgb(100, 116, 139)');
+  }
   await click('a[href*="05_achievements"]', 'achievements');
   await tap('[data-filter="locked"]');
   assert.equal(await page.locator('.badge-card:visible').count(), 6);
@@ -1030,7 +1072,7 @@ scenario('connected discovery, map and flashcards', async ({ page, nav, click, b
   assert((await state()).saved.Coffee);
 });
 
-scenario('accessible alternatives and membership demo', async ({ page, nav, btn, tap, state, read }) => {
+scenario('accessible alternatives', async ({ page, nav, tap, state, read }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'mediaDevices', {
       value: { getUserMedia: async () => { throw new DOMException('Denied', 'NotAllowedError'); } }
@@ -1050,16 +1092,4 @@ scenario('accessible alternatives and membership demo', async ({ page, nav, btn,
   assert((await state()).saved.Passport);
   await nav('map');
   assert.match(await read('main'), /Passport/);
-  await nav('profile');
-  await tap(btn('premium'));
-  await tap('dialog > button');
-  await tap('dialog button:has-text("Hủy")');
-  await page.waitForSelector('dialog', { state: 'hidden' });
-  assert.equal((await state()).premiumDemo, undefined);
-  await tap(btn('premium'));
-  await tap('dialog > button');
-  await tap('dialog .lex-primary');
-  assert.match(await read('dialog'), /Số tiền đã thu 0 ₫/);
-  await page.reload();
-  assert.match(await read(btn('premium')), /kích hoạt mẫu/);
 });
