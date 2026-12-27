@@ -150,6 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script defer src="../shared/routes.js"></script>
   <script defer src="../shared/audio.js"></script>
   <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/rewards.js"></script>
   <script defer src="../shared/vocabulary.js"></script>
   <script defer src="../shared/progress.js"></script>
 
@@ -231,7 +232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
 
         <!-- Variant 2: Daily Goal Progress Card (#FFF0DF, 20px radius, 16px padding) -->
-        <section class="bg-[#FFF0DF] rounded-lg p-4 flex items-stretch justify-between gap-2 overflow-hidden">
+        <section class="bg-[#FFF0DF] rounded-lg p-4 flex flex-wrap items-stretch justify-between gap-2 overflow-hidden">
           <div class="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
             <div class="flex items-center gap-2">
               <h2 class="font-title text-title-md font-bold text-primary-text">
@@ -247,14 +248,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="w-full h-3 bg-[#FFE0BC] rounded-full overflow-hidden">
                 <div data-ui="bar" class="h-full w-4/5 bg-primary rounded-full"></div>
               </div>
-              <span data-ui="remaining" class="font-body text-label-sm font-medium text-on-surface-variant">Còn 3 từ nữa để hoàn thành chuỗi 7 ngày</span>
             </div>
           </div>
           <div class="w-[122px] shrink-0 flex items-end justify-end">
             <img src="../new_material/Orange%20Bear%27s%20Cozy%20Reading%20Nook.png" alt="Gấu Lexico đang đọc sách" class="w-[122px] h-[122px] object-contain scale-[1.15] select-none">
           </div>
+          <span data-ui="remaining" class="w-full font-body text-label-sm font-medium text-on-surface-variant">Còn 3 từ nữa để hoàn thành chuỗi 7 ngày</span>
         </section>
       </div>
+
+      <section class="journey-home" aria-label="Học từ thực tế">
+        <a href="../world_to_words/code.html" data-ui="discover">
+          <img src="../shared/images/listening-3.png" alt="">
+          <span><strong lang="en">World to Words</strong><small>Chạm vào ảnh để học từ</small></span>
+          <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+        </a>
+        <div>
+          <a href="../knowledge_map/code.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span>Bản đồ từ</a>
+          <a href="../life_simulation/code.html"><span class="material-symbols-outlined" aria-hidden="true">forum</span>Nhập vai</a>
+        </div>
+      </section>
 
       <!-- 2. Four Quick-Action Cards (2x2 Grid) -->
       <section class="grid grid-cols-2 gap-gutter-md items-stretch">
@@ -264,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
           <div class="flex flex-col">
             <span data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Luyện nói</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Phát âm AI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Hội thoại mẫu</span>
           </div>
         </a>
 
@@ -284,7 +297,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
           <div class="flex flex-col">
             <span data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Luyện viết</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Đặt câu AI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Gợi ý viết</span>
           </div>
         </a>
 
@@ -294,7 +307,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
           <div class="flex flex-col">
             <span data-design-text-token="card-title" class="font-title text-card-title text-primary-text">Tra từ</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Từ điển AI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Từ điển Anh–Việt</span>
           </div>
         </a>
       </section>

@@ -88,6 +88,16 @@
     for (const b of $$('.kingdom-node')) {
       const k = b.dataset.lesson,
         stage = stages[k];
+      const chest = k.startsWith('chest');
+      const ready = k === 'chest-1' ? learned.practice : s.quests.voice;
+      function renderChest() {
+        const claimed = !!s.awards[k];
+        b.classList.toggle('lex-claimed', claimed);
+        b.classList.toggle('lex-ready', !!ready && !claimed);
+        if (claimed) $('span', b).textContent = 'check';
+        b.setAttribute('aria-label', claimed ? 'Đã nhận 50 xu' : ready ? 'Nhận 50 xu' : 'Rương đang khóa');
+      }
+      if (chest) renderChest();
       if (stage?.[0]) {
         b.classList.remove('node-locked', 'bg-subtle-surface', 'text-on-surface-variant');
         b.classList.add('node-completed', 'bg-primary', 'text-surface');
@@ -96,23 +106,25 @@
       }
       on(b, () => {
         if (k.startsWith('chest')) {
-          const ready = k === 'chest-1' ? learned.practice : s.quests.voice;
           if (!ready)
             return notice(
               k === 'chest-1'
                 ? 'Hoàn thành Present Simple để mở rương này.'
                 : 'Hoàn thành một lượt luyện nói để mở rương này.'
             );
-          if (s.awards[k]) return notice('Phần thưởng đã nhận · ' + s.coins + ' Coins');
+          if (s.awards[k]) return notice('Đã nhận thưởng · Bạn có ' + s.coins + ' xu');
           s.coins += 50;
           complete(k, 0, { lessons: 0 });
-          notice('+50 Coins');
+          renderChest();
+          LexicoRewards.burst(b);
+          notice('+50 xu · Bạn có ' + s.coins + ' xu');
           return;
         }
         if (stage && !stage[0]) {
           notice(stage[4]);
           return;
         }
+        for (const node of $$('.kingdom-node:not(.node-chest)')) node.setAttribute('aria-pressed', String(node === b));
         if (stage) {
           $('#preview-region').textContent = stage[1];
           $('#preview-title').textContent = stage[2];
@@ -136,16 +148,114 @@
     const currentLesson = $('.kingdom-node[data-lesson="' + latest + '"]');
     currentLesson.click();
 
-    // Center the lesson in the visible map area between the header and preview.
-    on(window, () => {
-      requestAnimationFrame(() => {
-        const mapTop = $('header').parentElement.offsetHeight;
-        const mapBottom = $('#lesson-preview-card').getBoundingClientRect().top;
-        const { top, height } = currentLesson.getBoundingClientRect();
-        const center = (mapTop + mapBottom) / 2;
-        window.scrollTo({ top: window.scrollY + top + height / 2 - center, behavior: 'instant' });
+    const guide = $('#kingdom-guide');
+    const pathOrder = ['greetings', 'nouns', main, 'verbs', 'stress', 'dialogues', 'final'];
+    const route = pathOrder.slice(0, pathOrder.indexOf(latest) + 1)
+      .map((key) => $('.kingdom-node[data-lesson="' + key + '"]'));
+    let stopped = false;
+    let activeAnimation;
+    function scrollPosition(node) {
+      const top = $('header').parentElement.offsetHeight;
+      const bottom = $('#lesson-preview-card').getBoundingClientRect().top;
+      const rect = node.getBoundingClientRect();
+      const target = window.scrollY + rect.top + rect.height / 2 - (top + bottom) / 2;
+      return Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target));
+    }
+    function scrollMap(y) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }
+    function guidePosition(node) {
+      if (node.dataset.lesson === main) return { x: 0, y: 0 };
+      const rect = node.getBoundingClientRect();
+      const canvas = $('main').getBoundingClientRect();
+      // Use the companion's natural position as the origin, independent of scrolling.
+      const originalTransform = guide.style.transform;
+      guide.style.transform = 'none';
+      const base = guide.getBoundingClientRect();
+      guide.style.transform = originalTransform;
+      const right = rect.right + 6;
+      const left = right + base.width <= canvas.right - 4
+        ? right
+        : Math.max(canvas.left + 4, rect.left - base.width - 6);
+      return { x: left - base.left, y: rect.top + rect.height / 2 - base.top - base.height / 2 };
+    }
+    function placeGuide(position, hop = 0) {
+      guide.style.transform = 'translate(' + position.x + 'px, ' + (position.y - hop) + 'px)';
+    }
+    function cancelJourney() {
+      stopped = true;
+      activeAnimation?.cancel();
+      placeGuide(guidePosition(currentLesson));
+    }
+    const cancelEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    function walkTo(node, start, duration) {
+      const finish = guidePosition(node);
+      const scrollStart = window.scrollY, scrollFinish = scrollPosition(node);
+      return new Promise((resolve) => {
+        let began;
+        const frame = (now) => {
+          if (stopped) return resolve(finish);
+          began ??= now;
+          const t = Math.min(1, (now - began) / duration);
+          const eased = t * t * (3 - 2 * t);
+          placeGuide({
+            x: start.x + (finish.x - start.x) * eased,
+            y: start.y + (finish.y - start.y) * eased,
+          }, 6 * Math.abs(Math.sin(t * Math.PI * 4)));
+          scrollMap(scrollStart + (scrollFinish - scrollStart) * eased);
+          if (t === 1) resolve(finish);
+          else requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
       });
-    }, 'pageshow');
+    }
+    async function shakeNode(node, strong = false) {
+      if (stopped) return;
+      const force = strong ? 7 : 3;
+      activeAnimation = node.animate([
+        { transform: 'translateX(0) scale(1)' },
+        { transform: 'translateX(-' + force + 'px) scale(' + (strong ? 1.12 : 1.04) + ')' },
+        { transform: 'translateX(' + force + 'px) scale(1.04)' },
+        { transform: 'translateX(-' + force / 2 + 'px) scale(1)' },
+        { transform: 'translateX(0) scale(1)' },
+      ], { duration: strong ? 520 : 320, easing: 'ease-out' });
+      await activeAnimation.finished.catch(() => {});
+    }
+    async function startJourney() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          ['quest', 'victory', 'practice', 'lessonDone'].includes(Lexico.from)) {
+        placeGuide(guidePosition(currentLesson));
+        scrollMap(scrollPosition(currentLesson));
+        return;
+      }
+      // Begin at the bottom and follow the open lessons towards the current one.
+      scrollMap(document.documentElement.scrollHeight);
+      let position = guidePosition(route[0]);
+      placeGuide(position);
+      for (const type of cancelEvents) window.addEventListener(type, cancelJourney, { once: true, passive: true });
+      window.addEventListener('pagehide', cancelJourney, { once: true });
+      await shakeNode(route[0]);
+      for (const node of route.slice(1)) {
+        if (stopped) break;
+        position = await walkTo(node, position, 850);
+        if (stopped) break;
+        if (node === currentLesson) {
+          activeAnimation = guide.animate([
+            { translate: '0 0' },
+            { translate: '0 -15px', offset: .35 },
+            { translate: '0 4px', offset: .7 },
+            { translate: '0 0' },
+          ], { duration: 260, easing: 'ease-in-out' });
+          await activeAnimation.finished.catch(() => {});
+          await shakeNode(node, true);
+        } else {
+          await shakeNode(node);
+        }
+      }
+      for (const type of cancelEvents) window.removeEventListener(type, cancelJourney);
+      window.removeEventListener('pagehide', cancelJourney);
+    }
+    on(window, () => requestAnimationFrame(startJourney), 'pageshow');
   }
   if (page === 'video') {
     const slider = $('#video-timeline'),
@@ -275,33 +385,36 @@
     const r = s.grammarResult;
     text('accuracy', r.pct + '%');
     text('points', '+' + r.xp + ' XP');
-    text('time', r.time + ' min');
-    if (r.topic !== main) {
-      for (const n of $$('main span,main strong')) {
-        const label = n.textContent.trim();
-        if (label === 'Present Simple') n.textContent = titles[r.topic];
-        if (label === 'Vocab Forest') n.textContent = r.topic === 'final' ? 'Kingdom' : 'Present Simple';
-        if (label === 'Đã mở chặng mới') n.textContent = 'Hoàn thành nhiệm vụ!';
-      }
-      if (r.topic === 'final') $('main strong').parentElement.lastChild.textContent = '.';
-    }
+    text('time', r.time + ' phút');
+    const name = titles[r.topic] || 'Present Simple';
+    text('completedTopic', name);
+    $('main strong').textContent = name;
+    if (r.topic === 'final') $('main strong').parentElement.lastChild.textContent = '.';
+    if (r.topic !== main) text('nextTopic', r.topic === 'final' ? 'Kingdom' : 'Present Simple');
+    if (!r.unlocked) text('unlock', r.xp ? 'Đã hoàn thành' : 'Đã ôn lại');
+    if (!r.xp) text('points', 'Ôn lại');
+    ui('retry').textContent = r.errors.length ? 'Ôn lại ' + r.errors.length + ' câu sai' : 'Xem kết quả';
     link(ui('retry'), 'practice', { topic: r.topic, retry: 1 });
     if (!r.errors.length)
       on(ui('retry'), (e) => {
         e.preventDefault();
-        sheet('Review Mistakes', '100% · Bạn trả lời đúng tất cả.', [
-          ['Review Lesson', () => jump('practice', { topic: r.topic })],
-          ['Continue Adventure', () => jump('kingdom'), true],
+        sheet('Chính xác 100%!', 'Bạn đã trả lời đúng tất cả ' + r.count + ' câu.', [
+          ['Làm lại bài', () => jump('practice', { topic: r.topic })],
+          ['Tiếp tục hành trình', () => jump('kingdom'), true],
         ]);
       });
   }
   if (page === 'lessonDone') {
     if (s.dailyResult) {
-      text('count', s.dailyResult.count + ' / ' + s.dailyResult.count);
+      const { count, errors, time } = s.dailyResult;
+      text('count', count - errors.length + ' / ' + count);
+      text('time', time + ' phút');
       text('points', '+' + s.dailyResult.xp + ' XP');
     }
     link(ui('retry'), 'lesson', { restart: 1 });
   }
+  if (page === 'lessonDone') LexicoRewards.celebrate(s.dailyResult?.token);
+  if (page === 'victory') LexicoRewards.celebrate(s.grammarResult?.token);
   if (!['practice', 'lesson'].includes(page)) return;
   const general = page === 'lesson';
   const everyday = [
@@ -354,7 +467,7 @@
     ? everyday.map(([line, words, vi], i) => make([line, words, [0, 1, 2, 1, 3, 0, 1, 2, 3, 1][i], vi], i))
     : lists[topic] || grammar;
   const sessionKey = general ? 'everyday' : 'grammar';
-  const retry = params.has('retry') && s.grammarResult?.topic === topic && s.grammarResult.errors.length;
+  const retry = !general && params.has('retry') && s.grammarResult?.topic === topic && s.grammarResult.errors.length;
   const start = general && !params.has('restart') && !s.dailyResult ? 5 : 0;
   const fresh = () => ({
     token: id(),
@@ -362,6 +475,7 @@
     start: Date.now(),
     hearts: 5,
     selected: general && start === 5 ? 0 : -1,
+    startPos: start,
     pos: start,
     errors: [],
     order: retry ? s.grammarResult.errors : questions.map((_, i) => i),
@@ -381,8 +495,18 @@
   const orig = buttons[general ? 1 : 0].className,
     selectedStyle = buttons[general ? 0 : 1].className;
   const tick = general && buttons[0].lastElementChild;
+  const correction = general && tick.cloneNode(true);
   const slot = general ? $('span', ui('question')) : $('#blank-slot');
   const prompt = general ? ui('question') : $('#question-prompt');
+  const banner = general ? document.createElement('section') : $('#feedback-banner');
+  banner.id = 'feedback-banner';
+  banner.setAttribute('role', 'status');
+  $('footer').prepend(banner);
+  const coach = !general && $('main > div:first-child p');
+  const footer = $('footer');
+  new ResizeObserver(() => {
+    $('main').style.paddingBottom = footer.offsetHeight + 14 + 'px';
+  }).observe(footer);
   const current = () => questions[run.order[run.pos]];
   function persist() {
     s[sessionKey] = run;
@@ -392,25 +516,30 @@
     const q = current(),
       ok = q.options[run.selected] === q.correct;
     const pct = (100 * (run.pos + 1)) / run.order.length;
+    banner.hidden = !run.checked;
+    banner.classList.toggle('lex-wrong', !ok);
+    banner.classList.toggle('lex-correct', ok);
+    const finalStep = run.pos + 1 === run.order.length;
+    const action = !run.hearts ? 'Hết tim · Thử lại' : finalStep ? 'Xem kết quả' : 'Tiếp tục';
+    const praise = run.combo > 1 ? 'Chính xác! ' + run.combo + ' câu đúng liên tiếp.' : 'Chính xác! Làm tốt lắm.';
     if (general) {
       text('progress', run.pos + 1 + ' / ' + run.order.length);
       bar('bar', pct);
       text('hearts', run.hearts);
       text('hint', q.explanation);
-      check.textContent = run.checked ? 'Tiếp tục' : 'Kiểm tra';
+      check.textContent = run.checked ? action : 'Kiểm tra';
+      banner.textContent = ok ? '✓ ' + praise : 'Đáp án đúng là “' + q.correct + '” · −1 tim';
     } else {
       $('#hearts-count').textContent = run.hearts;
       $('#question-progress-label').textContent = 'Câu ' + (run.pos + 1) + ' / ' + run.order.length;
       $('#question-progress-bar').style.width = pct + '%';
       check.hidden = !!run.checked;
       next.hidden = !run.checked;
-      const banner = $('#feedback-banner');
-      banner.hidden = !run.checked;
-      banner.classList.toggle('lex-wrong', !ok);
-      banner.classList.toggle('lex-correct', ok);
-      $('#feedback-title').textContent = ok
-        ? 'Chính xác! Làm tốt lắm.'
-        : 'Chưa đúng. Đáp án đúng: "' + q.correct + '"';
+      $('span', next).textContent = action;
+      coach.textContent = run.checked
+        ? ok ? 'Tuyệt lắm! Bạn đã chọn đúng.' : 'Cùng xem lại đáp án nhé!'
+        : 'Chọn từ phù hợp để hoàn thành câu.';
+      $('#feedback-title').textContent = ok ? praise : 'Đáp án đúng là “' + q.correct + '” · −1 tim';
       $('#feedback-icon').textContent = ok ? 'check_circle' : 'error';
       $('#feedback-icon').style.color = ok ? '#10b981' : '#ef4444';
       $('#feedback-explanation').textContent = q.explanation;
@@ -421,12 +550,17 @@
       const sel = run.selected === i,
         right = q.options[i] === q.correct;
       b.className = sel ? selectedStyle : orig;
+      b.setAttribute('aria-disabled', String(!!run.checked));
       b.setAttribute(general ? 'aria-checked' : 'aria-pressed', String(sel));
       const label = $('[data-design-text-token="card-title"]', b);
       label.textContent = (general ? 'ABCD'[i] + '. ' : '') + q.options[i];
       if (general) {
-        if (sel) b.append(tick);
-        else if (tick.parentNode === b) tick.remove();
+        if (sel) {
+          tick.firstElementChild.textContent = run.checked && !right ? 'close' : 'check';
+          b.append(tick);
+        } else if (tick.parentNode === b) tick.remove();
+        if (run.checked && right && !sel) b.append(correction);
+        else if (correction.parentNode === b) correction.remove();
       } else {
         b.dataset.option = q.options[i];
         const icon = $('.option-check', b),
@@ -446,7 +580,7 @@
     persist();
   }
   function advance() {
-    if (run.finished) return;
+    if (run.finished || !run.checked) return;
     if (!run.hearts) {
       sheet('Hết lượt', 'Ôn lại và thử lại với 5 tim.', [
         [
@@ -466,13 +600,17 @@
       run.selected = -1;
       run.checked = false;
       render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (document.activeElement === next || document.activeElement === check) buttons[0].focus({ preventScroll: true });
       return;
     }
     run.finished = true;
-    const count = run.order.length,
+    const count = run.order.length - (run.startPos || 0),
       good = count - run.errors.length,
       xp = general ? 40 : retry ? 0 : topic === 'nouns' ? 35 : topic === 'greetings' ? 30 : 40;
     const r = {
+      token: run.token,
+      unlocked: !general && topic === main && !learned.practice,
       topic,
       errors: run.errors,
       xp,
@@ -502,6 +640,14 @@
       }
     })
   );
+  if (general) on($('[role="radiogroup"]'), (e) => {
+    if (run.checked || !['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    const step = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : -1;
+    const choice = buttons[(buttons.indexOf(e.target) + step + buttons.length) % buttons.length];
+    choice.focus();
+    choice.click();
+  }, 'keydown');
   on(check, (e) => {
     e.preventDefault();
     if (run.checked) return advance();
@@ -509,12 +655,28 @@
     run.checked = true;
     const q = current(),
       ok = q.options[run.selected] === q.correct;
+    run.combo = ok ? (run.combo || 0) + 1 : 0;
     if (!ok) {
       run.errors.push(run.order[run.pos]);
       run.hearts--;
     }
-    if (general) notice(ok ? 'Chính xác!' : 'Đáp án: ' + q.correct);
     render();
+    // On short phones the feedback can cover the selected option when it opens.
+    const choices = buttons[0].parentElement;
+    const overlap = choices.getBoundingClientRect().bottom - footer.getBoundingClientRect().top + 10;
+    if (overlap > 0) {
+      $('main').style.paddingBottom = footer.offsetHeight + 14 + 'px';
+      window.scrollBy({ top: overlap, behavior: 'instant' });
+    }
+    if (!general) {
+      next.focus({ preventScroll: true });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        $('main img').animate(ok
+          ? [{ translate: '0 0' }, { translate: '0 -9px' }, { translate: '0 0' }]
+          : [{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '0deg' }],
+        { duration: 390, easing: 'ease-out' });
+      }
+    }
   });
   on(next, advance);
   on(ui('sound'), () => {

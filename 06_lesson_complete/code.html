@@ -165,6 +165,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script defer src="../shared/routes.js"></script>
   <script defer src="../shared/audio.js"></script>
   <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/rewards.js"></script>
   <script defer src="../shared/learn.js"></script>
 
   <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
@@ -226,7 +227,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="px-gutter-lg pb-gutter-lg pt-1 text-center flex flex-col gap-1">
-          <h1 data-design-text-token="page-title" class="font-title text-page-title text-primary-text">Quest Complete!</h1>
+          <h1 data-design-text-token="page-title" class="font-title text-page-title text-primary-text">Hoàn thành nhiệm vụ!</h1>
           <p class="font-body text-body-md text-secondary-text">
             Bạn đã hoàn thành bài <strong class="text-primary-text">Present Simple</strong> tại làng Ngữ pháp.
           </p>
@@ -238,28 +239,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="bg-orange-surface rounded-md p-gutter-md border border-orange-pastel shadow-[0_3px_10px_rgba(255,130,0,0.10)] flex flex-col items-center text-center gap-1">
           <span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
           <span data-ui="points" data-design-text-token="card-title" class="font-title text-card-title text-on-orange-pastel tabular-nums">+40 XP</span>
-          <span class="font-label text-label-sm text-on-orange-pastel">Earned</span>
+          <span class="font-label text-label-sm text-on-orange-pastel">Điểm thưởng</span>
         </div>
 
         <div class="bg-surface rounded-md p-gutter-md border border-orange-pastel/70 shadow-[0_3px_10px_rgba(15,23,42,0.04)] flex flex-col items-center text-center gap-1">
           <span class="material-symbols-outlined text-[22px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">target</span>
           <span data-ui="accuracy" data-design-text-token="card-title" class="font-title text-card-title text-primary-text tabular-nums">80%</span>
-          <span class="font-label text-label-sm text-secondary-text">Accuracy</span>
+          <span class="font-label text-label-sm text-secondary-text">Chính xác</span>
         </div>
 
         <div class="bg-surface rounded-md p-gutter-md border border-orange-pastel/70 shadow-[0_3px_10px_rgba(15,23,42,0.04)] flex flex-col items-center text-center gap-1">
           <span class="material-symbols-outlined text-[22px] text-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
           <span data-ui="time" data-design-text-token="card-title" class="font-title text-card-title text-primary-text tabular-nums">12 min</span>
-          <span class="font-label text-label-sm text-secondary-text">Studied</span>
+          <span class="font-label text-label-sm text-secondary-text">Thời gian</span>
         </div>
       </section>
 
       <!-- Completed Lesson Node -> Next Unlocked Destination -->
       <section class="bg-surface rounded-md p-gutter-lg border border-orange-pastel shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Kingdom Journey</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Hành trình học</span>
           <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm font-bold">
-            Đã mở chặng mới
+            <span data-ui="unlock">Đã mở chặng mới</span>
           </span>
         </div>
 
@@ -270,8 +271,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
             </div>
             <div class="min-w-0 flex flex-col">
-              <span class="font-label text-label-sm font-bold text-on-orange-pastel">Done</span>
-              <span class="font-title text-body-sm font-bold text-primary-text truncate">Present Simple</span>
+              <span class="font-label text-label-sm font-bold text-on-orange-pastel">Đã học</span>
+              <span data-ui="completedTopic" class="font-title text-body-sm font-bold text-primary-text">Present Simple</span>
             </div>
           </div>
 
@@ -283,8 +284,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">park</span>
             </div>
             <div class="min-w-0 flex flex-col">
-              <span class="font-label text-label-sm font-bold text-on-light-blue">Next</span>
-              <span class="font-title text-body-sm font-bold text-primary-text truncate">Vocab Forest</span>
+              <span class="font-label text-label-sm font-bold text-on-light-blue">Tiếp theo</span>
+              <span data-ui="nextTopic" class="font-title text-body-sm font-bold text-primary-text">Everyday Verbs</span>
             </div>
           </div>
         </div>

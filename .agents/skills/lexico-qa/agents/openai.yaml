@@ -1,0 +1,3 @@
+interface:
+  display_name: "Lexico QA"
+  short_description: "Verify Lexico flows, usability and regressions"

@@ -472,8 +472,9 @@
   if (page === 'writingDone' && item) {
     text('title', '“' + item.task.title + '”');
     text('words', item.count);
-    text('percent', Math.min(100, Math.round(n / 2)) + '% Complete');
+    text('percent', Math.min(100, Math.round(n / 2)) + '%');
     bar('bar', n / 2);
-    text('goal', n + ' / 200 từ hôm nay · Chuỗi ' + s.streak + ' ngày');
+    text('goal', n + ' / 200 từ hôm nay');
   }
+  if (page === 'writingDone') LexicoRewards.celebrate(item?.id);
 })();

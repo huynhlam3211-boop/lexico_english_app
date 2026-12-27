@@ -122,14 +122,10 @@
       text('time', clock(r.secs));
       text('progress', weekly + '/5 bài');
       bar('bar', weekly * 20);
-      const t = performance.now();
-      function frames(now) {
-        const x = Math.min(1, (now - t) / 340);
-        $('#xp-counter').textContent = '+' + Math.round(x * r.xp) + ' XP';
-        if (x < 1) requestAnimationFrame(frames);
-      }
-      requestAnimationFrame(frames);
+      $('#xp-counter').textContent = r.review ? 'Ôn lại' : '+' + r.xp + ' XP';
+      if (r.good === size) ui('retry').lastElementChild.textContent = 'Luyện lại cả bài';
     }
+    LexicoRewards.celebrate(r?.id);
     on(ui('retry'), (e) => {
       e.preventDefault();
       const wrong = r ? r.order.filter((k) => !r.answers[k]?.ok) : [4];

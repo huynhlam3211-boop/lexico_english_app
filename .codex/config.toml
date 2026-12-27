@@ -1,0 +1,17 @@
+# Lexico development tools. Codex loads this file for the trusted project.
+[mcp_servers.playwright]
+command = "cmd.exe"
+args = [
+  "/d", "/c", "npx.cmd", "--yes", "@playwright/mcp@0.0.88",
+  "--browser", "chrome", "--headless", "--isolated", "--sandbox", "--no-webmcp",
+  "--allowed-origins", "http://127.0.0.1:8765;http://localhost:8765",
+  "--viewport-size", "390x844",
+  "--output-dir", "test-results/mcp",
+]
+startup_timeout_sec = 60
+disabled_tools = ["browser_install", "browser_run_code", "browser_run_code_unsafe"]
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+startup_timeout_sec = 30
+enabled_tools = ["resolve-library-id", "query-docs"]

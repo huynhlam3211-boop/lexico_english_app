@@ -226,7 +226,9 @@
       $('#addVocabLabel').textContent = 'Đã thêm vào từ vựng';
       if (params.has('saved') || sessionStorage.getItem('lexico.savedWord') === name) {
         sessionStorage.removeItem('lexico.savedWord');
-        notice('Đã thêm từ vựng thành công');
+        const count = (s.started === Lexico.today() ? 12 : 0) + daily().words;
+        const progress = count >= s.daily ? 'Đã đạt mục tiêu hôm nay!' : count + '/' + s.daily + ' từ hôm nay';
+        notice('Đã lưu “' + name + '” · ' + progress);
         if (params.has('saved')) history.replaceState(null, '', Lexico.url('dictionary', { word: name }));
       }
     }
@@ -428,7 +430,7 @@
   if (!['front', 'answer', 'mistakes', 'check', 'reviewDone'].includes(page)) return;
   const last = s.review;
   if (page === 'reviewDone') {
-    if (!last?.finished) return;
+    if (!last?.finished) return LexicoRewards.celebrate();
     const n = last.deck.length,
       wrong = last.mode === 'mistakes' ? last.answers.filter((a) => !a.ok).length : last.mistakes.length;
     ui('points').lastChild.textContent = ' +' + last.xp + ' XP';
@@ -438,7 +440,7 @@
       ['weak', wrong, 'từ cần củng cố'],
     ]) {
       text(key, value);
-      text(key + 'Label', value + ' ' + label);
+      text(key + 'Label', label);
     }
     text('time', last.minutes + ' phút');
     const upcoming = Object.values(s.schedule)
@@ -453,6 +455,7 @@
         n + ' từ sẽ đến hạn vào ' + t.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
       );
     }
+    LexicoRewards.celebrate(last.id);
     return;
   }
   const isMistake = ['mistakes', 'check'].includes(page);

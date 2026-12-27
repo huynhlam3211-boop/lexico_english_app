@@ -42,6 +42,8 @@
   if (page === 'home') {
     on(ui('openProfile'), profile);
     tap(ui('avatar'), profile);
+    const hour = new Date().getHours();
+    text('greeting', (hour < 12 ? 'Chào buổi sáng' : hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối') + ', ' + s.name + '!');
     const value = (s.started === today() ? 12 : 0) + daily().words;
     const pct = Math.min(100, Math.round((value * 100) / s.daily));
     text('count', value);
@@ -52,13 +54,23 @@
       'remaining',
       value >= s.daily
         ? 'Đã hoàn thành mục tiêu hôm nay!'
-        : 'Còn ' + (s.daily - value) + ' từ nữa để hoàn thành chuỗi ' + streak + ' ngày'
+        : 'Lưu thêm ' + (s.daily - value) + ' từ để đạt mục tiêu.'
     );
-    if (s.review || Object.keys(s.saved).length) {
-      text('due', Vocabulary.due().length + ' thẻ cần ôn tập');
-    }
+    const goal = ui('count').closest('section');
+    goal.classList.add('lex-goal');
+    const goalLink = document.createElement('a');
+    link(goalLink, value >= s.daily ? 'review' : 'dictionary');
+    goalLink.textContent = value >= s.daily ? 'Ôn tập ngay' : 'Tra từ';
+    goalLink.className = 'lex-goal-link';
+    goal.append(goalLink);
+    text('due', Vocabulary.due().length + ' thẻ cần ôn tập');
     text('week', time(week) + ' tổng cộng · ' + Math.round((week / 198) * 100) + '% mục tiêu');
-    if (s.everyday?.finished) link(ui('resume'), 'kingdom');
+    if (s.everyday?.finished) {
+      link(ui('resume'), 'kingdom');
+      ui('resume').textContent = 'Học tiếp →';
+      $('[data-component-id="card-learning-continuation"] h2').textContent = 'Learning Kingdom';
+      $('[data-component-id="card-learning-continuation"] p').textContent = 'Chọn chặng tiếp theo';
+    }
     const chart = $('#weekly-activity-chart');
     if (chart) {
       [...chart.children].forEach((c, i) => {
@@ -117,6 +129,60 @@
       save();
     });
     goal();
+    on(ui('resetLearning'), () => {
+      sheet('Xóa toàn bộ dữ liệu Lexico?', 'Thao tác này không thể hoàn tác. Từ đã lưu, bản nháp, bài học, hội thoại, phần thưởng và gói Premium mẫu trên trình duyệt này sẽ bị xóa.', [
+        ['Hủy', null, true],
+        ['Xóa vĩnh viễn dữ liệu Lexico', () => {
+          try {
+            localStorage.removeItem('lexico.prototype.v1');
+            localStorage.removeItem('lexico_learn_present_simple_v1');
+            sessionStorage.removeItem('lexico.celebration');
+            sessionStorage.removeItem('lexico.savedWord');
+            jump('home');
+          } catch {
+            notice('Trình duyệt không cho phép xóa dữ liệu.');
+          }
+          return false;
+        }]
+      ]);
+    });
+    const premium = ui('premium');
+    const membershipLabel = () => {
+      premium.textContent = s.premiumDemo ? 'Lexico Premium · Đã kích hoạt mẫu' : 'Lexico Premium · Mua thử';
+    };
+    membershipLabel();
+    on(premium, () => {
+      if (s.premiumDemo) {
+        sheet('Lexico Premium', 'Gói mẫu ' + s.premiumDemo.plan + ' · ' + s.premiumDemo.date +
+          ' · Đã xác nhận trên máy này. Không thu tiền hoặc tự gia hạn.', [
+          ['Hủy gói mẫu', () => {
+            const previous = s.premiumDemo;
+            delete s.premiumDemo;
+            if (!save()) {
+              s.premiumDemo = previous;
+              return false;
+            }
+            membershipLabel();
+          }]
+        ]);
+        return;
+      }
+      const plans = ['1 tháng · 49.000 ₫', '12 tháng · 399.000 ₫'];
+      sheet('Lexico Premium', 'Mô phỏng mua gói thành viên. Giá minh họa, không thu tiền.', plans.map(plan => [
+        plan, () => sheet('Xác nhận gói mẫu', plan + '. Không cần thông tin thanh toán.', [
+          ['Xác nhận mua thử', () => {
+            s.premiumDemo = { plan, date: today() };
+            if (!save()) {
+              delete s.premiumDemo;
+              return false;
+            }
+            membershipLabel();
+            sheet('Đã kích hoạt mẫu', plan + ' · ' + today() + '. Số tiền đã thu 0 ₫.', [['Hoàn tất', null, true]]);
+          }, true],
+          ['Hủy']
+        ])
+      ]));
+    });
     return;
   }
   if (page === 'headerPreview') {

@@ -207,11 +207,12 @@
         complete(token, 20, { minutes: Math.max(1, Math.round(sec / 60)) });
       }
     }
-    sheet(topics[topic] || dailyName, turns + ' replies · ' + Lexico.clock(sec) + (turns ? ' · +20 XP' : ''), [
+    const summary = sheet(topics[topic] || dailyName, turns + ' replies · ' + Lexico.clock(sec) + (turns ? ' · +20 XP' : ''), [
       ['Continue Speaking', () => jump('speaking'), true],
       ['Browse Topics', () => jump('topics')],
       ['Try Again', () => jump('chat', { topic, mode: free ? 'free' : 'role' })],
     ]);
+    if (turns) LexicoRewards.celebrate(token, summary);
   }
   function reply(message) {
     if (ended) return finish();

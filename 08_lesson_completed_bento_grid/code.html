@@ -188,6 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script defer src="../shared/routes.js"></script>
   <script defer src="../shared/audio.js"></script>
   <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/rewards.js"></script>
   <script defer src="../shared/vocabulary.js"></script>
   <script defer src="../shared/write.js"></script>
 
@@ -236,9 +237,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex flex-col items-center gap-2">
-          <h1 data-design-text-token="headline-lg" class="font-hero-display hero-title-stylized text-[36px] leading-none font-extrabold tracking-tight">Amazing Work!</h1>
+          <h1 data-design-text-token="headline-lg" class="font-hero-display hero-title-stylized text-[36px] leading-none font-extrabold tracking-tight">Viết tốt lắm!</h1>
           <p data-design-text-token="body-md" class="inline-flex items-center px-3.5 py-1 rounded-full bg-surface/80 backdrop-blur-sm border border-orange-pastel/70 shadow-sm font-body text-body-sm text-secondary-text">
-            You completed <span data-ui="title" class="font-semibold text-primary-text ml-1">“My Daily Routine”</span>
+            Đã hoàn thành <span data-ui="title" class="font-semibold text-primary-text ml-1">“My Daily Routine”</span>
           </p>
         </div>
       </section>
@@ -251,15 +252,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="w-10 h-10 rounded-full bg-surface flex items-center justify-center shadow-sm">
               <span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
             </div>
-            <span class="font-label text-label-lg font-semibold text-on-orange-pastel">XP Earned</span>
+            <span class="font-label text-label-lg font-semibold text-on-orange-pastel">Điểm kinh nghiệm</span>
           </div>
-          <span class="font-mono-metric text-[22px] font-bold text-on-orange-pastel tabular-nums">+50 XP</span>
+          <span data-ui="points" class="font-mono-metric text-[22px] font-bold text-on-orange-pastel tabular-nums">+50 XP</span>
         </div>
 
         <!-- Bento Tile 2: Score -->
         <div class="bg-surface/90 backdrop-blur-sm rounded-md p-gutter-md border border-divider/60 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex flex-col items-start gap-1.5">
           <div class="w-full flex items-center justify-between">
-            <span class="font-label text-label-md font-medium text-secondary-text">Score</span>
+            <span class="font-label text-label-md font-medium text-secondary-text">Điểm</span>
             <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
           </div>
           <span data-ui="score" class="font-mono-metric text-[22px] font-bold text-primary-text tabular-nums">85/100</span>
@@ -268,7 +269,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Bento Tile 3: Words -->
         <div class="bg-surface/90 backdrop-blur-sm rounded-md p-gutter-md border border-divider/60 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex flex-col items-start gap-1.5">
           <div class="w-full flex items-center justify-between">
-            <span class="font-label text-label-md font-medium text-secondary-text">Words</span>
+            <span class="font-label text-label-md font-medium text-secondary-text">Số từ</span>
             <span class="material-symbols-outlined text-[20px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">edit_note</span>
           </div>
           <span data-ui="words" class="font-mono-metric text-[22px] font-bold text-primary-text tabular-nums">86</span>
@@ -279,14 +280,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center justify-between">
             <span data-design-text-token="title-md" class="font-title text-title-md font-bold text-primary-text">Mục tiêu học hôm nay</span>
             <span data-ui="percent" data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md font-bold tabular-nums">
-              100% Complete
+              100%
             </span>
           </div>
           <div class="w-full h-3 bg-subtle-surface rounded-full overflow-hidden">
             <div data-ui="bar" class="h-full w-full bg-primary rounded-full"></div>
           </div>
           <p data-ui="goal" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">
-            226 / 200 words written today · 7-day streak active!
+            226 / 200 từ hôm nay
           </p>
         </div>
       </section>

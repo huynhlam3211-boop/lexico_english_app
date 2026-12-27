@@ -150,6 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script defer src="../shared/routes.js"></script>
   <script defer src="../shared/audio.js"></script>
   <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/rewards.js"></script>
   <script defer src="../shared/progress.js"></script>
 
   <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
@@ -318,6 +319,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- 4. Quick Links to Progress & Achievements -->
+      <button type="button" class="journey-shortcut" data-ui="premium">Lexico Premium · Mua thử</button>
+      <button type="button" class="journey-shortcut" data-ui="resetLearning">Xóa dữ liệu học trên máy</button>
       <section class="grid grid-cols-2 gap-3" aria-label="Lối tắt tiến độ">
         <a href="../01_my_progress_statistics_overview/code.html" class="bg-surface rounded-md p-3.5 border border-divider/60 shadow-[0_2px_10px_rgba(15,23,42,0.03)] flex items-center gap-2.5 hover:border-primary/40 transition-colors">
           <span class="w-9 h-9 rounded-full bg-orange-pastel text-primary flex items-center justify-center shrink-0">

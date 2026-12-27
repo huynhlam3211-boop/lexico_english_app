@@ -1,6 +1,6 @@
 # Lexico
 
-Bản mẫu HTML, CSS và JavaScript gồm 48 màn hình ứng dụng và 2 trang xem trước thành phần đang được sử dụng. [index.html](index.html) mở thẳng [Trang chủ](trang_ch_th_n_i_b_t_variant_2/code.html). Learning Hub tạm ngừng sử dụng và chuyển hướng đến Learning Kingdom.
+Bản mẫu HTML, CSS và JavaScript gồm 51 màn hình ứng dụng và 2 trang xem trước thành phần đang được sử dụng. [index.html](index.html) mở thẳng [Trang chủ](trang_ch_th_n_i_b_t_variant_2/code.html). Learning Hub tạm ngừng sử dụng và chuyển hướng đến Learning Kingdom.
 
 ## Chạy tại máy
 
@@ -14,6 +14,17 @@ Nếu terminal đang ở thư mục có `index.html`, bỏ phần `--directory` 
 
 Dùng HTTP để các trang cùng truy cập dữ liệu, tệp âm thanh và video. Đổi tên máy hoặc cổng sẽ tạo vùng lưu trữ khác trong trình duyệt. Để thử từ đầu mà vẫn giữ công việc đang học, dùng một cửa sổ ẩn danh mới. Ứng dụng không cần cài gói Node hoặc biên dịch.
 
+## Trải nghiệm Lexico 2.0
+
+1. Trên Trang chủ, mở **World to Words**. Chọn Coffee từ ảnh mẫu rồi lưu. Nếu muốn thử nhận diện thật, chọn **Tải ảnh** với [ảnh sân bay](shared/images/listening-4.png) và kiểm tra gợi ý Suitcase trước khi lưu. Có thể tự tìm từ bằng tiếng Anh hoặc tiếng Việt.
+2. Mở **Bản đồ từ**. Tìm “cà phê”, nghe phát âm rồi chọn **Luyện tại Coffee Shop**. Có thể kéo sơ đồ, dùng phím mũi tên hoặc chuyển sang danh sách.
+3. Để kiểm thử phản hồi, nhập `I wants coffee.` rồi trả lời hai lượt tiếp theo, chẳng hạn `I prefer black coffee.` và `Here, thanks.`. Xem gợi ý sửa và lý do ngay trên màn hình kết quả.
+4. Chọn **Xem bản đồ** để kiểm tra lượt tự dùng từ hoặc chọn **Thử lại tình huống** để luyện thêm.
+
+Ảnh mẫu dùng các điểm chọn có sẵn. Máy ảnh và ảnh tải lên dùng mô hình trên thiết bị. Sáu tình huống có kịch bản rẽ nhánh và nhận xét theo quy tắc. Trong Hồ sơ, chọn **Xóa dữ liệu học trên máy** nếu muốn đặt lại toàn bộ tiến độ. **Lexico Premium** cho phép thử chọn gói, xác nhận và hủy. Giá chỉ minh họa, không thu tiền.
+
+Xem [tiến độ](PROGRESS.md), [kết quả kiểm thử](docs/TEST_RESULTS.md) và [giới hạn](docs/KNOWN_LIMITATIONS.md).
+
 ## Các luồng chính
 
 - Thanh dưới theo thứ tự Trang chủ → Học tập → Ôn tập (nút tròn ở giữa) → Thống kê → Xếp hạng. Nút Học tập mở thẳng Learning Kingdom.
@@ -23,6 +34,12 @@ Dùng HTTP để các trang cùng truy cập dữ liệu, tệp âm thanh và vi
 - Luyện nói → Explore Topics → chọn chế độ → bắt đầu. Nếu không dùng micro, chọn một câu gợi ý hoặc mở menu ba chấm → Type a reply.
 - Luyện viết → đề hôm nay hoặc chọn chế độ và chủ đề → soạn bài → trợ lý → nộp → xem phản hồi → viết lại hoặc hoàn thành. Mở lại bài gần đây từ trang luyện viết.
 - Thống kê → lịch, hoạt động, từ vựng, kỹ năng hoặc huy hiệu. Xếp hạng → bạn bè hoặc lộ trình → kết quả tuần → nhận thưởng.
+
+## Phản hồi và chuỗi học tập
+
+- Chạm vào biểu tượng ngọn lửa trên thanh đầu trang hoặc thẻ chuỗi học ở màn hình kết quả để xem 7 ngày gần nhất và mốc tiếp theo. Bản mẫu khởi tạo với chuỗi 7 ngày. Sau đó, mỗi ngày học được tính một lần theo ngày trên thiết bị. Nhận xu hoặc huy hiệu không kéo dài chuỗi.
+- Trong bài ngữ pháp và bài hằng ngày, kiểm tra đáp án để xem lời giải hoặc số câu đúng liên tiếp ngay trên nút tiếp tục. Lần đầu vào bài hằng ngày, màn hình kết quả chỉ chấm các câu đã làm từ câu 6. Chọn Làm lại từ đầu để làm cả 10 câu.
+- Khi hoàn thành, phần thưởng được lưu trước khi hiển thị hiệu ứng. Tải lại kết quả không cộng thêm XP. Chế độ giảm chuyển động của thiết bị cho xem ngay kết quả tĩnh.
 
 ## Cách xử lý liên kết chưa rõ trong bản xuất
 
@@ -36,7 +53,15 @@ Dùng HTTP để các trang cùng truy cập dữ liệu, tệp âm thanh và vi
 
 ## Danh sách màn hình và tệp đã sửa
 
-Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tương ứng. [shared/routes.js](shared/routes.js) lưu đường dẫn của 50 trang đang hoạt động.
+Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tương ứng. [shared/routes.js](shared/routes.js) lưu đường dẫn của 53 trang đang hoạt động.
+
+### Học từ thực tế
+
+| Màn hình | Tệp đã sửa | Thao tác và đích đến |
+| --- | --- | --- |
+| World to Words | [`world_to_words`](world_to_words/code.html) | Chụp ảnh, tải ảnh, chọn từ và lưu vào sổ từ chung. |
+| Personal Knowledge Map | [`knowledge_map`](knowledge_map/code.html) | Lọc chủ đề, xem tiến độ, ôn thẻ, luyện hội thoại hoặc sửa câu. |
+| Life Simulation | [`life_simulation`](life_simulation/code.html) | Chọn một trong sáu tình huống, trả lời ba lượt, xem nhận xét và thử lại. |
 
 ### Trang chủ và tài khoản
 
@@ -135,6 +160,10 @@ Mỗi liên kết trong cột tệp trỏ tới `code.html` của thư mục tư
 | --- | --- |
 | [index.html](index.html) | Điểm vào và liên kết dự phòng đến Trang chủ. |
 | [shared/routes.js](shared/routes.js), [shared/core.js](shared/core.js) | Đường dẫn, lịch sử, hộp thoại, dữ liệu, ngày học, điểm thưởng và phát âm. |
+| [shared/journey.js](shared/journey.js), [shared/scenarios.js](shared/scenarios.js) | Quan hệ từ, kịch bản, quy tắc nhận xét và dữ liệu luyện tập. |
+| [shared/journey-ui.js](shared/journey-ui.js), [shared/journey.css](shared/journey.css) | Thành phần và giao diện dùng chung của ba màn hình học từ thực tế. |
+| [shared/world.js](shared/world.js), [shared/map.js](shared/map.js), [shared/simulation.js](shared/simulation.js) | Tương tác riêng của từng màn hình. |
+| [shared/rewards.js](shared/rewards.js), [shared/rewards.css](shared/rewards.css) | Chuỗi học, hoạt ảnh hoàn thành, phản hồi nhận thưởng và chế độ giảm chuyển động. |
 | [shared/prototype.css](shared/prototype.css) | Giới hạn chiều rộng màn hình nhỏ, vùng an toàn, trạng thái tương tác, lật thẻ và hộp thoại. |
 | [shared/learn.js](shared/learn.js) | Bản đồ, video, bài ngữ pháp, bài hằng ngày, tim và rương. |
 | [shared/vocabulary.js](shared/vocabulary.js), [shared/words.js](shared/words.js) | Từ điển, sổ từ, phiên ôn, lịch lặp lại và câu sai. |
@@ -151,23 +180,24 @@ Bản sao lưu trước khi sửa là `../Lexico-before-prototype.zip` ở thư 
 
 ## Kiểm thử tự động
 
-Bộ kiểm thử chạy trên Chrome với hồ sơ riêng, không dùng dữ liệu học trong trình duyệt cá nhân. Máy cần Chrome, Node.js và `playwright-core` để chạy kiểm thử. Mở terminal thứ hai ở thư mục ngoài, giữ máy chủ ở cổng 8765 và chạy các lệnh sau. Gói thử nghiệm được cài vào thư mục tạm.
+Bộ kiểm thử cần Google Chrome và Node.js 20 trở lên. Chạy các lệnh sau trong thư mục chứa `package.json`. Lệnh đầu cài các công cụ kiểm thử theo `package-lock.json`. Chỉ cần chạy lại khi cài mới hoặc khi tệp khóa thay đổi.
 
 ```powershell
-$qa = Join-Path $env:TEMP "lexico-prototype-qa"
-npm.cmd install --prefix $qa --no-save --no-package-lock playwright-core@1.66.0
-$env:NODE_PATH = Join-Path $qa "node_modules"
-node --test --test-reporter=spec .\stitch_lexico_ui_design_system\tests\prototype.cjs
+npm.cmd ci
+npm.cmd test
+npm.cmd run test:a11y
 ```
 
-Nếu dùng cổng khác, đặt biến môi trường `LEXICO_URL` trỏ tới thư mục gốc ứng dụng, có dấu `/` ở cuối. Có thể chạy riêng một nhóm bằng cách thêm `--test-name-pattern=flashcards` trước tên tệp.
+Mỗi nhóm chạy trong ngữ cảnh Chrome riêng, không dùng dữ liệu học cá nhân. Bộ kiểm thử tự mở và đóng máy chủ tệp tĩnh trên một cổng trống tại `127.0.0.1`. Không cần chạy Python trước. Để chạy riêng một nhóm, dùng `node --test --test-reporter=spec --test-name-pattern=flashcards tests/prototype.cjs`.
 
-Bộ kiểm thử có 12 nhóm gồm kiểm kê trang, học tập, bản đồ, từ điển, câu sai, thẻ, nghe, nói, viết, chọn chủ đề, tiến độ và lịch sử. Phần kiểm kê rà các đích liên kết, nút đang bật có xử lý nhấn, ảnh, thứ tự điều hướng và tràn chiều ngang ở 360, 390, 393 px. Các nhóm còn lại thực hiện thao tác, kiểm tra kết quả, tải lại trang và quay lại theo từng luồng. Có thể kiểm tra thêm quyền micro bằng Chrome trên thiết bị có micro.
+Để xem thủ công, có thể chạy `npm.cmd run dev` thay cho lệnh Python ở trên rồi mở [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Để kiểm thử trên máy chủ đã mở, đặt biến môi trường `LEXICO_URL` trỏ tới thư mục gốc ứng dụng, có dấu `/` ở cuối. Xóa biến này để quay lại chế độ tự chọn cổng.
+
+Bộ kiểm thử chính gồm 13 nhóm hồi quy và 6 nhóm mới về mô hình học, nhận diện, lưu dữ liệu sau khi khởi động lại, luồng học liên tục, phương án thay thế và gói mẫu. Phần kiểm kê rà các đích liên kết, nút đang bật có xử lý nhấn, ảnh, thứ tự điều hướng và tràn chiều ngang ở 360, 390, 393 px. Lệnh `test:a11y` kiểm tra thêm 9 trạng thái ở cả ba độ rộng và lưu ảnh cùng báo cáo vào `test-results/journey/`.
 
 ## Dữ liệu và giới hạn
 
 - Trình duyệt lưu dữ liệu tại `lexico.prototype.v1` và `lexico_learn_present_simple_v1` trong localStorage. Mỗi trình duyệt có dữ liệu riêng. Tên, ghi chú, bản nháp, báo lỗi và tùy chọn nhắc học chỉ lưu trên máy. Không có gửi báo lỗi hoặc thông báo nền từ máy chủ.
 - Điểm, thứ hạng, huy hiệu, chuỗi ngày và thanh tiến độ dùng số liệu mẫu ban đầu cùng kết quả học cục bộ. Tổng XP cá nhân và XP của khu Học tập có giá trị khởi tạo khác nhau theo bản xuất. Các mốc lịch, số liệu quá khứ, người học khác và kết quả mùa giải là dữ liệu minh họa. Chưa có tài khoản trực tuyến hay đồng bộ bạn bè.
-- Có 32 mục từ mẫu và hỗ trợ nhập thêm nghĩa cá nhân. Số lượng từ lịch sử trong thiết kế là dữ liệu minh họa. Các bộ ôn chỉ dùng mục từ thực sự có dữ liệu. Phần nói dùng kịch bản. Phần viết chấm theo quy tắc đơn giản. Kết quả chỉ phục vụ trải nghiệm thử.
+- Có 77 mục từ (32 mục gốc và 45 mục bổ sung) và hỗ trợ nhập thêm nghĩa cá nhân. Số lượng từ lịch sử trong thiết kế là dữ liệu minh họa. Các bộ ôn chỉ dùng mục từ thực sự có dữ liệu. Phần nói dùng kịch bản. Phần viết chấm theo quy tắc đơn giản. Kết quả chỉ phục vụ trải nghiệm thử.
 - Video 5 phút dùng hình giảng viên sẵn có, giọng đọc tổng hợp và phụ đề theo mốc thời gian. Bản xuất không kèm video quay giảng viên. Nhận diện giọng nói tùy thuộc quyền micro và dịch vụ của trình duyệt, có thể cần mạng. Có thể luyện nói bằng câu gợi ý hoặc gõ chữ.
 

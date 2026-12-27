@@ -1,14 +1,18 @@
-// Run against a local HTTP server. Each scenario starts with an empty browser profile.
+// Each scenario starts with an empty browser profile.
 const fs = require('node:fs'),
   path = require('node:path'),
   assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const { test, before, after } = require('node:test');
 process.chdir(path.join(__dirname, '..'));
-const root = process.env.LEXICO_URL || 'http://127.0.0.1:8765/';
+let root = process.env.LEXICO_URL;
 const routes = JSON.parse(fs.readFileSync('shared/routes.js', 'utf8').split('=')[1].trim().slice(0, -1));
-let browser;
+let browser, preview;
 before(async () => {
+  if (!root) {
+    preview = await require('./static.cjs')();
+    root = preview.url;
+  }
   browser = await chromium.launch({
     channel: 'chrome',
     headless: true,
@@ -16,6 +20,7 @@ before(async () => {
   });
 });
 after(async () => {
+  preview?.server.close();
   await browser?.close();
 });
 
@@ -112,7 +117,7 @@ scenario('inventory', async ({ page, nav }) => {
       } else stats[k] += d[k];
   }
   console.log(stats);
-  assert.equal(stats.pages, 50);
+  assert.equal(stats.pages, 53);
   assert.deepEqual(stats.problems, []);
   for (const width of [360, 390, 393]) {
     await page.setViewportSize({ width, height: 844 });
@@ -132,6 +137,73 @@ scenario('inventory', async ({ page, nav }) => {
     }
     assert.deepEqual(invalid, [], String(width) + 'px overflow on ' + JSON.stringify(invalid));
   }
+});
+
+scenario('streak and completion feedback', async ({ page, nav, btn, get, tap, wait, state, read }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await nav('home');
+  const seedDay = (ago) => page.evaluate((ago) => {
+    const date = new Date();
+    date.setDate(date.getDate() - ago);
+    Lexico.state.last = Lexico.today(date);
+    Lexico.state.streak = 6;
+    Lexico.state.days = {};
+    Lexico.save();
+  }, ago);
+  await seedDay(1);
+  await page.reload();
+  await get('.lex-streak-trigger').press('Enter');
+  assert.equal(await page.locator('dialog .is-studied').count(), 6);
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({ state: 'detached' });
+  assert(await get('.lex-streak-trigger').evaluate((el) => document.activeElement === el));
+
+  const finish = async () => {
+    await nav('practice', '?topic=greetings');
+    for (const answer of [1, 3, 2]) {
+      await tap('#options-list > button:nth-child(' + answer + ')');
+      await tap('#check-btn');
+      assert(await get('#feedback-banner').evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top > 0 && rect.bottom <= document.querySelector('#continue-btn').getBoundingClientRect().top;
+      }));
+      await tap('#continue-btn');
+    }
+    await wait('victory');
+  };
+  await finish();
+  assert.equal((await state()).streak, 7);
+  assert.equal(await read('.lex-day-earned'), '7 ngày liên tiếp');
+  assert.equal(await page.locator('main.lex-earned').count(), 1);
+  await page.waitForFunction(() => document.querySelector('[data-ui="points"]').textContent.trim() === '+30 XP');
+  const xp = (await state()).xp;
+  await page.reload();
+  assert.equal(await page.locator('main.lex-earned').count(), 0);
+  assert.equal((await state()).xp, xp);
+  await tap('.lex-streak-card');
+  assert.equal(await page.locator('dialog .is-studied').count(), 7);
+  await page.goBack();
+  await page.locator('dialog').waitFor({ state: 'detached' });
+  assert.equal((await state()).xp, xp);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await finish();
+  assert.equal((await state()).streak, 7);
+  assert.equal(await page.locator('.lex-day-earned,.lex-burst').count(), 0);
+  assert.equal(await read(btn('points')), '+30 XP');
+  await seedDay(2);
+  await page.evaluate(() => localStorage.setItem('lexico_learn_present_simple_v1', '{"practice":true}'));
+  await nav('kingdom');
+  await tap('[data-lesson="chest-1"]');
+  await tap('[data-lesson="chest-1"]');
+  assert.equal((await state()).coins, 50);
+  await nav('home');
+  assert.equal(await read(btn('streak')), '0');
+  await finish();
+  assert.equal((await state()).streak, 1);
+  assert.equal(await read('.lex-day-earned'), '1 ngày liên tiếp');
+  await get('.lex-streak-card').press('Enter');
+  assert.equal(await page.locator('dialog .is-studied').count(), 1);
 });
 
 scenario('learning', async ({ page, nav, which, btn, get, tap, wait, click, state, read, fill }) => {
@@ -215,13 +287,20 @@ scenario('learning', async ({ page, nav, which, btn, get, tap, wait, click, stat
   await fill('dialog input', 'Test');
   await tap('dialog .lex-primary');
   await page.waitForSelector('dialog', { state: 'detached' });
-  for (const idx of [1, 2, 3, 4, 2]) {
+  for (const [i, idx] of [1, 2, 2, 4, 2].entries()) {
     await tap('button[role=radio]:nth-child(' + idx + ')');
     await tap(btn('check'));
+    if (i === 1) assert.match(await read('#feedback-banner'), /2 câu đúng liên tiếp/);
+    if (i === 2) assert.match(await read('#feedback-banner'), /make/);
+    if (i === 3) assert.doesNotMatch(await read('#feedback-banner'), /liên tiếp/);
     await tap(btn('check'));
   }
   await wait('lessonDone');
   assert.equal((await state()).xp, 1360);
+  assert.equal(await read(btn('count')), '4 / 5');
+  await page.reload();
+  assert.equal((await state()).xp, 1360);
+  assert.equal(await page.locator('.lex-burst').count(), 0);
   await click(btn('retry'), 'lesson');
   assert.equal(await read(btn('progress')), '1 / 10');
 
@@ -692,7 +771,7 @@ scenario('writing', async ({ page, nav, which, btn, get, tap, click, state, read
   await click(btn('phrase'), 'editor');
   assert.ok((await type()).includes('Above all'));
   await click(assistant, 'assistant');
-  await click('[aria-label="Dismiss AI Assistant"]', 'editor');
+  await click('[aria-label="Đóng gợi ý viết"]', 'editor');
   assert.ok((await type()).includes('Above all'));
   await page.goBack({ waitUntil: 'load' });
   assert.equal(await which(), 'prompt');
@@ -919,4 +998,106 @@ scenario('history', async ({ page, nav, btn, get, tap, wait, click, state, read,
   await tap(btn('history'));
   await click('dialog > button:has-text("replies")', 'chat');
   assert.match(await read('#ai-msg-1'), /weekend/);
+});
+
+scenario('connected journey and simulation feedback', async ({ page, nav, click, btn, tap, fill, read, state }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await nav('home');
+  assert.equal(await page.getByText('Hồ sơ lỗi', { exact: true }).count(), 0);
+  await click(btn('discover'), 'world');
+  await tap('button[data-word=Coffee]');
+  await tap('button.primary:visible:last-child');
+  await click('a.primary', 'map');
+  await fill('input', 'cà phê');
+  assert.equal(await page.locator('[data-word=Coffee]').count(), 1);
+  await tap('[aria-label="Phóng to"]');
+  assert.match(await read('.atlas'), /120%/);
+  await tap('button:has-text("Danh sách")');
+  const selected = page.locator('.term[aria-pressed=true]');
+  await selected.scrollIntoViewIfNeeded();
+  assert(await selected.evaluate(node => getComputedStyle(node).color !== getComputedStyle(node).backgroundColor));
+  await page.locator('.term').press('Enter');
+  await click('a.primary', 'simulation');
+  assert.match(await read('h2'), /Coffee Shop/);
+  await tap('button.primary');
+  const send = async value => {
+    await fill('textarea', value);
+    await page.locator('textarea').press('Enter');
+  };
+  await send('I wants coffee.');
+  await page.reload();
+  assert.match(await read('.log'), /small or a large/);
+  await send('A small cup, please.');
+  await send('Here, thanks.');
+  assert.match(await read('main'), /I want coffee\./);
+  assert.equal(await page.getByText('Xác nhận lỗi', { exact: true }).count(), 0);
+  await page.reload();
+  assert.match(await read('main'), /I want coffee\./);
+  await click('a:has-text("Xem bản đồ")', 'map');
+  await page.reload();
+  assert.match(await read('main'), /0 lượt tự dùng/);
+  const record = await state();
+  assert.equal(record.simulations.length, 1);
+  assert.equal(record.simulations[0].turns[0].issues[0].id, 'agreement');
+  assert.equal(record.simulations[0].turns[0].issues[0].status, undefined);
+  assert.equal(Object.values(record.days)[0].words, 1);
+  await nav('world');
+  assert.equal(await page.locator('a.primary').count(), 1);
+  await nav('simulation', '?scene=cafe');
+  await tap('button.primary');
+  await send('I wants coffee.');
+  await send('I prefer black coffee.');
+  await send('Take away.');
+  await click('a:has-text("Xem bản đồ")', 'map');
+  assert.match(await read('main'), /1 lượt tự dùng/);
+  await nav('profile');
+  await tap(btn('resetLearning'));
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('dialog', { state: 'hidden' });
+  assert.equal((await state()).simulations.length, 2);
+  assert((await state()).saved.Coffee);
+});
+
+scenario('accessible alternatives and membership demo', async ({ page, nav, btn, tap, state, read }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'mediaDevices', {
+      value: { getUserMedia: async () => { throw new DOMException('Denied', 'NotAllowedError'); } }
+    });
+    window.SpeechRecognition = window.webkitSpeechRecognition = undefined;
+  });
+  await nav('world');
+  await tap('button:has-text("Máy ảnh")');
+  assert.match(await read('[role=status]'), /Chưa có quyền/);
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'corrupt.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('invalid')
+  });
+  await page.getByText(/Không đọc được ảnh/).waitFor();
+  await page.locator('input[type=search]').fill('passport');
+  await page.getByRole('button', { name: 'Passport', exact: true }).press('Enter');
+  await tap('button:has-text("Lưu vào bản đồ")');
+  assert((await state()).saved.Passport);
+  await nav('simulation', '?scene=airport');
+  await tap('button.primary');
+  await tap('[aria-label="Nhập bằng giọng nói"]');
+  assert.match(await read('[role=status]'), /Micro chưa dùng được/);
+  for (let turn = 0; turn < 3; turn++) {
+    await tap('summary');
+    await tap('details button');
+    await tap('button.primary');
+  }
+  assert((await state()).simulations[0].turns.every(turn => turn.assisted));
+  await nav('map');
+  assert.match(await read('main'), /0 lượt tự dùng/);
+  await nav('profile');
+  await tap(btn('premium'));
+  await tap('dialog > button');
+  await tap('dialog button:has-text("Hủy")');
+  await page.waitForSelector('dialog', { state: 'hidden' });
+  assert.equal((await state()).premiumDemo, undefined);
+  await tap(btn('premium'));
+  await tap('dialog > button');
+  await tap('dialog .lex-primary');
+  assert.match(await read('dialog'), /Số tiền đã thu 0 ₫/);
+  await page.reload();
+  assert.match(await read(btn('premium')), /kích hoạt mẫu/);
 });

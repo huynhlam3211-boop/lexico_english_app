@@ -150,6 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script defer src="../shared/routes.js"></script>
   <script defer src="../shared/audio.js"></script>
   <script defer src="../shared/core.js"></script>
+  <script defer src="../shared/rewards.js"></script>
   <script defer src="../shared/speak.js"></script>
 
   <link rel="icon" href="../lexico_learning_logo_714ad8.png/screen.png">
@@ -198,14 +199,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
 
         <div class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full bg-orange-pastel shrink-0">
-          <span data-ui="streak" class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
-          <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-orange-pastel tabular-nums">7</span>
+          <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-ui="streak" data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-orange-pastel tabular-nums">7</span>
         </div>
       </header>
     </div>
 
     <!-- Scrollable Speaking Home Content -->
     <main class="flex-1 px-page-margin pt-gutter-md pb-nav-clearance flex flex-col gap-section-gap">
+      <a class="journey-shortcut" href="../life_simulation/code.html"><span class="material-symbols-outlined" aria-hidden="true">forum</span>Life Simulation · Nhập vai</a>
 
       <!-- 2. Speaking Progress Card -->
       <section class="bg-surface rounded-md p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-gutter-md">
@@ -220,8 +222,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
           <div class="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-orange-pastel shrink-0">
-            <span data-ui="streak" class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md font-bold text-on-orange-pastel tabular-nums">7-day streak</span>
+            <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-ui="streak" data-design-text-token="label-md" class="font-label text-label-md font-bold text-on-orange-pastel tabular-nums">7-day streak</span>
           </div>
         </div>
 

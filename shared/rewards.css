@@ -1,0 +1,249 @@
+/* Streak controls and the seven most recent local calendar days. */
+.lex-flame { width: 18px; height: 21px; flex: none; }
+.lex-streak-trigger { position: relative; }
+.lex-streak-trigger::before { content: ''; position: absolute; inset: -6px 0; }
+.lex-streak-trigger:hover { box-shadow: 0 0 0 2px #ffb34788; }
+.lex-streak-card, .lex-week-detail {
+  font-family: 'Nunito Sans', sans-serif;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.lex-streak-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: #fff5e9;
+  border: 1px solid #ffe0b8;
+  padding: 9px 12px;
+  border-radius: 16px;
+  text-align: left;
+  position: relative;
+}
+button.lex-streak-card:hover { background: #ffeed9; }
+.lex-streak-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: #ffe5c2;
+}
+.lex-streak-card .lex-flame {
+  width: 18px;
+  height: 23px;
+  transform-origin: center bottom;
+}
+.lex-streak-card strong { font-size: 15px; font-weight: 850; line-height: 20px; }
+.lex-streak-arrow {
+  width: 8px;
+  height: 8px;
+  margin-inline: auto 4px;
+  flex: none;
+  border: solid #9a410a;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.lex-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-left: auto; }
+.lex-week > span {
+  display: grid;
+  justify-items: center;
+  font-weight: 750;
+  color: #855027;
+  font-size: 10px;
+  gap: 5px;
+}
+.lex-week b {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 50%;
+  line-height: 1;
+  font-size: 11px;
+  box-shadow: inset 0 0 0 1px #fed7aa;
+}
+.lex-week .is-studied b {
+  background: #ff8200;
+  color: white;
+  box-shadow: inset 0 -2px #dd600052;
+}
+.lex-week [aria-current] b { outline: 1.5px solid #f97316; outline-offset: 1.5px; }
+.lex-week [aria-current] > span { font-weight: 900; color: #9a3412; }
+.lex-sheet .lex-streak-card { margin: 14px 0; }
+body .lex-streak-sheet { padding: 0 16px 16px; border-radius: 24px; }
+.lex-week-detail { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lex-ember, .lex-sun {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.lex-ember {
+  width: 100%;
+  height: 128px;
+  background: radial-gradient(circle, #ffe3ac 0%, #fff5e9 34%, transparent 66%);
+}
+.lex-ember .lex-flame {
+  width: 88px;
+  height: 104px;
+  filter: drop-shadow(0 8px 9px #ff820041);
+  transform-origin: 50% 90%;
+}
+.lex-ember::before, .lex-ember::after {
+  content: '✦';
+  position: absolute;
+  color: #ffa519;
+  left: 24%;
+  top: 45%;
+  font-size: 26px;
+}
+.lex-ember::after { left: 70%; top: 16%; font-size: 20px; }
+.lex-week-detail h2 { font-size: 26px; font-weight: 900; letter-spacing: -.6px; }
+.lex-week-detail p { margin: 2px 0 0; font-size: 14px; max-width: 260px; color: #475569; }
+.lex-week-detail .lex-week {
+  width: 100%;
+  padding: 14px 8px 18px;
+  border-radius: 16px;
+  background: #fff5e9;
+  margin: 20px auto;
+}
+.lex-week-detail .lex-week > span { gap: 8px; font-size: 12px; }
+.lex-week-detail .lex-week b { width: 29px; height: 29px; font-size: 15px; }
+.lex-week-detail strong { font-size: 14px; line-height: 20px; font-weight: 800; }
+.lex-streak-progress {
+  width: 100%;
+  height: 9px;
+  margin: 10px 0 14px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  accent-color: #ff8200;
+}
+.lex-streak-progress::-webkit-progress-bar { background: #f1f5f9; }
+.lex-streak-progress::-webkit-progress-value { background: linear-gradient(90deg,#ff8200,#ffb347); border-radius: 8px; }
+.lex-streak-sheet .lex-primary { height: 48px; border-radius: 24px; }
+
+/* Finish screens share a compact summary between their rewards and next action. */
+body:is([data-page='practice'], [data-page='lesson'], [data-page='victory'], [data-page$='Done']),
+body:is([data-page='practice'], [data-page='lesson'], [data-page='victory'], [data-page$='Done']) > div:first-child {
+  min-height: 100dvh;
+}
+body:is([data-page='victory'], [data-page$='Done']) main { gap: 14px; }
+body:is([data-page='victory'], [data-page$='Done']) main > :first-child { position: relative; }
+body[data-page='victory'] main > section:first-child > div:first-child { height: clamp(156px, 24dvh, 222px); }
+body[data-page='victory'] main .bear-celebrate { height: clamp(136px, 20dvh, 176px); }
+body[data-page='victory'] main > section:last-child { gap: 8px; padding: 12px; }
+body[data-page='victory'] main > section:last-child > div:last-child > div { padding: 7px; gap: 6px; }
+body[data-page='victory'] main > section:last-child div.rounded-full { width: 25px; height: 25px; }
+body[data-page='victory'] [data-ui='nextTopic'], body[data-page='victory'] [data-ui='completedTopic'] {
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+body[data-page='reviewDone'] main > section:first-child {
+  padding: 12px 16px 16px;
+  gap: 5px;
+  background: radial-gradient(ellipse at 50% -20%, #ffe1b8, transparent 72%), #fff;
+}
+body[data-page='reviewDone'] main > section:first-child > div:first-child { width: 122px; height: 122px; }
+body[data-page='reviewDone'] main > section:nth-child(2) > div { padding: 11px 14px; gap: 2px; }
+body[data-page='listenDone'] main { gap: 18px; justify-content: center; }
+body[data-page='listenDone'] footer a:first-child { background: #ff8200; color: #0f172a; border: none; }
+body[data-page='writingDone'] main .bear-3d-img { width: 174px; height: 174px; }
+body[data-page='lessonDone'] main { justify-content: center; padding-block: 12px max(16px, env(safe-area-inset-bottom)); }
+body[data-page='lessonDone'] main > section:last-child { margin-top: clamp(8px, 3vh, 24px); }
+body[data-page='lessonDone'] main a { border-radius: 24px; font-weight: 800; }
+.lex-daily-hero { text-align: center; }
+.lex-sun { width: 100%; height: clamp(148px, 24dvh, 224px); }
+.lex-sun::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  height: 90%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 60%,#ffc657,#ffdfac 60%,#fff1dd 72%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px #fff2df, 0 0 46px #ffae3429;
+}
+.lex-sun img { height: 100%; position: absolute; width: 70%; object-fit: contain; }
+.lex-sun span { position: absolute; left: 15%; top: 25%; color: #ff9d00; font-variation-settings: 'FILL' 1; }
+.lex-sun span:last-child { left: auto; right: 13%; top: 58%; color: #ff8200; font-size: 28px; }
+.lex-daily-hero h1 { margin-top: 14px; font-size: 26px; line-height: 32px; font-weight: 900; letter-spacing: -.5px; }
+.lex-daily-hero p { font-size: 14px; color: #475569; margin-top: 3px; }
+.lex-daily-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 6px; }
+.lex-daily-stats > div {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #0f172a0a;
+  color: #475569;
+  font: 650 12px/18px 'Nunito Sans', sans-serif;
+  gap: 3px;
+  padding: 12px 2px;
+}
+.lex-daily-stats strong { font: 850 18px/24px 'Nunito Sans', sans-serif; color: #0f172a; }
+.lex-daily-stats span { color: #ff8200; font-variation-settings: 'FILL' 1; }
+.lex-daily-stats div:nth-child(2) span { color: #10b981; }
+.lex-daily-stats div:nth-child(3) span { color: #2563eb; }
+@media (max-height: 800px) {
+  body:is([data-page='victory'], [data-page$='Done']) main { gap: 10px; padding-top: 8px; }
+  body[data-page='victory'] main > section:first-child > div:first-child { height: 144px; }
+  body[data-page='victory'] main > section:first-child > div:last-child { padding: 0 8px 10px; }
+  body[data-page='victory'] main > section:nth-child(2) > div { padding-block: 8px; }
+  body[data-page='reviewDone'] main > section:first-child > div:first-child { width: 96px; height: 96px; }
+  body[data-page='reviewDone'] main > section:first-child { padding: 8px; }
+  body[data-page='reviewDone'] main > section:nth-child(2) > div { padding: 8px 12px; }
+  body[data-page='reviewDone'] main > section:last-child { padding-block: 12px; }
+  body[data-page='writingDone'] main .bear-3d-img { width: 138px; height: 138px; }
+}
+@media (max-width: 349px) {
+  body[data-page='victory'] main > section:nth-child(2) > div { padding-inline: 4px; }
+}
+.lex-burst { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.lex-burst i { position: absolute; top: 46%; left: 50%; width: 6px; height: 10px; border-radius: 2px; }
+.lex-burst i:nth-child(3n) { height: 6px; border-radius: 50%; }
+body[data-page='kingdom'] .node-chest .lex-burst { inset: -75px; }
+body[data-page='kingdom'] .node-chest.lex-claimed { background: #059669; box-shadow: 0 4px #047857; }
+body[data-page='kingdom'] .kingdom-node[aria-pressed='true'] { outline: 3px solid #ffbe45; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lex-week-detail .is-studied b {
+    animation: lex-stamp 360ms cubic-bezier(.18,.85,.36,1.38) calc(220ms + var(--day) * 58ms) both;
+  }
+  .lex-ember .lex-flame, .lex-day-earned .lex-flame { animation: lex-leap 760ms ease-out, lex-flicker 1.3s 760ms ease-in-out 2; }
+  .lex-ember::before, .lex-ember::after, .lex-sun span { animation: lex-twinkle 1.3s ease-in-out 2; }
+  .lex-ember::after, .lex-sun span:last-child { animation-delay: 320ms; }
+  .lex-streak-trigger:is(:hover,:focus-visible) .lex-flame { animation: lex-flicker 800ms ease-in-out; }
+  body[data-page] main.lex-earned > section:first-child img:not([src*='victory-15']) {
+    animation: lex-leap 840ms cubic-bezier(.35,.05,.35,1) both;
+    transform-origin: center bottom;
+  }
+  .lex-earned > section:nth-child(2) > div { animation: lex-arrive 320ms 140ms ease-out backwards; }
+  .lex-earned > section:nth-child(2) > div:nth-child(2) { animation-delay: 210ms; }
+  .lex-earned > section:nth-child(2) > div:nth-child(3) { animation-delay: 280ms; }
+  .lex-earned > .lex-streak-card { animation: lex-arrive 280ms 310ms ease-out backwards; }
+  .lex-ready > span { animation: lex-flicker 1.5s ease-in-out 3; }
+  @keyframes lex-stamp {
+    from { scale: .4; opacity: .25; }
+    to { scale: 1; opacity: 1; }
+  }
+  @keyframes lex-leap {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    16% { translate: 0 3px; rotate: -3deg; }
+    42% { translate: 0 -15px; rotate: 5deg; }
+    68% { translate: 0 1px; rotate: -4deg; }
+    82% { translate: 0 -4px; rotate: 1deg; }
+  }
+  @keyframes lex-flicker {
+    0%, 100% { rotate: 0deg; }
+    25% { rotate: -8deg; scale: 1.06; }
+    60% { rotate: 7deg; }
+  }
+  @keyframes lex-twinkle {
+    50% { scale: .55; rotate: 22deg; opacity: .5; }
+  }
+}

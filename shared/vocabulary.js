@@ -59,6 +59,60 @@ window.Vocabulary = (() => {
               : 'Giao tiếp',
     };
   });
+  // Append after the original positional seed. Keep existing personal translations.
+  const surroundings = [
+    "Cup|kʌp|Tách, cốc|Can I have a small cup?|Cho tôi một cốc nhỏ được không?",
+    "Milk|mɪlk|Sữa|I want coffee with milk.|Tôi muốn cà phê sữa.",
+    "Bottle|ˈbɒtl|Chai|Can I buy a bottle of water?|Tôi có thể mua một chai nước không?",
+    "Table|ˈteɪbl|Bàn|Can we sit at this table?|Chúng tôi ngồi bàn này được không?",
+    "Chair|tʃeə|Ghế|May I take this chair?|Tôi lấy chiếc ghế này được không?",
+    "Cake|keɪk|Bánh ngọt|I'd like a slice of cake.|Tôi muốn một miếng bánh.",
+    "Sandwich|ˈsænwɪtʃ|Bánh mì kẹp|Can I order a sandwich?|Tôi gọi bánh mì kẹp được không?",
+    "Banana|bəˈnɑːnə|Chuối|I would like a banana.|Tôi muốn một quả chuối.",
+    "Orange|ˈɒrɪndʒ|Quả cam|Can I have an orange?|Cho tôi một quả cam nhé?",
+    "Spoon|spuːn|Thìa|I need a spoon, please.|Cho tôi xin một chiếc thìa.",
+    "Bowl|bəʊl|Bát|Could I have a bowl of soup?|Cho tôi một bát súp được không?",
+    "Water|ˈwɔːtə|Nước|May I have some water?|Cho tôi xin ít nước nhé?",
+    "Suitcase|ˈsuːtkeɪs|Va li|I have one suitcase.|Tôi có một va li.",
+    "Airplane|ˈeəpleɪn|Máy bay|When can we board the airplane?|Khi nào chúng ta được lên máy bay?",
+    "Backpack|ˈbækpæk|Ba lô|Can I bring my backpack?|Tôi mang ba lô theo được không?",
+    "Ticket|ˈtɪkɪt|Vé|Here is my ticket.|Đây là vé của tôi.",
+    "Handbag|ˈhændbæɡ|Túi xách|Can I carry my handbag on board?|Tôi mang túi xách lên máy bay được không?",
+    "Umbrella|ʌmˈbrelə|Ô, dù|Can I take an umbrella on board?|Tôi được mang ô lên máy bay không?",
+    "Bus|bʌs|Xe buýt|Where is the airport bus?|Xe buýt sân bay ở đâu?",
+    "Car|kɑː|Ô tô|Where can I park my car?|Tôi có thể đỗ ô tô ở đâu?",
+    "Laptop|ˈlæptɒp|Máy tính xách tay|I use my laptop for work.|Tôi dùng máy tính xách tay để làm việc.",
+    "Keyboard|ˈkiːbɔːd|Bàn phím|I use keyboard shortcuts.|Tôi dùng phím tắt.",
+    "Manager|ˈmænɪdʒə|Quản lý|I work with the project manager.|Tôi làm việc với quản lý dự án.",
+    "Experience|ɪkˈspɪəriəns|Kinh nghiệm|I have experience in sales.|Tôi có kinh nghiệm bán hàng.",
+    "Mouse|maʊs|Chuột máy tính|I use a wireless mouse.|Tôi sử dụng chuột không dây.",
+    "Desk|desk|Bàn làm việc|I keep my desk tidy.|Tôi giữ bàn làm việc gọn gàng.",
+    "Research|rɪˈsɜːtʃ|Nghiên cứu|Our research shows a change.|Nghiên cứu của chúng tôi cho thấy sự thay đổi.",
+    "Chart|tʃɑːt|Biểu đồ|This chart shows our results.|Biểu đồ này cho thấy kết quả của chúng tôi.",
+    "Slide|slaɪd|Trang trình chiếu|This slide shows our data.|Trang này hiển thị dữ liệu của chúng tôi.",
+    "Screen|skriːn|Màn hình|Can you see the screen?|Bạn thấy màn hình không?",
+    "Remote|rɪˈməʊt|Điều khiển từ xa|I use a remote for the slides.|Tôi dùng điều khiển để chuyển trang.",
+    "Notebook|ˈnəʊtbʊk|Vở ghi|I write in my notebook.|Tôi viết vào vở.",
+    "Pen|pen|Bút mực|Can I borrow a pen?|Tôi mượn bút mực được không?",
+    "Pencil|ˈpensl|Bút chì|Can I borrow a pencil?|Tôi mượn bút chì được không?",
+    "Clock|klɒk|Đồng hồ|Look at the clock.|Hãy nhìn đồng hồ.",
+    "Scissors|ˈsɪzəz|Kéo|I need a pair of scissors.|Tôi cần một chiếc kéo.",
+    "Phone|fəʊn|Điện thoại|Can I use my phone?|Tôi có thể dùng điện thoại không?",
+    "Plant|plɑːnt|Cây|We study the plant in class.|Chúng tôi tìm hiểu về cây trên lớp.",
+    "Vase|vɑːz|Bình hoa|I see a vase on the desk.|Tôi nhìn thấy một bình hoa trên bàn.",
+    "Cat|kæt|Mèo|I want to write about my cat.|Tôi muốn viết về con mèo của mình.",
+    "Dog|dɒɡ|Chó|I want to write about my dog.|Tôi muốn viết về con chó của mình.",
+    "Project|ˈprɒdʒekt|Dự án|We can finish our project today.|Hôm nay chúng ta có thể hoàn thành dự án.",
+    "Idea|aɪˈdɪə|Ý tưởng|I have an idea.|Tôi có một ý tưởng.",
+    "Plan|plæn|Kế hoạch|I agree with the plan.|Tôi đồng ý với kế hoạch.",
+    "Team|tiːm|Nhóm|Our team can help.|Nhóm chúng tôi có thể giúp.",
+  ];
+  for (const row of surroundings) {
+    const [word, ipa, meaning, example, vi] = row.split('|');
+    if (Object.hasOwn(s.personal || {}, word)) continue;
+    words.push({ word, ipa: '/' + ipa + '/', meaning, example, vi, definition: meaning,
+      pos: 'Noun', type: 'Danh từ', level: 'A2', topic: 'Giao tiếp' });
+  }
   // A learner can supply a translation for terms outside the sample dictionary.
   for (const [word, meaning] of Object.entries(s.personal || {})) {
     words.push({
@@ -81,7 +135,7 @@ window.Vocabulary = (() => {
   function store(name, collection = 'Từ vựng của tôi', note = '') {
     if (!find(name)) return;
     if (!s.saved[name]) daily().words++;
-    s.saved[name] = { collection, note };
+    s.saved[name] = { ...s.saved[name], collection, note };
     save();
   }
   const due = () =>

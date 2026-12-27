@@ -1,0 +1,14 @@
+{
+  "name": "lexico-prototype",
+  "private": true,
+  "scripts": {
+    "dev": "node tests/static.cjs",
+    "test:a11y": "node --test --test-reporter=spec tests/accessibility.cjs",
+    "test": "node --test --test-reporter=spec tests/journey.cjs tests/discovery.cjs tests/prototype.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright-core": "1.66.0",
+    "sirv": "3.0.2"
+  }
+}

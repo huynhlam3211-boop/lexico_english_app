@@ -100,11 +100,25 @@ window.Lexico = (() => {
     clearTimeout(timer);
     timer = setTimeout(() => el.remove(), ms);
   }
+  // An open document must not recreate a profile erased in another tab.
+  let staleRecord = false;
+  on(window, event => {
+    if (event.storageArea === localStorage && (event.key === storeKey || event.key === null) && event.newValue === null) {
+      staleRecord = true;
+      notice('Dữ liệu ở thẻ khác đã thay đổi. Tải lại để tiếp tục.', 5000);
+    }
+  }, 'storage');
   function save() {
+    if (staleRecord) {
+      notice('Tải lại để nhận tiến độ mới trước khi lưu.', 5000);
+      return false;
+    }
     try {
       localStorage.setItem(storeKey, JSON.stringify(state));
+      return true;
     } catch {
       notice('Không thể lưu tiến độ trên trình duyệt này.');
+      return false;
     }
   }
   function daily() {
@@ -119,15 +133,29 @@ window.Lexico = (() => {
       attempts: 0,
     });
   }
+  function yesterday() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return today(d);
+  }
+  function currentStreak() {
+    return state.last === today() || state.last === yesterday() ? state.streak : 0;
+  }
   function complete(token, xp, metrics = {}) {
     if (!token || state.awards[token]) return false;
     const d = daily(),
-      key = today(),
-      yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    if (state.last !== key) {
-      state.streak = state.last === today(yesterday) ? state.streak + 1 : 1;
+      key = today();
+    // Chests, promotions and badge claims don't count as study days.
+    if (metrics.lessons !== 0 && state.last !== key) {
+      state.streak = state.last === yesterday() ? state.streak + 1 : 1;
       state.last = key;
+    }
+    if (metrics.lessons !== 0) {
+      try {
+        sessionStorage.setItem('lexico.celebration', JSON.stringify({ token, first: !d.lessons }));
+      } catch {
+        // An unavailable animation cue must never block a saved result.
+      }
     }
     state.awards[token] = { xp, date: key };
     state.xp += xp;
@@ -140,13 +168,12 @@ window.Lexico = (() => {
   const learned = () => 248 + Object.keys(state.saved).length;
   const score = () => Math.round((100 * (86 + total('good'))) / (100 + total('attempts')));
   const formatXP = () => state.xp.toLocaleString(page === 'home' ? 'vi-VN' : 'en-US');
-  const streak = state.last === day || new Date(day) - new Date(state.last) <= 86400000 ? state.streak : 0;
   function header() {
     all('xp').forEach((el) => {
       el.textContent = formatXP() + (el.textContent.includes('XP') ? ' XP' : '');
     });
     all('streak').forEach((el) => {
-      el.textContent = el.textContent.trim().replace(/^\d+/, streak);
+      el.textContent = el.textContent.trim().replace(/^\d+/, currentStreak());
     });
     text('learned', learned());
     text('name', state.name);
@@ -399,7 +426,7 @@ window.Lexico = (() => {
     total,
     learned,
     score,
-    streak,
+    get streak() { return currentStreak(); },
     header,
     from,
     back,
