@@ -102,6 +102,14 @@ body.journey {
 .journey .sample-scene .pin::before { inset: 6px; }
 .journey .chips { display: flex; gap: 7px; overflow-x: auto; padding: 5px; margin: -5px; }
 .journey .chips > * { flex: none; }
+html:has(> body.journey[data-page='world']) { background: #f1f5f9; }
+body.journey[data-page='world'] {
+  box-sizing: border-box;
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 0 40px rgba(15, 23, 42, .06);
+}
 .journey[data-page='world'] .top { background: white; border-bottom: 1px solid #e2e8f0; }
 .journey .world-sources { gap: 10px; }
 .journey .world-sources .scene {
